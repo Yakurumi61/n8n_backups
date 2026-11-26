@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "36a47e69-e3ee-4465-af15-9bce5bd93c7a",
+    "versionId": "0d8880de-92d5-4d67-a88b-295e78d243f9",
     "workflowId": "KkLUflvUBsrHxPkG",
     "nodes": [
       {
@@ -22,12 +22,13 @@
       {
         "parameters": {
           "formTitle": "Pedidos de Hielo Yaku Rumi",
-          "formDescription": "<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">\n\nNuestros horarios de atención ☝🏼\n\nLunes a Sábado \n8am - 1pm/4pm - 7pm\n\nDomingos y Feriados \n8am - 1pm \n\n*Si nos escribiste fuera de horario, por favor deja tus datos que nosotros nos podremos en contacto contigo \n\n*Recuerda que la recepción de pedido es hasta las 6pm ",
+          "formDescription": "<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">\n\nNuestros horarios de atención ☝🏼\n\nLunes a Sábado \n8am - 1pm/4pm - 7pm\n\nDomingos y Feriados \n8am - 1pm \n\n*Si nos escribiste fuera de horario, por favor deja tus datos que nosotros nos podremos en contacto contigo \n\n*Recuerda que la recepción de pedido es hasta las 6pm \n\n* Si eres cliente recurrente, de preferencia coloca el mismo celular para todos tus pedidos, eso nos facilitara indentificarte y atenderte",
           "formFields": {
             "values": [
               {
-                "fieldLabel": "Tu numero de celular",
+                "fieldLabel": "Tu numero de celular habitual",
                 "fieldType": "number",
+                "fieldName": "numero_celular",
                 "requiredField": true
               }
             ]
@@ -57,8 +58,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          8736,
-          1968
+          12192,
+          2032
         ],
         "id": "c440661c-be81-4a71-b392-b02d660366e8",
         "name": "Form",
@@ -188,8 +189,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          6064,
-          1840
+          8912,
+          1808
         ],
         "id": "3efd5218-703b-4528-8ea1-4009e29e7add",
         "name": "Form1",
@@ -225,8 +226,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          6704,
-          2336
+          7168,
+          2592
         ],
         "id": "187fb2f5-ca8c-40b9-9526-eda86d5ff22f",
         "name": "Form2",
@@ -268,7 +269,7 @@
               },
               {
                 "id": "d1202911-7498-44f3-a3fc-5e237b6ac7a1",
-                "name": "numero",
+                "name": "format_numero",
                 "value": "={{ $('var_1').item.json.format_numero }}",
                 "type": "string"
               }
@@ -279,8 +280,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          5840,
-          1840
+          6048,
+          1824
         ],
         "id": "d2f4efcc-06e5-4370-8a57-dd3d458ed26a",
         "name": "var_2"
@@ -312,8 +313,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          6272,
-          1840
+          9120,
+          1808
         ],
         "id": "04c9454c-834c-455c-a869-d27f51c77ca8",
         "name": "direccion corrrecta?"
@@ -342,8 +343,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          6624,
-          2000
+          9472,
+          1968
         ],
         "id": "e4ee40b5-7cf4-42a8-ad5c-7ea88366aee4",
         "name": "Form3",
@@ -371,8 +372,8 @@
             "mappingMode": "defineBelow",
             "value": {
               "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
-              "direccion_1": "={{ $('info_inicial').item.json.direccion_1 }}",
-              "referencia_1": "={{ $('info_inicial').item.json.referencia_1 }}"
+              "direccion_1": "={{ $('direccion1').item.json.direccion_1 }}",
+              "referencia_1": "={{ $('direccion1').item.json.referencia_1 }}"
             },
             "matchingColumns": [
               "id"
@@ -474,8 +475,8 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.2,
         "position": [
-          7072,
-          1904
+          9920,
+          1872
         ],
         "id": "d902d6ba-0c2e-4e8f-a07f-33105131d610",
         "name": "Update record",
@@ -509,112 +510,12 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          7744,
-          1904
+          11200,
+          1968
         ],
         "id": "6f1db59b-ae89-449a-a9bb-234f84707dc4",
         "name": "Form4",
         "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
-      },
-      {
-        "parameters": {
-          "assignments": {
-            "assignments": [
-              {
-                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
-                "name": "direccion_1",
-                "value": "={{ $('Form3').item.json.Direccion }}",
-                "type": "string"
-              },
-              {
-                "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
-                "name": "referencia_1",
-                "value": "={{ $('Form3').item.json.Referencia }}",
-                "type": "string"
-              },
-              {
-                "id": "33ed4566-420e-48fd-877d-df4c7a65570e",
-                "name": "Name",
-                "value": "={{ $('var_2').item.json.Name }}",
-                "type": "string"
-              },
-              {
-                "id": "251418f9-225e-42c5-b5fe-44f50ed95212",
-                "name": "nombre_empresa",
-                "value": "={{ $('var_2').item.json.nombre_empresa }}",
-                "type": "string"
-              },
-              {
-                "id": "28cc92ae-7934-4616-93c1-f93bcf765be4",
-                "name": "id_cliente_airtable",
-                "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
-                "type": "string"
-              }
-            ]
-          },
-          "options": {}
-        },
-        "type": "n8n-nodes-base.set",
-        "typeVersion": 3.5,
-        "position": [
-          6880,
-          2080
-        ],
-        "id": "142f1c3f-289a-47b0-887a-46948fb4c1a8",
-        "name": "info_inicial"
-      },
-      {
-        "parameters": {
-          "assignments": {
-            "assignments": [
-              {
-                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
-                "name": "direccion_1",
-                "value": "={{ $('var_2').item.json.direccion_1 }}",
-                "type": "string"
-              },
-              {
-                "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
-                "name": "referencia_1",
-                "value": "={{ $('var_2').item.json.referencia_1 }}",
-                "type": "string"
-              },
-              {
-                "id": "a941c968-86ff-4db4-979a-cee03aa93ae3",
-                "name": "Name",
-                "value": "={{ $('var_2').item.json.Name }}",
-                "type": "string"
-              },
-              {
-                "id": "437e1114-1d28-437e-9758-e4cf15e15634",
-                "name": "nombre_empresa",
-                "value": "={{ $('var_2').item.json.nombre_empresa }}",
-                "type": "string"
-              },
-              {
-                "id": "5ec69d5a-0daa-46b2-aca3-7cdb7e1c2b96",
-                "name": "id_cliente_airtable",
-                "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
-                "type": "string"
-              },
-              {
-                "id": "30f6e14d-566e-4673-8beb-73e89f119821",
-                "name": "numero",
-                "value": "={{ $('var_2').item.json.numero }}",
-                "type": "string"
-              }
-            ]
-          },
-          "options": {}
-        },
-        "type": "n8n-nodes-base.set",
-        "typeVersion": 3.5,
-        "position": [
-          6880,
-          1680
-        ],
-        "id": "9d98a682-1031-4bb0-8ceb-4571cd915268",
-        "name": "info_inicial1"
       },
       {
         "parameters": {
@@ -649,6 +550,12 @@
                 "name": "id_cliente_airtable",
                 "value": "",
                 "type": "string"
+              },
+              {
+                "id": "b1c26e66-ba40-4ec5-9c2d-491a12972811",
+                "name": "numero_de_celular",
+                "value": "={{ $('var_1').item.json.format_numero }}",
+                "type": "string"
               }
             ]
           },
@@ -657,8 +564,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          6992,
-          2336
+          9904,
+          2576
         ],
         "id": "884dc283-bec9-4828-9bae-573ff994e230",
         "name": "info_inicial2"
@@ -670,7 +577,7 @@
               {
                 "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
                 "name": "format_numero",
-                "value": "=+51{{ $('On form submission').item.json['Tu numero de celular'].toString().slice(-9) }}",
+                "value": "=+51{{ $('On form submission').item.json['numero_celular'].toString().slice(-9) }}",
                 "type": "string"
               }
             ]
@@ -724,14 +631,15 @@
           "formFields": {
             "values": [
               {
-                "fieldLabel": "Tu numero de celular",
+                "fieldLabel": "Tu numero de celular habitual",
                 "fieldType": "number",
+                "fieldName": "numero_celular",
                 "requiredField": true
               }
             ]
           },
           "options": {
-            "formDescription": "=Coloca un numero de celular valido",
+            "formDescription": "=Coloca un numero de celular valido sin el codigo del pais",
             "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
           }
         },
@@ -775,7 +683,7 @@
               {
                 "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
                 "name": "format_numero",
-                "value": "=+51{{ $('Form5').item.json['Tu numero de celular'].toString().slice(-9) }}",
+                "value": "=+51{{ $('Form5').item.json['numero_celular'].toString().slice(-9) }}",
                 "type": "string"
               }
             ]
@@ -827,8 +735,8 @@
               },
               {
                 "id": "1d725c14-1019-47b5-9e53-7811339bf305",
-                "name": "numero",
-                "value": "={{ $json.numero }}",
+                "name": "numero_de_celular",
+                "value": "={{ $json.numero_de_celular }}",
                 "type": "string"
               }
             ]
@@ -838,8 +746,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          7488,
-          1904
+          10944,
+          1968
         ],
         "id": "8c367390-903d-4acc-98d3-976efe7e30f9",
         "name": "info_inicial_final"
@@ -866,8 +774,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.5,
         "position": [
-          8512,
-          1600
+          11968,
+          1664
         ],
         "id": "f167701b-43d8-4ec0-ba51-ceec89d4faaa",
         "name": "Form6",
@@ -890,8 +798,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          7984,
-          1904
+          11440,
+          1968
         ],
         "id": "c66fac97-b31b-4ad5-bf62-551ee429d4f4",
         "name": "cantidad_de_bolsas"
@@ -923,8 +831,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          8176,
-          1904
+          11632,
+          1968
         ],
         "id": "176b857a-b4b0-4800-8f7e-77bb8e854ed3",
         "name": "es igual o menor a 3?"
@@ -946,8 +854,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          8704,
-          1600
+          12160,
+          1664
         ],
         "id": "13f25bf4-cd5d-4e4c-afe1-1dcc409f5b2f",
         "name": "cantidad_de_bolsas1"
@@ -969,8 +877,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          8480,
-          1968
+          11936,
+          2032
         ],
         "id": "f4811fcf-556a-4d2c-88af-a5dcab467c78",
         "name": "cantidad_de_bolsas_final"
@@ -1003,8 +911,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          8960,
-          1968
+          12416,
+          2032
         ],
         "id": "573ebca8-3217-4225-891c-2f2197f75786",
         "name": "esta_vacio_id_cliente?"
@@ -1026,8 +934,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          9664,
-          1936
+          13120,
+          2000
         ],
         "id": "904604d4-5774-4b62-8413-822f82f58556",
         "name": "id_cliente_final"
@@ -1047,13 +955,17 @@
             "__rl": true,
             "value": "tblVZXwp2xYvnNCgY",
             "mode": "list",
-            "cachedResultName": "Clientes",
+            "cachedResultName": "Clien. Personas",
             "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
           },
           "columns": {
             "mappingMode": "defineBelow",
             "value": {
-              "Name": "={{ $('info_inicial_final').item.json.Name }}"
+              "Name": "={{ $('info_inicial_final').item.json.Name }}",
+              "Nombre Empresa": "={{ $('info_inicial_final').item.json.nombre_empresa }}",
+              "cel_1": "={{ $('info_inicial_final').item.json.numero_de_celular }}",
+              "direccion_1": "={{ $('info_inicial_final').item.json.direccion_1 }}",
+              "referencia_1": "={{ $('info_inicial_final').item.json.referencia_1 }}"
             },
             "matchingColumns": [],
             "schema": [
@@ -1066,7 +978,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": true,
-                "removed": true
+                "removed": false
               },
               {
                 "id": "Name",
@@ -1132,7 +1044,7 @@
                 "display": true,
                 "type": "array",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "ID_autonumber",
@@ -1143,7 +1055,18 @@
                 "display": true,
                 "type": "string",
                 "readOnly": true,
-                "removed": false
+                "removed": true
+              },
+              {
+                "id": "DNI",
+                "displayName": "DNI",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
               }
             ],
             "attemptToConvertTypes": false,
@@ -1154,8 +1077,8 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.2,
         "position": [
-          9232,
-          1824
+          12688,
+          1888
         ],
         "id": "06136380-52a3-4039-ba2e-c923cd0127ea",
         "name": "Create a record1",
@@ -1183,8 +1106,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          9472,
-          2112
+          12784,
+          2176
         ],
         "id": "f59471b9-e4cb-4e20-9b48-7de7cad2f7db",
         "name": "id_cliente"
@@ -1196,7 +1119,7 @@
               {
                 "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
                 "name": "id_cliente",
-                "value": "={{ $('info_inicial_final').item.json.id_cliente_airtable }}",
+                "value": "={{ $('Create a record1').item.json.id }}",
                 "type": "string"
               }
             ]
@@ -1206,8 +1129,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.5,
         "position": [
-          9440,
-          1824
+          12896,
+          1888
         ],
         "id": "fd1e9b05-3cc8-4138-8a17-e66e36e6a32b",
         "name": "id_cliente1"
@@ -1233,13 +1156,9 @@
           "columns": {
             "mappingMode": "defineBelow",
             "value": {
-              "Name": "={{ $('info_inicial_final').item.json.Name }}",
-              "Clientes": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
-              "Direccion": "={{ $('info_inicial_final').item.json.direccion_1 }}",
-              "Referencia": "={{ $('info_inicial_final').item.json.referencia_1 }}",
-              "Nombre de negocio": "={{ $('info_inicial_final').item.json.nombre_empresa }}",
-              "Celular": "={{ $('info_inicial_final').item.json.numero }}",
-              "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}"
+              "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}",
+              "Clien. Personas": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
+              "Estado de pedido": "Nuevo"
             },
             "matchingColumns": [],
             "schema": [
@@ -1255,41 +1174,8 @@
                 "removed": true
               },
               {
-                "id": "Name",
-                "displayName": "Name",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "string",
-                "readOnly": false,
-                "removed": false
-              },
-              {
-                "id": "Direccion",
-                "displayName": "Direccion",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "string",
-                "readOnly": false,
-                "removed": false
-              },
-              {
-                "id": "Referencia",
-                "displayName": "Referencia",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "string",
-                "readOnly": false,
-                "removed": false
-              },
-              {
-                "id": "Clientes",
-                "displayName": "Clientes",
+                "id": "Clien. Personas",
+                "displayName": "Clien. Personas",
                 "required": false,
                 "defaultMatch": false,
                 "canBeUsedToMatch": true,
@@ -1310,30 +1196,137 @@
                 "removed": false
               },
               {
-                "id": "Nombre de negocio",
-                "displayName": "Nombre de negocio",
+                "id": "Estado de pedido",
+                "displayName": "Estado de pedido",
                 "required": false,
                 "defaultMatch": false,
                 "canBeUsedToMatch": true,
                 "display": true,
-                "type": "string",
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Nuevo",
+                    "value": "Nuevo"
+                  },
+                  {
+                    "name": "Aceptado",
+                    "value": "Aceptado"
+                  },
+                  {
+                    "name": "En ruta",
+                    "value": "En ruta"
+                  },
+                  {
+                    "name": "Entregado",
+                    "value": "Entregado"
+                  },
+                  {
+                    "name": "Cancelado",
+                    "value": "Cancelado"
+                  }
+                ],
                 "readOnly": false,
                 "removed": false
               },
               {
-                "id": "Celular",
-                "displayName": "Celular",
+                "id": "Tipo pago",
+                "displayName": "Tipo pago",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Efectivo",
+                    "value": "Efectivo"
+                  },
+                  {
+                    "name": "Yape",
+                    "value": "Yape"
+                  }
+                ],
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Comprobante",
+                "displayName": "Comprobante",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Boleta",
+                    "value": "Boleta"
+                  },
+                  {
+                    "name": "Factura",
+                    "value": "Factura"
+                  }
+                ],
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Estado del pago",
+                "displayName": "Estado del pago",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Credito",
+                    "value": "Credito"
+                  },
+                  {
+                    "name": "Pagado",
+                    "value": "Pagado"
+                  }
+                ],
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Ultimo recordatorio realizado",
+                "displayName": "Ultimo recordatorio realizado",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "dateTime",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Fecha y hora para recordatorios",
+                "displayName": "Fecha y hora para recordatorios",
                 "required": false,
                 "defaultMatch": false,
                 "canBeUsedToMatch": true,
                 "display": true,
                 "type": "string",
-                "readOnly": false,
-                "removed": false
+                "readOnly": true,
+                "removed": true
               },
               {
                 "id": "id_autonumber",
                 "displayName": "id_autonumber",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Creada",
+                "displayName": "Creada",
                 "required": false,
                 "defaultMatch": false,
                 "canBeUsedToMatch": true,
@@ -1351,8 +1344,8 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.2,
         "position": [
-          9936,
-          1936
+          13392,
+          2000
         ],
         "id": "26f73c82-f8a7-4b2d-ba5b-293b9e66223a",
         "name": "Pedidos - Create a record",
@@ -1362,6 +1355,547 @@
             "name": "airtable_1"
           }
         }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+                "name": "direccion_1",
+                "value": "={{ $json.direccion }}",
+                "type": "string"
+              },
+              {
+                "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+                "name": "referencia_1",
+                "value": "={{ $json.referencia }}",
+                "type": "string"
+              },
+              {
+                "id": "a941c968-86ff-4db4-979a-cee03aa93ae3",
+                "name": "Name",
+                "value": "={{ $('var_2').item.json.Name }}",
+                "type": "string"
+              },
+              {
+                "id": "437e1114-1d28-437e-9758-e4cf15e15634",
+                "name": "nombre_empresa",
+                "value": "={{ $('var_2').item.json.nombre_empresa }}",
+                "type": "string"
+              },
+              {
+                "id": "5ec69d5a-0daa-46b2-aca3-7cdb7e1c2b96",
+                "name": "id_cliente_airtable",
+                "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
+                "type": "string"
+              },
+              {
+                "id": "30f6e14d-566e-4673-8beb-73e89f119821",
+                "name": "numero_de_celular",
+                "value": "={{ $('numero_final').item.json.format_numero }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          10336,
+          1856
+        ],
+        "id": "b9fdca89-1e6d-451f-ac68-80b4d952d263",
+        "name": "info_inicial3"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+                "name": "direccion",
+                "value": "={{ $('var_2').item.json.direccion_1 }}",
+                "type": "string"
+              },
+              {
+                "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+                "name": "referencia",
+                "value": "={{ $('var_2').item.json.referencia_1 }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          9728,
+          1648
+        ],
+        "id": "9d98a682-1031-4bb0-8ceb-4571cd915268",
+        "name": "direccion"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+                "name": "direccion",
+                "value": "={{ $('Form3').item.json.Direccion }}",
+                "type": "string"
+              },
+              {
+                "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+                "name": "referencia",
+                "value": "={{ $('Form3').item.json.Referencia }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          9728,
+          2048
+        ],
+        "id": "142f1c3f-289a-47b0-887a-46948fb4c1a8",
+        "name": "direccion1"
+      },
+      {
+        "parameters": {
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "=¿Confirmas que el numero de celular mencionado arriba es correcta para comunicarnos contigo?",
+                "fieldType": "radio",
+                "fieldName": "respuesta_celular",
+                "fieldOptions": {
+                  "values": [
+                    {
+                      "option": "Si, contáctame en ese numero"
+                    },
+                    {
+                      "option": "No, quiero que me contactes en otro numero"
+                    }
+                  ]
+                },
+                "requiredField": true
+              }
+            ]
+          },
+          "options": {
+            "formTitle": "=Hola {{ $('var_2').item.json.Name }}!",
+            "formDescription": "=📞 Numero de celular de contacto: <strong>{{ $('var_2').item.json.format_numero}}</strong>",
+            "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+          }
+        },
+        "type": "n8n-nodes-base.form",
+        "typeVersion": 2.5,
+        "position": [
+          6496,
+          1824
+        ],
+        "id": "bd174eba-d3cd-446f-9022-5ce76e79b579",
+        "name": "Form7",
+        "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+      },
+      {
+        "parameters": {
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "=Tu numero de celular",
+                "fieldType": "number",
+                "requiredField": true
+              }
+            ]
+          },
+          "options": {
+            "formTitle": "=Coloca tu otro numero de celular {{ $('var_2').item.json.Name }}",
+            "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+          }
+        },
+        "type": "n8n-nodes-base.form",
+        "typeVersion": 2.5,
+        "position": [
+          6976,
+          2000
+        ],
+        "id": "3ed81df1-0dd9-4240-b652-c326a29fe3a0",
+        "name": "Form8",
+        "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appOfjZfaZNzPLsVL",
+            "mode": "list",
+            "cachedResultName": "Inventario Yacu Rumi",
+            "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblVZXwp2xYvnNCgY",
+            "mode": "list",
+            "cachedResultName": "Clien. Personas",
+            "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
+              "cel_1": "={{ $('format_numero4').item.json.format_numero }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "id_cliente",
+                "displayName": "id_cliente",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Nombre Empresa",
+                "displayName": "Nombre Empresa",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "cel_1",
+                "displayName": "cel_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "direccion_1",
+                "displayName": "direccion_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "referencia_1",
+                "displayName": "referencia_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Pedidos",
+                "displayName": "Pedidos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "ID_autonumber",
+                "displayName": "ID_autonumber",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "DNI",
+                "displayName": "DNI",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.2,
+        "position": [
+          7952,
+          1760
+        ],
+        "id": "f49b54c9-5a32-4dc9-8d5c-9b8cd2a69cd5",
+        "name": "Update record1",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "U3oq6D2Bm4IFm5pA",
+            "name": "airtable_1"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "30f6e14d-566e-4673-8beb-73e89f119821",
+                "name": "format_numero",
+                "value": "={{ $json.format_numero }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          8576,
+          1808
+        ],
+        "id": "02cf80e0-2323-411c-b3b6-6a180d53e4ee",
+        "name": "numero_final"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "ba36557e-ae74-428e-9214-20afbed3a10a",
+                "leftValue": "={{ $('Form7').item.json['respuesta_celular'] }}",
+                "rightValue": "Si, contáctame en ese numero",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          6704,
+          1824
+        ],
+        "id": "d4a9d9b0-3fd6-43dc-98fb-4b906e36d30b",
+        "name": "numero de celular?"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+                "name": "format_numero",
+                "value": "={{ $('var_2').item.json.format_numero }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          7328,
+          1504
+        ],
+        "id": "fbc353a1-c9a8-4ae8-adb3-2ae7ff362415",
+        "name": "numero_celular"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
+                "name": "format_numero",
+                "value": "=+51{{ $('On form submission').item.json['numero_celular'].toString().slice(-9) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          7248,
+          2000
+        ],
+        "id": "af91a482-1f91-4a6e-8c68-1cfce743c115",
+        "name": "format_numero2"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "f2f0686d-b68b-4235-ab53-c1bb182eaf91",
+                "leftValue": "={{ $json.format_numero.toString().length }}",
+                "rightValue": 12,
+                "operator": {
+                  "type": "number",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          7440,
+          2000
+        ],
+        "id": "1c87c352-7979-4d92-b599-5735999e2ec3",
+        "name": "valido?1"
+      },
+      {
+        "parameters": {
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "Tu numero de celular habitual",
+                "fieldType": "number",
+                "fieldName": "numero_celular",
+                "requiredField": true
+              }
+            ]
+          },
+          "options": {
+            "formDescription": "=Coloca un numero de celular valido sin el codigo del pais",
+            "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+          }
+        },
+        "type": "n8n-nodes-base.form",
+        "typeVersion": 2.5,
+        "position": [
+          7760,
+          2080
+        ],
+        "id": "df1a9b1f-e67c-41a9-bac1-3362258995c7",
+        "name": "Form9",
+        "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
+                "name": "format_numero",
+                "value": "=+51{{ $('Form9').item.json['numero_celular'].toString().slice(-9) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          7952,
+          2080
+        ],
+        "id": "71af0a86-6073-4209-a674-f99c4a9b3936",
+        "name": "format_numero3"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+                "name": "format_numero",
+                "value": "={{ $json.format_numero }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          7760,
+          1872
+        ],
+        "id": "bbd43f7e-6af9-41cc-8657-6c2193f432b1",
+        "name": "format_numero4"
       }
     ],
     "connections": {
@@ -1453,7 +1987,7 @@
         "main": [
           [
             {
-              "node": "Form1",
+              "node": "Form7",
               "type": "main",
               "index": 0
             }
@@ -1464,7 +1998,7 @@
         "main": [
           [
             {
-              "node": "info_inicial1",
+              "node": "direccion",
               "type": "main",
               "index": 0
             }
@@ -1482,7 +2016,7 @@
         "main": [
           [
             {
-              "node": "info_inicial",
+              "node": "direccion1",
               "type": "main",
               "index": 0
             }
@@ -1494,33 +2028,6 @@
           [
             {
               "node": "cantidad_de_bolsas",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "info_inicial": {
-        "main": [
-          [
-            {
-              "node": "Update record",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "info_inicial_final",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "info_inicial1": {
-        "main": [
-          [
-            {
-              "node": "info_inicial_final",
               "type": "main",
               "index": 0
             }
@@ -1734,17 +2241,184 @@
             }
           ]
         ]
+      },
+      "direccion": {
+        "main": [
+          [
+            {
+              "node": "info_inicial3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "direccion1": {
+        "main": [
+          [
+            {
+              "node": "Update record",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "info_inicial3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "info_inicial3": {
+        "main": [
+          [
+            {
+              "node": "info_inicial_final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Form7": {
+        "main": [
+          [
+            {
+              "node": "numero de celular?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Form8": {
+        "main": [
+          [
+            {
+              "node": "format_numero2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "numero de celular?": {
+        "main": [
+          [
+            {
+              "node": "numero_celular",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Form8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "numero_celular": {
+        "main": [
+          [
+            {
+              "node": "numero_final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "format_numero2": {
+        "main": [
+          [
+            {
+              "node": "valido?1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "valido?1": {
+        "main": [
+          [
+            {
+              "node": "format_numero4",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Form9",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Form9": {
+        "main": [
+          [
+            {
+              "node": "format_numero3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "format_numero3": {
+        "main": [
+          [
+            {
+              "node": "valido?1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "format_numero4": {
+        "main": [
+          [
+            {
+              "node": "Update record1",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "numero_final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "numero_final": {
+        "main": [
+          [
+            {
+              "node": "Form1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Jose Caceres",
-    "name": "Version 36a47e69",
+    "name": "Version 0d8880de",
     "description": "",
-    "autosaved": true,
-    "createdAt": "2026-11-18T17:59:14.948Z",
-    "updatedAt": "2026-11-18T17:59:16.917Z"
+    "autosaved": false,
+    "createdAt": "2026-11-26T04:57:51.025Z",
+    "updatedAt": "2026-11-26T04:57:52.263Z"
   },
-  "activeVersionId": "36a47e69-e3ee-4465-af15-9bce5bd93c7a",
+  "activeVersionId": "0d8880de-92d5-4d67-a88b-295e78d243f9",
   "connections": {
     "On form submission": {
       "main": [
@@ -1834,7 +2508,7 @@
       "main": [
         [
           {
-            "node": "Form1",
+            "node": "Form7",
             "type": "main",
             "index": 0
           }
@@ -1845,7 +2519,7 @@
       "main": [
         [
           {
-            "node": "info_inicial1",
+            "node": "direccion",
             "type": "main",
             "index": 0
           }
@@ -1863,7 +2537,7 @@
       "main": [
         [
           {
-            "node": "info_inicial",
+            "node": "direccion1",
             "type": "main",
             "index": 0
           }
@@ -1875,33 +2549,6 @@
         [
           {
             "node": "cantidad_de_bolsas",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "info_inicial": {
-      "main": [
-        [
-          {
-            "node": "Update record",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "info_inicial_final",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "info_inicial1": {
-      "main": [
-        [
-          {
-            "node": "info_inicial_final",
             "type": "main",
             "index": 0
           }
@@ -2115,6 +2762,173 @@
           }
         ]
       ]
+    },
+    "direccion": {
+      "main": [
+        [
+          {
+            "node": "info_inicial3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "direccion1": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "info_inicial3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "info_inicial3": {
+      "main": [
+        [
+          {
+            "node": "info_inicial_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form7": {
+      "main": [
+        [
+          {
+            "node": "numero de celular?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form8": {
+      "main": [
+        [
+          {
+            "node": "format_numero2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "numero de celular?": {
+      "main": [
+        [
+          {
+            "node": "numero_celular",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "numero_celular": {
+      "main": [
+        [
+          {
+            "node": "numero_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "format_numero2": {
+      "main": [
+        [
+          {
+            "node": "valido?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "valido?1": {
+      "main": [
+        [
+          {
+            "node": "format_numero4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form9": {
+      "main": [
+        [
+          {
+            "node": "format_numero3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "format_numero3": {
+      "main": [
+        [
+          {
+            "node": "valido?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "format_numero4": {
+      "main": [
+        [
+          {
+            "node": "Update record1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "numero_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "numero_final": {
+      "main": [
+        [
+          {
+            "node": "Form1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "createdAt": "2026-11-01T00:56:27.521Z",
@@ -2144,12 +2958,13 @@
     {
       "parameters": {
         "formTitle": "Pedidos de Hielo Yaku Rumi",
-        "formDescription": "<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">\n\nNuestros horarios de atención ☝🏼\n\nLunes a Sábado \n8am - 1pm/4pm - 7pm\n\nDomingos y Feriados \n8am - 1pm \n\n*Si nos escribiste fuera de horario, por favor deja tus datos que nosotros nos podremos en contacto contigo \n\n*Recuerda que la recepción de pedido es hasta las 6pm ",
+        "formDescription": "<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">\n\nNuestros horarios de atención ☝🏼\n\nLunes a Sábado \n8am - 1pm/4pm - 7pm\n\nDomingos y Feriados \n8am - 1pm \n\n*Si nos escribiste fuera de horario, por favor deja tus datos que nosotros nos podremos en contacto contigo \n\n*Recuerda que la recepción de pedido es hasta las 6pm \n\n* Si eres cliente recurrente, de preferencia coloca el mismo celular para todos tus pedidos, eso nos facilitara indentificarte y atenderte",
         "formFields": {
           "values": [
             {
-              "fieldLabel": "Tu numero de celular",
+              "fieldLabel": "Tu numero de celular habitual",
               "fieldType": "number",
+              "fieldName": "numero_celular",
               "requiredField": true
             }
           ]
@@ -2179,8 +2994,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        8736,
-        1968
+        12192,
+        2032
       ],
       "id": "c440661c-be81-4a71-b392-b02d660366e8",
       "name": "Form",
@@ -2310,8 +3125,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        6064,
-        1840
+        8912,
+        1808
       ],
       "id": "3efd5218-703b-4528-8ea1-4009e29e7add",
       "name": "Form1",
@@ -2347,8 +3162,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        6704,
-        2336
+        7168,
+        2592
       ],
       "id": "187fb2f5-ca8c-40b9-9526-eda86d5ff22f",
       "name": "Form2",
@@ -2390,7 +3205,7 @@
             },
             {
               "id": "d1202911-7498-44f3-a3fc-5e237b6ac7a1",
-              "name": "numero",
+              "name": "format_numero",
               "value": "={{ $('var_1').item.json.format_numero }}",
               "type": "string"
             }
@@ -2401,8 +3216,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        5840,
-        1840
+        6048,
+        1824
       ],
       "id": "d2f4efcc-06e5-4370-8a57-dd3d458ed26a",
       "name": "var_2"
@@ -2434,8 +3249,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        6272,
-        1840
+        9120,
+        1808
       ],
       "id": "04c9454c-834c-455c-a869-d27f51c77ca8",
       "name": "direccion corrrecta?"
@@ -2464,8 +3279,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        6624,
-        2000
+        9472,
+        1968
       ],
       "id": "e4ee40b5-7cf4-42a8-ad5c-7ea88366aee4",
       "name": "Form3",
@@ -2493,8 +3308,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
-            "direccion_1": "={{ $('info_inicial').item.json.direccion_1 }}",
-            "referencia_1": "={{ $('info_inicial').item.json.referencia_1 }}"
+            "direccion_1": "={{ $('direccion1').item.json.direccion_1 }}",
+            "referencia_1": "={{ $('direccion1').item.json.referencia_1 }}"
           },
           "matchingColumns": [
             "id"
@@ -2596,8 +3411,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        7072,
-        1904
+        9920,
+        1872
       ],
       "id": "d902d6ba-0c2e-4e8f-a07f-33105131d610",
       "name": "Update record",
@@ -2631,112 +3446,12 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        7744,
-        1904
+        11200,
+        1968
       ],
       "id": "6f1db59b-ae89-449a-a9bb-234f84707dc4",
       "name": "Form4",
       "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
-              "name": "direccion_1",
-              "value": "={{ $('Form3').item.json.Direccion }}",
-              "type": "string"
-            },
-            {
-              "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
-              "name": "referencia_1",
-              "value": "={{ $('Form3').item.json.Referencia }}",
-              "type": "string"
-            },
-            {
-              "id": "33ed4566-420e-48fd-877d-df4c7a65570e",
-              "name": "Name",
-              "value": "={{ $('var_2').item.json.Name }}",
-              "type": "string"
-            },
-            {
-              "id": "251418f9-225e-42c5-b5fe-44f50ed95212",
-              "name": "nombre_empresa",
-              "value": "={{ $('var_2').item.json.nombre_empresa }}",
-              "type": "string"
-            },
-            {
-              "id": "28cc92ae-7934-4616-93c1-f93bcf765be4",
-              "name": "id_cliente_airtable",
-              "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        6880,
-        2080
-      ],
-      "id": "142f1c3f-289a-47b0-887a-46948fb4c1a8",
-      "name": "info_inicial"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
-              "name": "direccion_1",
-              "value": "={{ $('var_2').item.json.direccion_1 }}",
-              "type": "string"
-            },
-            {
-              "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
-              "name": "referencia_1",
-              "value": "={{ $('var_2').item.json.referencia_1 }}",
-              "type": "string"
-            },
-            {
-              "id": "a941c968-86ff-4db4-979a-cee03aa93ae3",
-              "name": "Name",
-              "value": "={{ $('var_2').item.json.Name }}",
-              "type": "string"
-            },
-            {
-              "id": "437e1114-1d28-437e-9758-e4cf15e15634",
-              "name": "nombre_empresa",
-              "value": "={{ $('var_2').item.json.nombre_empresa }}",
-              "type": "string"
-            },
-            {
-              "id": "5ec69d5a-0daa-46b2-aca3-7cdb7e1c2b96",
-              "name": "id_cliente_airtable",
-              "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
-              "type": "string"
-            },
-            {
-              "id": "30f6e14d-566e-4673-8beb-73e89f119821",
-              "name": "numero",
-              "value": "={{ $('var_2').item.json.numero }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        6880,
-        1680
-      ],
-      "id": "9d98a682-1031-4bb0-8ceb-4571cd915268",
-      "name": "info_inicial1"
     },
     {
       "parameters": {
@@ -2771,6 +3486,12 @@
               "name": "id_cliente_airtable",
               "value": "",
               "type": "string"
+            },
+            {
+              "id": "b1c26e66-ba40-4ec5-9c2d-491a12972811",
+              "name": "numero_de_celular",
+              "value": "={{ $('var_1').item.json.format_numero }}",
+              "type": "string"
             }
           ]
         },
@@ -2779,8 +3500,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        6992,
-        2336
+        9904,
+        2576
       ],
       "id": "884dc283-bec9-4828-9bae-573ff994e230",
       "name": "info_inicial2"
@@ -2792,7 +3513,7 @@
             {
               "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
               "name": "format_numero",
-              "value": "=+51{{ $('On form submission').item.json['Tu numero de celular'].toString().slice(-9) }}",
+              "value": "=+51{{ $('On form submission').item.json['numero_celular'].toString().slice(-9) }}",
               "type": "string"
             }
           ]
@@ -2846,14 +3567,15 @@
         "formFields": {
           "values": [
             {
-              "fieldLabel": "Tu numero de celular",
+              "fieldLabel": "Tu numero de celular habitual",
               "fieldType": "number",
+              "fieldName": "numero_celular",
               "requiredField": true
             }
           ]
         },
         "options": {
-          "formDescription": "=Coloca un numero de celular valido",
+          "formDescription": "=Coloca un numero de celular valido sin el codigo del pais",
           "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
         }
       },
@@ -2897,7 +3619,7 @@
             {
               "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
               "name": "format_numero",
-              "value": "=+51{{ $('Form5').item.json['Tu numero de celular'].toString().slice(-9) }}",
+              "value": "=+51{{ $('Form5').item.json['numero_celular'].toString().slice(-9) }}",
               "type": "string"
             }
           ]
@@ -2949,8 +3671,8 @@
             },
             {
               "id": "1d725c14-1019-47b5-9e53-7811339bf305",
-              "name": "numero",
-              "value": "={{ $json.numero }}",
+              "name": "numero_de_celular",
+              "value": "={{ $json.numero_de_celular }}",
               "type": "string"
             }
           ]
@@ -2960,8 +3682,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        7488,
-        1904
+        10944,
+        1968
       ],
       "id": "8c367390-903d-4acc-98d3-976efe7e30f9",
       "name": "info_inicial_final"
@@ -2988,8 +3710,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        8512,
-        1600
+        11968,
+        1664
       ],
       "id": "f167701b-43d8-4ec0-ba51-ceec89d4faaa",
       "name": "Form6",
@@ -3012,8 +3734,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        7984,
-        1904
+        11440,
+        1968
       ],
       "id": "c66fac97-b31b-4ad5-bf62-551ee429d4f4",
       "name": "cantidad_de_bolsas"
@@ -3045,8 +3767,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        8176,
-        1904
+        11632,
+        1968
       ],
       "id": "176b857a-b4b0-4800-8f7e-77bb8e854ed3",
       "name": "es igual o menor a 3?"
@@ -3068,8 +3790,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        8704,
-        1600
+        12160,
+        1664
       ],
       "id": "13f25bf4-cd5d-4e4c-afe1-1dcc409f5b2f",
       "name": "cantidad_de_bolsas1"
@@ -3091,8 +3813,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        8480,
-        1968
+        11936,
+        2032
       ],
       "id": "f4811fcf-556a-4d2c-88af-a5dcab467c78",
       "name": "cantidad_de_bolsas_final"
@@ -3125,8 +3847,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        8960,
-        1968
+        12416,
+        2032
       ],
       "id": "573ebca8-3217-4225-891c-2f2197f75786",
       "name": "esta_vacio_id_cliente?"
@@ -3148,8 +3870,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        9664,
-        1936
+        13120,
+        2000
       ],
       "id": "904604d4-5774-4b62-8413-822f82f58556",
       "name": "id_cliente_final"
@@ -3169,13 +3891,17 @@
           "__rl": true,
           "value": "tblVZXwp2xYvnNCgY",
           "mode": "list",
-          "cachedResultName": "Clientes",
+          "cachedResultName": "Clien. Personas",
           "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Name": "={{ $('info_inicial_final').item.json.Name }}"
+            "Name": "={{ $('info_inicial_final').item.json.Name }}",
+            "Nombre Empresa": "={{ $('info_inicial_final').item.json.nombre_empresa }}",
+            "cel_1": "={{ $('info_inicial_final').item.json.numero_de_celular }}",
+            "direccion_1": "={{ $('info_inicial_final').item.json.direccion_1 }}",
+            "referencia_1": "={{ $('info_inicial_final').item.json.referencia_1 }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -3188,7 +3914,7 @@
               "display": true,
               "type": "string",
               "readOnly": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "Name",
@@ -3254,7 +3980,7 @@
               "display": true,
               "type": "array",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "ID_autonumber",
@@ -3265,7 +3991,18 @@
               "display": true,
               "type": "string",
               "readOnly": true,
-              "removed": false
+              "removed": true
+            },
+            {
+              "id": "DNI",
+              "displayName": "DNI",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -3276,8 +4013,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        9232,
-        1824
+        12688,
+        1888
       ],
       "id": "06136380-52a3-4039-ba2e-c923cd0127ea",
       "name": "Create a record1",
@@ -3305,8 +4042,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        9472,
-        2112
+        12784,
+        2176
       ],
       "id": "f59471b9-e4cb-4e20-9b48-7de7cad2f7db",
       "name": "id_cliente"
@@ -3318,7 +4055,7 @@
             {
               "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
               "name": "id_cliente",
-              "value": "={{ $('info_inicial_final').item.json.id_cliente_airtable }}",
+              "value": "={{ $('Create a record1').item.json.id }}",
               "type": "string"
             }
           ]
@@ -3328,8 +4065,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        9440,
-        1824
+        12896,
+        1888
       ],
       "id": "fd1e9b05-3cc8-4138-8a17-e66e36e6a32b",
       "name": "id_cliente1"
@@ -3355,13 +4092,9 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Name": "={{ $('info_inicial_final').item.json.Name }}",
-            "Clientes": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
-            "Direccion": "={{ $('info_inicial_final').item.json.direccion_1 }}",
-            "Referencia": "={{ $('info_inicial_final').item.json.referencia_1 }}",
-            "Nombre de negocio": "={{ $('info_inicial_final').item.json.nombre_empresa }}",
-            "Celular": "={{ $('info_inicial_final').item.json.numero }}",
-            "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}"
+            "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}",
+            "Clien. Personas": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
+            "Estado de pedido": "Nuevo"
           },
           "matchingColumns": [],
           "schema": [
@@ -3377,41 +4110,8 @@
               "removed": true
             },
             {
-              "id": "Name",
-              "displayName": "Name",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "Direccion",
-              "displayName": "Direccion",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "Referencia",
-              "displayName": "Referencia",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "Clientes",
-              "displayName": "Clientes",
+              "id": "Clien. Personas",
+              "displayName": "Clien. Personas",
               "required": false,
               "defaultMatch": false,
               "canBeUsedToMatch": true,
@@ -3432,30 +4132,137 @@
               "removed": false
             },
             {
-              "id": "Nombre de negocio",
-              "displayName": "Nombre de negocio",
+              "id": "Estado de pedido",
+              "displayName": "Estado de pedido",
               "required": false,
               "defaultMatch": false,
               "canBeUsedToMatch": true,
               "display": true,
-              "type": "string",
+              "type": "options",
+              "options": [
+                {
+                  "name": "Nuevo",
+                  "value": "Nuevo"
+                },
+                {
+                  "name": "Aceptado",
+                  "value": "Aceptado"
+                },
+                {
+                  "name": "En ruta",
+                  "value": "En ruta"
+                },
+                {
+                  "name": "Entregado",
+                  "value": "Entregado"
+                },
+                {
+                  "name": "Cancelado",
+                  "value": "Cancelado"
+                }
+              ],
               "readOnly": false,
               "removed": false
             },
             {
-              "id": "Celular",
-              "displayName": "Celular",
+              "id": "Tipo pago",
+              "displayName": "Tipo pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Efectivo",
+                  "value": "Efectivo"
+                },
+                {
+                  "name": "Yape",
+                  "value": "Yape"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Comprobante",
+              "displayName": "Comprobante",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Boleta",
+                  "value": "Boleta"
+                },
+                {
+                  "name": "Factura",
+                  "value": "Factura"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado del pago",
+              "displayName": "Estado del pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Credito",
+                  "value": "Credito"
+                },
+                {
+                  "name": "Pagado",
+                  "value": "Pagado"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ultimo recordatorio realizado",
+              "displayName": "Ultimo recordatorio realizado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Fecha y hora para recordatorios",
+              "displayName": "Fecha y hora para recordatorios",
               "required": false,
               "defaultMatch": false,
               "canBeUsedToMatch": true,
               "display": true,
               "type": "string",
-              "readOnly": false,
-              "removed": false
+              "readOnly": true,
+              "removed": true
             },
             {
               "id": "id_autonumber",
               "displayName": "id_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Creada",
+              "displayName": "Creada",
               "required": false,
               "defaultMatch": false,
               "canBeUsedToMatch": true,
@@ -3473,8 +4280,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        9936,
-        1936
+        13392,
+        2000
       ],
       "id": "26f73c82-f8a7-4b2d-ba5b-293b9e66223a",
       "name": "Pedidos - Create a record",
@@ -3484,9 +4291,563 @@
           "name": "airtable_1"
         }
       }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+              "name": "direccion_1",
+              "value": "={{ $json.direccion }}",
+              "type": "string"
+            },
+            {
+              "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+              "name": "referencia_1",
+              "value": "={{ $json.referencia }}",
+              "type": "string"
+            },
+            {
+              "id": "a941c968-86ff-4db4-979a-cee03aa93ae3",
+              "name": "Name",
+              "value": "={{ $('var_2').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "437e1114-1d28-437e-9758-e4cf15e15634",
+              "name": "nombre_empresa",
+              "value": "={{ $('var_2').item.json.nombre_empresa }}",
+              "type": "string"
+            },
+            {
+              "id": "5ec69d5a-0daa-46b2-aca3-7cdb7e1c2b96",
+              "name": "id_cliente_airtable",
+              "value": "={{ $('var_2').item.json.id_cliente_airtable }}",
+              "type": "string"
+            },
+            {
+              "id": "30f6e14d-566e-4673-8beb-73e89f119821",
+              "name": "numero_de_celular",
+              "value": "={{ $('numero_final').item.json.format_numero }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        10336,
+        1856
+      ],
+      "id": "b9fdca89-1e6d-451f-ac68-80b4d952d263",
+      "name": "info_inicial3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+              "name": "direccion",
+              "value": "={{ $('var_2').item.json.direccion_1 }}",
+              "type": "string"
+            },
+            {
+              "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+              "name": "referencia",
+              "value": "={{ $('var_2').item.json.referencia_1 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        9728,
+        1648
+      ],
+      "id": "9d98a682-1031-4bb0-8ceb-4571cd915268",
+      "name": "direccion"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+              "name": "direccion",
+              "value": "={{ $('Form3').item.json.Direccion }}",
+              "type": "string"
+            },
+            {
+              "id": "7b3684c0-0f53-4cee-8931-e96bd96f98c3",
+              "name": "referencia",
+              "value": "={{ $('Form3').item.json.Referencia }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        9728,
+        2048
+      ],
+      "id": "142f1c3f-289a-47b0-887a-46948fb4c1a8",
+      "name": "direccion1"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "=¿Confirmas que el numero de celular mencionado arriba es correcta para comunicarnos contigo?",
+              "fieldType": "radio",
+              "fieldName": "respuesta_celular",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Si, contáctame en ese numero"
+                  },
+                  {
+                    "option": "No, quiero que me contactes en otro numero"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "=Hola {{ $('var_2').item.json.Name }}!",
+          "formDescription": "=📞 Numero de celular de contacto: <strong>{{ $('var_2').item.json.format_numero}}</strong>",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6496,
+        1824
+      ],
+      "id": "bd174eba-d3cd-446f-9022-5ce76e79b579",
+      "name": "Form7",
+      "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "=Tu numero de celular",
+              "fieldType": "number",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "=Coloca tu otro numero de celular {{ $('var_2').item.json.Name }}",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6976,
+        2000
+      ],
+      "id": "3ed81df1-0dd9-4240-b652-c326a29fe3a0",
+      "name": "Form8",
+      "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblVZXwp2xYvnNCgY",
+          "mode": "list",
+          "cachedResultName": "Clien. Personas",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
+            "cel_1": "={{ $('format_numero4').item.json.format_numero }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id_cliente",
+              "displayName": "id_cliente",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nombre Empresa",
+              "displayName": "Nombre Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cel_1",
+              "displayName": "cel_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "direccion_1",
+              "displayName": "direccion_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "referencia_1",
+              "displayName": "referencia_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pedidos",
+              "displayName": "Pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ID_autonumber",
+              "displayName": "ID_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "DNI",
+              "displayName": "DNI",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        7952,
+        1760
+      ],
+      "id": "f49b54c9-5a32-4dc9-8d5c-9b8cd2a69cd5",
+      "name": "Update record1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "30f6e14d-566e-4673-8beb-73e89f119821",
+              "name": "format_numero",
+              "value": "={{ $json.format_numero }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        8576,
+        1808
+      ],
+      "id": "02cf80e0-2323-411c-b3b6-6a180d53e4ee",
+      "name": "numero_final"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ba36557e-ae74-428e-9214-20afbed3a10a",
+              "leftValue": "={{ $('Form7').item.json['respuesta_celular'] }}",
+              "rightValue": "Si, contáctame en ese numero",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6704,
+        1824
+      ],
+      "id": "d4a9d9b0-3fd6-43dc-98fb-4b906e36d30b",
+      "name": "numero de celular?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+              "name": "format_numero",
+              "value": "={{ $('var_2').item.json.format_numero }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7328,
+        1504
+      ],
+      "id": "fbc353a1-c9a8-4ae8-adb3-2ae7ff362415",
+      "name": "numero_celular"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
+              "name": "format_numero",
+              "value": "=+51{{ $('On form submission').item.json['numero_celular'].toString().slice(-9) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7248,
+        2000
+      ],
+      "id": "af91a482-1f91-4a6e-8c68-1cfce743c115",
+      "name": "format_numero2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f2f0686d-b68b-4235-ab53-c1bb182eaf91",
+              "leftValue": "={{ $json.format_numero.toString().length }}",
+              "rightValue": 12,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        7440,
+        2000
+      ],
+      "id": "1c87c352-7979-4d92-b599-5735999e2ec3",
+      "name": "valido?1"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Tu numero de celular habitual",
+              "fieldType": "number",
+              "fieldName": "numero_celular",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formDescription": "=Coloca un numero de celular valido sin el codigo del pais",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        7760,
+        2080
+      ],
+      "id": "df1a9b1f-e67c-41a9-bac1-3362258995c7",
+      "name": "Form9",
+      "webhookId": "ac4703a6-aa96-4cf2-8a74-4b0c8ec400fb"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b6c79d8a-cecc-4443-967a-afb83302c08a",
+              "name": "format_numero",
+              "value": "=+51{{ $('Form9').item.json['numero_celular'].toString().slice(-9) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7952,
+        2080
+      ],
+      "id": "71af0a86-6073-4209-a674-f99c4a9b3936",
+      "name": "format_numero3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0ca45d6-8f44-4f82-aff3-6d3559319f95",
+              "name": "format_numero",
+              "value": "={{ $json.format_numero }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7760,
+        1872
+      ],
+      "id": "bbd43f7e-6af9-41cc-8657-6c2193f432b1",
+      "name": "format_numero4"
     }
   ],
-  "pinData": {},
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "numero_celular": 994512678,
+          "submittedAt": "2026-11-25T23:56:37.889-05:00",
+          "formMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
   "repo_name": "n8n_backups",
   "repo_owner": "Yakurumi61",
   "repo_path": "n8n_personal",
@@ -3510,6 +4871,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-18T17:59:14.937Z",
-  "versionId": "36a47e69-e3ee-4465-af15-9bce5bd93c7a"
+  "updatedAt": "2026-11-26T04:57:51.002Z",
+  "versionId": "0d8880de-92d5-4d67-a88b-295e78d243f9"
 }
