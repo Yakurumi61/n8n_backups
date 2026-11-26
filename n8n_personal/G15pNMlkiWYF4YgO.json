@@ -48,11 +48,58 @@
     "updatedAt": "2026-10-31T23:45:27.128Z"
   },
   "activeVersionId": "114e04d5-90ee-464f-8bab-4945fb5b9f65",
-  "connections": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "var_0",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "var_0": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "get - pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - pedidos": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
   "createdAt": "2026-10-31T23:42:35.036Z",
   "id": "G15pNMlkiWYF4YgO",
   "isArchived": false,
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "name": "Form. de administracion",
   "nodeGroups": [],
   "nodes": [
@@ -67,7 +114,7 @@
               "fieldOptions": {
                 "values": [
                   {
-                    "option": "Gestión de rutas"
+                    "option": "Confirmacion de pedidos nuevos"
                   }
                 ]
               }
@@ -76,7 +123,7 @@
         },
         "options": {
           "appendAttribution": false,
-          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #000000;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #454545;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #0000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #ffffff;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}"
+          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #0000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #ffffff;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}"
         }
       },
       "type": "n8n-nodes-base.formTrigger",
@@ -88,6 +135,147 @@
       "id": "87970efa-e696-4028-84ff-08751400b2c3",
       "name": "On form submission",
       "webhookId": "4d4f906c-ba2a-4c86-9da1-fe9d7593439a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ecbd601e-356c-492d-b8cb-bf5965f1c1a2",
+              "name": "custom_stylish_form",
+              "value": ":root { \t--font-family: 'Open Sans', sans-serif; \t--font-weight-normal: 400; \t--font-weight-bold: 600; \t--font-size-body: 12px; \t--font-size-label: 14px; \t--font-size-test-notice: 12px; \t--font-size-input: 14px; \t--font-size-header: 20px; \t--font-size-paragraph: 14px; \t--font-size-link: 12px; \t--font-size-error: 12px; \t--font-size-html-h1: 28px; \t--font-size-html-h2: 20px; \t--font-size-html-h3: 16px; \t--font-size-html-h4: 14px; \t--font-size-html-h5: 12px; \t--font-size-html-h6: 10px; \t--font-size-subheader: 14px;  \t/* Colors */ \t--color-background: #454545; \t--color-test-notice-text: #e6a23d; \t--color-test-notice-bg: #fefaf6; \t--color-test-notice-border: #f6dcb7; \t--color-card-bg: #000000; \t--color-card-border: #dbdfe7; \t--color-card-shadow: rgba(99, 77, 255, 0.06); \t--color-link: #ffffff; \t--color-header: #ffffff; \t--color-label: #ffffff; \t--color-input-border: #dbdfe7; \t--color-input-text: #0000000; \t--color-focus-border: rgb(90, 76, 194); \t--color-submit-btn-bg: #FFA500; \t--color-submit-btn-text: #000000; \t--color-error: #ea1f30; \t--color-required: #ff6d5a; \t--color-clear-button-bg: #FFA500; \t--color-html-text: #ffffff; \t--color-html-link: #ffffff; \t--color-header-subtext: #7e8186;  \t/* Border Radii */ \t--border-radius-card: 8px; \t--border-radius-input: 6px; \t--border-radius-clear-btn: 50%; \t--card-border-radius: 8px;  \t/* Spacing */ \t--padding-container-top: 24px; \t--padding-card: 24px; \t--padding-test-notice-vertical: 12px; \t--padding-test-notice-horizontal: 24px; \t--margin-bottom-card: 16px; \t--padding-form-input: 12px; \t--card-padding: 24px; \t--card-margin-bottom: 16px;  \t/* Dimensions */ \t--container-width: 448px; \t--submit-btn-height: 48px; \t--checkbox-size: 18px;  \t/* Others */ \t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow); \t--opacity-placeholder: 0.5; }",
+              "type": "string"
+            },
+            {
+              "id": "b760aa59-c917-4201-a435-1898915d8319",
+              "name": "tipo_de_form",
+              "value": "={{ $('On form submission').item.json['¿Que vas hacer?'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b0a6f5ec-da28-4da3-9aa1-803a94b66fdd",
+      "name": "var_0"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('var_0').item.json.tipo_de_form }}",
+                    "rightValue": "Confirmacion de pedidos nuevos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a3c18535-8611-4c69-8dcd-b4001bb942d4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Confirmacion pedidos"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7da9397c-3f5c-4fa7-85a3-f7a8c8f21be5",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "filterByFormula": "{Estado de pedido} = \"Nuevo\"",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        -176
+      ],
+      "id": "44e19baf-3d3b-4af1-b72f-5445236e4242",
+      "name": "get - pedidos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "39578d9b-e340-4eea-914c-f4e18c92314f",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1040,
+        -176
+      ],
+      "id": "59ce3222-f716-46ec-970a-0686fc5b436e",
+      "name": "If"
     }
   ],
   "pinData": {},
@@ -110,6 +298,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-10-31T23:45:23.445Z",
-  "versionId": "114e04d5-90ee-464f-8bab-4945fb5b9f65"
+  "updatedAt": "2026-11-26T05:00:57.766Z",
+  "versionId": "8da25668-64df-4eab-9644-0e5da49c3e14"
 }
