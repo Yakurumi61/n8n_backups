@@ -1,53 +1,7 @@
 {
-  "active": true,
-  "activeVersion": {
-    "versionId": "114e04d5-90ee-464f-8bab-4945fb5b9f65",
-    "workflowId": "G15pNMlkiWYF4YgO",
-    "nodes": [
-      {
-        "parameters": {
-          "formTitle": "Formulario de administracion",
-          "formFields": {
-            "values": [
-              {
-                "fieldLabel": "¿Que vas hacer?",
-                "fieldType": "radio",
-                "fieldOptions": {
-                  "values": [
-                    {
-                      "option": "Gestión de rutas"
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "options": {
-            "appendAttribution": false,
-            "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #000000;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #454545;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #0000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #ffffff;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}"
-          }
-        },
-        "type": "n8n-nodes-base.formTrigger",
-        "typeVersion": 2.6,
-        "position": [
-          0,
-          0
-        ],
-        "id": "87970efa-e696-4028-84ff-08751400b2c3",
-        "name": "On form submission",
-        "webhookId": "4d4f906c-ba2a-4c86-9da1-fe9d7593439a"
-      }
-    ],
-    "connections": {},
-    "nodeGroups": [],
-    "authors": "Jose Caceres",
-    "name": "Version 114e04d5",
-    "description": "",
-    "autosaved": true,
-    "createdAt": "2026-10-31T23:45:23.453Z",
-    "updatedAt": "2026-10-31T23:45:27.128Z"
-  },
-  "activeVersionId": "114e04d5-90ee-464f-8bab-4945fb5b9f65",
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
   "connections": {
     "On form submission": {
       "main": [
@@ -86,7 +40,466 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "existen pedidos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "existen pedidos?": {
+      "main": [
+        [
+          {
+            "node": "var_20",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "var_20": {
+      "main": [
+        [
+          {
+            "node": "Aggregate6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate6": {
+      "main": [
+        [
+          {
+            "node": "Form13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form13": {
+      "main": [
+        [
+          {
+            "node": "get - pedidos1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - pedidos1": {
+      "main": [
+        [
+          {
+            "node": "pedido_a_gestionar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido_a_gestionar": {
+      "main": [
+        [
+          {
+            "node": "get - pedidos2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - pedidos2": {
+      "main": [
+        [
+          {
+            "node": "existen pedidos a credito?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "pedidos_credito",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "existen pedidos a credito?": {
+      "main": [
+        [
+          {
+            "node": "pedido_var",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "pedidos_credito1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido_var": {
+      "main": [
+        [
+          {
+            "node": "pedido_resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido_resumen": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedidos_credito": {
+      "main": [
+        [
+          {
+            "node": "pedidos_credito_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedidos_credito1": {
+      "main": [
+        [
+          {
+            "node": "pedidos_credito_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedidos_credito_final": {
+      "main": [
+        [
+          {
+            "node": "html_descripcion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "html_descripcion": {
+      "main": [
+        [
+          {
+            "node": "confirmar info pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "respuesta_info_pedido": {
+      "main": [
+        [
+          {
+            "node": "cancelo pedido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "puso a credito?": {
+      "main": [
+        [
+          {
+            "node": "html_descripcion1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "html_descripcion_resumen_pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "confirmar info pedido": {
+      "main": [
+        [
+          {
+            "node": "respuesta_info_pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "html_descripcion1": {
+      "main": [
+        [
+          {
+            "node": "¿Cuántos dias sera el credito?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cancelo pedido?": {
+      "main": [
+        [
+          {
+            "node": "razon cancelacion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "puso a credito?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Cuántos dias sera el credito?": {
+      "main": [
+        [
+          {
+            "node": "Definir envio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Definir envio": {
+      "main": [
+        [
+          {
+            "node": "envio hoy?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "envio hoy?": {
+      "main": [
+        [
+          {
+            "node": "fecha_de_envio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Definir envio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Definir envio1": {
+      "main": [
+        [
+          {
+            "node": "fecha_de_envio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fecha_de_envio1": {
+      "main": [
+        [
+          {
+            "node": "Form16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fecha_de_envio": {
+      "main": [
+        [
+          {
+            "node": "get - repartidores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record": {
+      "main": [
+        []
+      ]
+    },
+    "Form15": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "razon cancelacion": {
+      "main": [
+        [
+          {
+            "node": "Form15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form16": {
+      "main": [
+        [
+          {
+            "node": "Update record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Form17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - repartidores": {
+      "main": [
+        [
+          {
+            "node": "repartidores_var",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "repartidores_var": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "repartidores_resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "repartidores_resumen": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pago por adelantado?": {
+      "main": [
+        [
+          {
+            "node": "pago por adelantado?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pago por adelantado?1": {
+      "main": [
+        [
+          {
+            "node": "Pago por adelantado y  precio pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Definir cliente pago adelantado y precio pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "html_descripcion_resumen_pedido": {
+      "main": [
+        [
+          {
+            "node": "pago por adelantado?",
             "type": "main",
             "index": 0
           }
@@ -100,12 +513,13 @@
   "meta": {
     "templateCredsSetupCompleted": true
   },
-  "name": "Form. de administracion",
+  "name": "Form. de administracion v1",
   "nodeGroups": [],
   "nodes": [
     {
       "parameters": {
-        "formTitle": "Formulario de administracion",
+        "formTitle": "Formulario de administracion Yacu Rumi",
+        "formDescription": "=<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">",
         "formFields": {
           "values": [
             {
@@ -114,16 +528,27 @@
               "fieldOptions": {
                 "values": [
                   {
-                    "option": "Confirmacion de pedidos nuevos"
+                    "option": "=Confirmacion de pedidos nuevos"
+                  },
+                  {
+                    "option": "Agregar pedidos antiguos a rutas"
+                  },
+                  {
+                    "option": "Editar pedidos"
+                  },
+                  {
+                    "option": "Crear pedido"
                   }
                 ]
-              }
+              },
+              "requiredField": true
             }
           ]
         },
         "options": {
           "appendAttribution": false,
-          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #0000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #ffffff;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}"
+          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 23px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #60a5fa;\n\t--color-header-subtext: #ffffff;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 1;\n}\n\na {\n  color: #60a5fa !important;\n}\n\n/* Aplica blanco a párrafos y listas, EXCEPTO a los mensajes de error */\np:not([class*=\"error\"]), ul, li, strong {\n  color: #ffffff !important;\n}\n\n/* Asegura que el mensaje \"This field is required\" use el color de error */\np[class*=\"error\"] {\n  color: var(--color-error) !important;\n}\n",
+          "showHeaders": true
         }
       },
       "type": "n8n-nodes-base.formTrigger",
@@ -143,13 +568,25 @@
             {
               "id": "ecbd601e-356c-492d-b8cb-bf5965f1c1a2",
               "name": "custom_stylish_form",
-              "value": ":root { \t--font-family: 'Open Sans', sans-serif; \t--font-weight-normal: 400; \t--font-weight-bold: 600; \t--font-size-body: 12px; \t--font-size-label: 14px; \t--font-size-test-notice: 12px; \t--font-size-input: 14px; \t--font-size-header: 20px; \t--font-size-paragraph: 14px; \t--font-size-link: 12px; \t--font-size-error: 12px; \t--font-size-html-h1: 28px; \t--font-size-html-h2: 20px; \t--font-size-html-h3: 16px; \t--font-size-html-h4: 14px; \t--font-size-html-h5: 12px; \t--font-size-html-h6: 10px; \t--font-size-subheader: 14px;  \t/* Colors */ \t--color-background: #454545; \t--color-test-notice-text: #e6a23d; \t--color-test-notice-bg: #fefaf6; \t--color-test-notice-border: #f6dcb7; \t--color-card-bg: #000000; \t--color-card-border: #dbdfe7; \t--color-card-shadow: rgba(99, 77, 255, 0.06); \t--color-link: #ffffff; \t--color-header: #ffffff; \t--color-label: #ffffff; \t--color-input-border: #dbdfe7; \t--color-input-text: #0000000; \t--color-focus-border: rgb(90, 76, 194); \t--color-submit-btn-bg: #FFA500; \t--color-submit-btn-text: #000000; \t--color-error: #ea1f30; \t--color-required: #ff6d5a; \t--color-clear-button-bg: #FFA500; \t--color-html-text: #ffffff; \t--color-html-link: #ffffff; \t--color-header-subtext: #7e8186;  \t/* Border Radii */ \t--border-radius-card: 8px; \t--border-radius-input: 6px; \t--border-radius-clear-btn: 50%; \t--card-border-radius: 8px;  \t/* Spacing */ \t--padding-container-top: 24px; \t--padding-card: 24px; \t--padding-test-notice-vertical: 12px; \t--padding-test-notice-horizontal: 24px; \t--margin-bottom-card: 16px; \t--padding-form-input: 12px; \t--card-padding: 24px; \t--card-margin-bottom: 16px;  \t/* Dimensions */ \t--container-width: 448px; \t--submit-btn-height: 48px; \t--checkbox-size: 18px;  \t/* Others */ \t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow); \t--opacity-placeholder: 0.5; }",
+              "value": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 23px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #000000;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #60a5fa;\n\t--color-header-subtext: #ffffff;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 1;\n}\n\na {\n  color: #60a5fa !important;\n}\n\n/* Aplica blanco a párrafos y listas, EXCEPTO a los mensajes de error */\np:not([class*=\"error\"]), ul, li, strong {\n  color: #ffffff !important;\n}\n\n/* Asegura que el mensaje \"This field is required\" use el color de error */\np[class*=\"error\"] {\n  color: var(--color-error) !important;\n}\n",
               "type": "string"
             },
             {
               "id": "b760aa59-c917-4201-a435-1898915d8319",
               "name": "tipo_de_form",
               "value": "={{ $('On form submission').item.json['¿Que vas hacer?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5298d7f5-9ece-45b8-a6f5-50caa0861e33",
+              "name": "link_reiniciar_form",
+              "value": "=<p>Psd: Si deseas reiniciar este formulario, <a href=\"https://appn8n.yacurumitech.store/form/4d4f906c-ba2a-4c86-9da1-fe9d7593439a\">haz click aquí</a></p>",
+              "type": "string"
+            },
+            {
+              "id": "ee7af2be-45b9-4c32-8e34-c5dd173434f6",
+              "name": "form_url",
+              "value": "https://appn8n.yacurumitech.store/form/4d4f906c-ba2a-4c86-9da1-fe9d7593439a",
               "type": "string"
             }
           ]
@@ -225,7 +662,14 @@
           "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
         },
         "filterByFormula": "{Estado de pedido} = \"Nuevo\"",
-        "options": {}
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Creada"
+            }
+          ]
+        }
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
@@ -255,12 +699,12 @@
           "conditions": [
             {
               "id": "39578d9b-e340-4eea-914c-f4e18c92314f",
-              "leftValue": "",
+              "leftValue": "={{ $json.id }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
-                "operation": "equals",
-                "name": "filter.operator.equals"
+                "operation": "notEmpty",
+                "singleValue": true
               }
             }
           ],
@@ -275,10 +719,2274 @@
         -176
       ],
       "id": "59ce3222-f716-46ec-970a-0686fc5b436e",
-      "name": "If"
+      "name": "existen pedidos?"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n\n<h2 style=\"margin-bottom: 16px;\">No se encontro ninguna pedido nuevo</h2>\n\n<a href=\"{{ $('var_0').item.json.form_url }}\" style=\"color: white; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a> \n\n\n</div>"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1328,
+        -64
+      ],
+      "id": "d13bc880-8c0e-4e6d-89c3-977fcfdd0ac7",
+      "name": "Form",
+      "webhookId": "8faa38e0-6969-44f4-8818-4c921e7674cf"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n\n  {\n    \"fieldLabel\": \"¿Que pedido nuevo vas a gestionar?\",\n    \"fieldType\": \"radio\",\n    \"fieldName\":\"pedido_a_gestionar\",\n    \"fieldOptions\": {\n      \"values\":{{ JSON.stringify($json.values) }}\n    },\n    \"requiredField\": true,\n    \"defaultValue\": \"{{ $('Aggregate6').item.json.values[0].option }}\"\n  }\n\n]\n",
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Tenemos {{ $('Aggregate6').item.json.values.length }} pedidos nuevos a gestionar",
+          "formDescription": "=De forma predeterminada se prioriza gestionar desde el pedido mas antiguo hasta el mas reciente, el que esta marcado ahora es el mas antiguo\n\n{{ $('var_0').item.json.link_reiniciar_form }}",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "7166572d-ffa3-4ced-bbb0-8b559d508ff7",
+      "name": "Form13",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1776,
+        -368
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "option",
+              "value": "={{ $json.fields['Name (de Clien. Personas)'][0] }} | {{ $json.fields['Cantidad de bolsas'] }} bolsas | {{ DateTime.fromISO($('get - pedidos').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8ace8398-4aef-4ae9-a965-60b376d5efac",
+      "name": "var_20",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        -368
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "values",
+        "options": {}
+      },
+      "id": "548a3ed7-d89a-4c00-a4f2-52845910a2d7",
+      "name": "Aggregate6",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        -368
+      ]
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "options": {
+          "formTitle": "Elige el pedido a gestionar",
+          "formDescription": "=De forma predeterminada se prioriza gestionar desde el pedido mas antiguo hasta el mas reciente, el que esta marcado ahora es el mas antiguo\n\n{{ $('var_0').item.json.link_reiniciar_form }}",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "85c7fbc8-7987-4892-ba30-eefae5cba4ce",
+      "name": "Form14",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1600,
+        -672
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "filterByFormula": "={id_pedido_n8n_1} = \"{{$('Form13').item.json.pedido_a_gestionar}}\"",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Creada"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        -368
+      ],
+      "id": "a7d55cbb-a4ee-4d10-9f5f-8a6f8bc17193",
+      "name": "get - pedidos1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
+              "name": "cantidad_bolsas",
+              "value": "={{ $('get - pedidos1').item.json.fields['Cantidad de bolsas'] }}",
+              "type": "number"
+            },
+            {
+              "id": "4a8c9157-cf80-4a95-9836-2affc1a3ab24",
+              "name": "id_pedido_airtable",
+              "value": "={{ $('get - pedidos1').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69b260a3-359e-4db2-b765-2d646a1eae24",
+              "name": "dia_hora_pedido",
+              "value": "={{ DateTime.fromISO($('get - pedidos1').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            },
+            {
+              "id": "7d0b7187-b682-4ad4-b3e5-f8fe3fa5f0f2",
+              "name": "nombre_cliente",
+              "value": "={{$('get - pedidos1').item.json.fields['Name (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "369c89db-01df-4f5c-96e1-7211428b1168",
+              "name": "nombre_empresa",
+              "value": "={{ $('get - pedidos1').item.json.fields['Nombre Empresa (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "b932de6e-9316-4401-9bd8-aea0d3999b49",
+              "name": "cel_cliente",
+              "value": "={{ $('get - pedidos1').item.json.fields['cel_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "86d1656f-533c-42de-9431-21da3b792cdd",
+              "name": "dir_cliente",
+              "value": "={{ $('get - pedidos1').item.json.fields['direccion_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "1b7432f2-216c-41e5-8932-36dbc723471e",
+              "name": "dir_referencia_cliente",
+              "value": "={{ $('get - pedidos1').item.json.fields['referencia_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "fb99444d-725c-4aa8-b3de-b07116f69ca4",
+              "name": "id_pedido",
+              "value": "={{ $('get - pedidos1').item.json.fields.id_pedidos }}",
+              "type": "string"
+            },
+            {
+              "id": "4f56dcac-f378-4006-af3d-f4057554805b",
+              "name": "id_persona_pedido",
+              "value": "={{ $('get - pedidos1').item.json.fields['Clien. Personas'][0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2224,
+        -368
+      ],
+      "id": "6d9f9cc6-5b8a-4a56-8609-354f588d4b69",
+      "name": "pedido_a_gestionar"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "filterByFormula": "=AND( {id_record (de Clien. Personas)} = \"{{ $('pedido_a_gestionar').item.json.id_persona_pedido }}\",\n{Estado del pago} = \"Credito\"\n)",
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Creada"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2528,
+        -368
+      ],
+      "id": "4341b8e4-9a39-41ea-a961-70efece5c98f",
+      "name": "get - pedidos2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## buscar pedidos en credito",
+        "height": 416,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2496,
+        -496
+      ],
+      "id": "e9f82c7a-209c-40a8-b762-9ef0109a1444",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "39578d9b-e340-4eea-914c-f4e18c92314f",
+              "leftValue": "={{ $('get - pedidos2').item.json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2752,
+        -368
+      ],
+      "id": "8416de8a-ace4-4cab-9fe9-f63840ddfa1c",
+      "name": "existen pedidos a credito?"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "resumen_pedido_credito"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4a8ee580-64df-4166-ab3b-64edc9c0e63a",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3440,
+        -432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
+              "name": "cantidad_bolsas",
+              "value": "={{ $('get - pedidos2').item.json.fields['Cantidad de bolsas'] }}",
+              "type": "number"
+            },
+            {
+              "id": "4a8c9157-cf80-4a95-9836-2affc1a3ab24",
+              "name": "id_pedido_airtable",
+              "value": "={{ $('get - pedidos2').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69b260a3-359e-4db2-b765-2d646a1eae24",
+              "name": "dia_hora_pedido",
+              "value": "={{ DateTime.fromISO($('get - pedidos2').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            },
+            {
+              "id": "fb99444d-725c-4aa8-b3de-b07116f69ca4",
+              "name": "id_pedido",
+              "value": "={{ $('get - pedidos2').item.json.fields.id_pedidos }}",
+              "type": "string"
+            },
+            {
+              "id": "82c0257d-eea6-496e-b1d9-a1c3044b24a3",
+              "name": "monto_que_debe",
+              "value": "={{ $('get - pedidos2').item.json.fields['Monto total a pagar'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2976,
+        -432
+      ],
+      "id": "bcdd97d4-c470-4848-94c5-9ba66bb60c2f",
+      "name": "pedido_var"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "resumen_pedido_credito",
+              "value": "=&nbsp;&nbsp;&bull; <strong>ID pedido: {{ $('pedido_var').item.json.id_pedido }}</strong><br>\n\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9702; Monto a debe: S/{{ $('pedido_var').item.json.monto_que_debe }}<br>\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9702; Fecha y hora: {{ $('pedido_var').item.json.dia_hora_pedido }}<br>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f991d8b1-715f-4862-9c41-ad1f76d953bb",
+      "name": "pedido_resumen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3232,
+        -432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "resumen_pedido_credito",
+              "value": "={{ $('Aggregate').item.json.resumen_pedido_credito.join(\"<br>\") }}",
+              "type": "string"
+            },
+            {
+              "id": "ac2b04a3-a1cc-4675-8ea3-ebb2baf913e4",
+              "name": "cant_ped_creditos",
+              "value": "={{ $('Aggregate').item.json.resumen_pedido_credito.length }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b93ab31f-9cd9-4ef9-a0a3-53c76a75b2a0",
+      "name": "pedidos_credito",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3632,
+        -432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "resumen_pedido_credito",
+              "value": "=",
+              "type": "string"
+            },
+            {
+              "id": "ac2b04a3-a1cc-4675-8ea3-ebb2baf913e4",
+              "name": "cant_ped_creditos",
+              "value": "=0",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41f20efa-2b6c-4ec8-8b20-461d4ad9260b",
+      "name": "pedidos_credito1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3632,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "resumen_pedido_credito",
+              "value": "={{ $json.resumen_pedido_credito }}",
+              "type": "string"
+            },
+            {
+              "id": "ac2b04a3-a1cc-4675-8ea3-ebb2baf913e4",
+              "name": "cant_ped_creditos",
+              "value": "={{ $json.cant_ped_creditos }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9417c870-5567-4f00-8861-1f503343bbda",
+      "name": "pedidos_credito_final",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3888,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dbc54e-ca19-4d3b-af89-ca06430d11e2",
+              "name": "html_descripcion",
+              "value": "=<div>\n  <p>Este es el resumen del pedido, sin embargo, comunícate con el cliente <a href=\"https://wa.me/{{ $('pedido_a_gestionar').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">haciendo click aqui</a> para confirmar ciertos aspectos del pedido:</p>\n\n  <p>\n    <strong>👤 Nombre:</strong> {{ $('pedido_a_gestionar').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_a_gestionar').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_a_gestionar').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_a_gestionar').item.json.dir_cliente }} | {{ $('pedido_a_gestionar').item.json.dir_referencia_cliente }}<br>\n    <strong>🕒 Día y hora del pedido:</strong> {{ $('pedido_a_gestionar').item.json.dia_hora_pedido }}\n  </p>\n  \n  <p>=======================================</p>\n\n  <p>\n    {{ $if($('pedidos_credito_final').item.json.cant_ped_creditos > 0 , \"<strong>ESTE CLIENTE AUN NO HA PAGADO ESTOS PEDIDOS:</strong><br><br>\"+$('pedidos_credito_final').item.json.resumen_pedido_credito+\"<br>=======================================\",\"\")}}\n\n    \n  </p>\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4112,
+        -336
+      ],
+      "id": "239f49ce-e64d-4aea-a9e1-d92cbedf44c4",
+      "name": "html_descripcion"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "528c31e6-b615-485b-86cc-8ce377d2a021",
+              "name": "precio_cada_bolsa",
+              "value": "={{ $('confirmar info pedido').item.json.precio_cada_bolsa }}",
+              "type": "number"
+            },
+            {
+              "id": "393b218f-cdc5-49f5-a136-e97abc3f5273",
+              "name": "peso_bolsas",
+              "value": "={{ $('confirmar info pedido').item.json.peso_bolsas }}",
+              "type": "number"
+            },
+            {
+              "id": "947d4eac-6aa3-4a22-8bd5-122ecc46900d",
+              "name": "cantidad_bolsas",
+              "value": "={{ $('confirmar info pedido').item.json.cantidad_bolsas }}",
+              "type": "number"
+            },
+            {
+              "id": "7634deef-748f-4f02-8c8c-f32e07b1230f",
+              "name": "tipo_pago_pedido",
+              "value": "={{ $('confirmar info pedido').item.json.tipo_pago_pedido }}",
+              "type": "string"
+            },
+            {
+              "id": "8eae7732-e06d-4e4a-bece-f7703928c871",
+              "name": "facturacion_pedido",
+              "value": "={{ $('confirmar info pedido').item.json.facturacion_pedido }}",
+              "type": "string"
+            },
+            {
+              "id": "7bbee0da-f45d-4ca7-9908-7980b12e450b",
+              "name": "credito_pedido",
+              "value": "={{ $('confirmar info pedido').item.json.credito_pedido }}",
+              "type": "string"
+            },
+            {
+              "id": "5fda6917-2c6a-43b5-95b6-10ced39aeb03",
+              "name": "cancelar_pedido",
+              "value": "={{ $('confirmar info pedido').item.json.cancelar_pedido }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4576,
+        -336
+      ],
+      "id": "dc037a01-0211-44b9-81d3-9e24ecb494c4",
+      "name": "respuesta_info_pedido"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1ca4bf95-bc29-4a27-b8a9-6b3c3a52fb3c",
+              "leftValue": "={{ $('respuesta_info_pedido').item.json.credito_pedido }}",
+              "rightValue": "Si",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        5104,
+        144
+      ],
+      "id": "8d0c3691-4bfc-4599-80b1-fc6f5fa42c22",
+      "name": "puso a credito?"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ $('html_descripcion1').item.json.html_descripcion }}"
+            },
+            {
+              "fieldLabel": "=¿Cuántos días darás al cliente para que termine de pagarte?",
+              "fieldType": "number",
+              "fieldName": "dias_credito",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Cuánto cobraras por todo este pedido? (se calculo de forma autoamtica en base al costo de cada paquete y cantidad pero puedes aditarlo si deseas)",
+              "fieldType": "number",
+              "fieldName": "precio_final_pedido",
+              "defaultValue": "={{ $('respuesta_info_pedido').item.json.precio_cada_bolsa *  $('respuesta_info_pedido').item.json.cantidad_bolsas}}",
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define los dias de credito que daras",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "9ffb1f2a-bbfc-48ba-a376-d0c766d2dc22",
+      "name": "¿Cuántos dias sera el credito?",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5664,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ $('html_descripcion').item.json.html_descripcion }}"
+            },
+            {
+              "fieldLabel": "Precio de cada bolsa",
+              "fieldType": "number",
+              "fieldName": "precio_cada_bolsa",
+              "defaultValue": "3.5",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Peso de cada bolsa (en kg)",
+              "fieldType": "number",
+              "fieldName": "peso_bolsas",
+              "defaultValue": "3.5",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Cantidad de bolsas",
+              "fieldType": "number",
+              "fieldName": "cantidad_bolsas",
+              "defaultValue": "={{ $('pedido_a_gestionar').item.json.cantidad_bolsas }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tipo de pago (confirmar con el cliente)",
+              "fieldType": "radio",
+              "fieldName": "tipo_pago_pedido",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Efectivo"
+                  },
+                  {
+                    "option": "Yape"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Factura o boleta simple?",
+              "fieldType": "radio",
+              "fieldName": "facturacion_pedido",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Factura"
+                  },
+                  {
+                    "option": "Boleta Simple"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿El cliente pide que el pago del hielo sea a crédito? Osea, que se pague en otra fecha?",
+              "fieldType": "radio",
+              "fieldName": "credito_pedido",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Si"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Deseas cancelar este pedido o todo esta bien?",
+              "fieldType": "radio",
+              "fieldName": "cancelar_pedido",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Todo bien"
+                  },
+                  {
+                    "option": "Cancelar pedido"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Confirma la informacion del pedido con el codigo \"{{ $('pedido_a_gestionar').item.json.id_pedido }}\"",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "2f723896-1162-42d8-8c4f-6369d71018bc",
+      "name": "confirmar info pedido",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4368,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dbc54e-ca19-4d3b-af89-ca06430d11e2",
+              "name": "html_descripcion",
+              "value": "=<div>\n  <h3>Resumen del pedido:</h2>\n\n  <p>\n    <strong>🏷️ Precio de cada bolsa:</strong>S/{{ $('respuesta_info_pedido').item.json.precio_cada_bolsa }}<br>\n    <strong>⚖️ Peso de cada bolsa: </strong>{{ $('respuesta_info_pedido').item.json.peso_bolsas }} KG<br>\n<strong>🛍️ Cantidad de bolsas: </strong>{{ $('respuesta_info_pedido').item.json.cantidad_bolsas }}<br>\n<strong>💳  Tipo de pago: </strong>{{ $('respuesta_info_pedido').item.json.tipo_pago_pedido }}<br>\n<strong>🧾  Tipo comprobante: </strong>{{ $('respuesta_info_pedido').item.json.facturacion_pedido }}<br>\n    <strong>🕒 Día y hora realizacion del pedido:</strong> {{ $('pedido_a_gestionar').item.json.dia_hora_pedido }}\n  </p>\n  \n  <p>=======================================</p>\n\n  <p>\n<h3>Informacion de cliente:</h2>\n  <p>\n    <strong>👤 Nombre:</strong> {{ $('pedido_a_gestionar').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_a_gestionar').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_a_gestionar').item.json.cel_cliente }}</a>\n    <strong>📍 Dirección:</strong> {{ $('pedido_a_gestionar').item.json.dir_cliente }} | {{ $('pedido_a_gestionar').item.json.dir_referencia_cliente }}<br>\n  </p>\n\n  </p>\n<p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5424,
+        -336
+      ],
+      "id": "29a1a036-34c0-47bd-a53b-20d9adc7c840",
+      "name": "html_descripcion1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1ca4bf95-bc29-4a27-b8a9-6b3c3a52fb3c",
+              "leftValue": "={{ $('respuesta_info_pedido').item.json.cancelar_pedido}}",
+              "rightValue": "Cancelar pedido",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4800,
+        -336
+      ],
+      "id": "a6dc2101-39c4-4756-be44-26a820e22447",
+      "name": "cancelo pedido?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1ca4bf95-bc29-4a27-b8a9-6b3c3a52fb3c",
+              "leftValue": "={{ $('Definir envio').item.json.definir_envio }}",
+              "rightValue": "Hoy se envia",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6144,
+        -336
+      ],
+      "id": "ec140b9e-adaf-4a84-b35e-9ccd294b10a2",
+      "name": "envio hoy?"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "¿El pedido se enviara hoy u otro dia?",
+              "fieldType": "radio",
+              "fieldName": "definir_envio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Hoy se envia"
+                  },
+                  {
+                    "option": "Otro dia"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define la fecha de envio del pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "263b026f-2494-47b9-89cf-84d70dc26fdb",
+      "name": "Definir envio",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5904,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "=Elige la fecha en donde se enviara el pedido",
+              "fieldType": "date",
+              "fieldName": "fecha_envio_pedido",
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define la fecha de envio del pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "afdcc7c1-add7-4cff-97d8-8ac24ab5edb0",
+      "name": "Definir envio1",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6848,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dbc54e-ca19-4d3b-af89-ca06430d11e2",
+              "name": "fecha_de_envio",
+              "value": "={{ $now.setZone('America/Lima').toFormat('dd/MM/yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6816,
+        -640
+      ],
+      "id": "418a2069-3c52-447b-8deb-fbbf6bc31810",
+      "name": "fecha_de_envio"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dbc54e-ca19-4d3b-af89-ca06430d11e2",
+              "name": "fecha_de_envio",
+              "value": "={{ DateTime.fromISO($('Definir envio1').item.json.fecha_envio_pedido, { zone: 'America/Lima' }).toFormat('dd/MM/yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7072,
+        -176
+      ],
+      "id": "ac08f65a-f0a3-42c2-9703-216818283997",
+      "name": "fecha_de_envio1"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_a_gestionar').item.json.id_pedido_airtable }}",
+            "Estado de pedido": "Cancelado",
+            "Notas Yaku Rumi": "={{ $('razon cancelacion').item.json.razon_cancelacion_pedido }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id_pedidos",
+              "displayName": "id_pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Clien. Personas",
+              "displayName": "Clien. Personas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de bolsas",
+              "displayName": "Cantidad de bolsas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado de pedido",
+              "displayName": "Estado de pedido",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Nuevo",
+                  "value": "Nuevo"
+                },
+                {
+                  "name": "Aceptado",
+                  "value": "Aceptado"
+                },
+                {
+                  "name": "En ruta",
+                  "value": "En ruta"
+                },
+                {
+                  "name": "Entregado",
+                  "value": "Entregado"
+                },
+                {
+                  "name": "Cancelado",
+                  "value": "Cancelado"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tipo pago",
+              "displayName": "Tipo pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Efectivo",
+                  "value": "Efectivo"
+                },
+                {
+                  "name": "Yape",
+                  "value": "Yape"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Comprobante",
+              "displayName": "Comprobante",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Boleta",
+                  "value": "Boleta"
+                },
+                {
+                  "name": "Factura",
+                  "value": "Factura"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado del pago",
+              "displayName": "Estado del pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Credito",
+                  "value": "Credito"
+                },
+                {
+                  "name": "Pagado",
+                  "value": "Pagado"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ultimo recordatorio realizado",
+              "displayName": "Ultimo recordatorio realizado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Fecha y hora para recordatorios",
+              "displayName": "Fecha y hora para recordatorios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notas",
+              "displayName": "Notas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Name (de Clien. Personas)",
+              "displayName": "Name (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Creada",
+              "displayName": "Creada",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "cel_1 (de Clien. Personas)",
+              "displayName": "cel_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_pedido_n8n_1",
+              "displayName": "id_pedido_n8n_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Precio x bolsa",
+              "displayName": "Precio x bolsa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto a cobrar",
+              "displayName": "Monto a cobrar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto pagado",
+              "displayName": "Monto pagado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notas Yaku Rumi",
+              "displayName": "Notas Yaku Rumi",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre Empresa (de Clien. Personas)",
+              "displayName": "Nombre Empresa (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "direccion_1 (de Clien. Personas)",
+              "displayName": "direccion_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "referencia_1 (de Clien. Personas)",
+              "displayName": "referencia_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_record (de Clien. Personas)",
+              "displayName": "id_record (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_autonumber",
+              "displayName": "id_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Monto total a pagar",
+              "displayName": "Monto total a pagar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Fecha de envio",
+              "displayName": "Fecha de envio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        5504,
+        -736
+      ],
+      "id": "b712ea97-c7bd-4cc6-96ac-4a78fa0deb9d",
+      "name": "Update record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Actualizar pedido a cancelado",
+        "height": 288,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5008,
+        -832
+      ],
+      "id": "91ea3f4e-be20-4f40-8805-2358abefee05",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n\n<h2 style=\"margin-bottom: 16px;\">El pedido fue cancelado</h2>\n\n<a href=\"{{ $('var_0').item.json.form_url }}\" style=\"color: white; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a> \n\n\n</div>",
+        "limitWaitTime": true
+      },
+      "id": "4a846594-1eaf-40a5-8177-42b2d92ca562",
+      "name": "Form15",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5296,
+        -736
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "¿Por qué se cancelo pedido?",
+              "fieldType": "textarea",
+              "placeholder": "razon_cancelacion_pedido",
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Menciona porque se cancelo el pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "de14516c-bd5a-47f2-a251-6806c68895ad",
+      "name": "razon cancelacion",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5104,
+        -736
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Hacer pedido otro dia",
+        "height": 288,
+        "width": 992
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6768,
+        -256
+      ],
+      "id": "4e8af242-30db-4c6a-a3de-ecce38b868bb",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_a_gestionar').item.json.id_pedido_airtable }}",
+            "Estado de pedido": "Aceptado",
+            "Fecha de envio": "={{ $('fecha_de_envio1').item.json.fecha_de_envio.replaceAll(\"/\",\"-\") }}T00:00:00"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id_pedidos",
+              "displayName": "id_pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Clien. Personas",
+              "displayName": "Clien. Personas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de bolsas",
+              "displayName": "Cantidad de bolsas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado de pedido",
+              "displayName": "Estado de pedido",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Nuevo",
+                  "value": "Nuevo"
+                },
+                {
+                  "name": "Aceptado",
+                  "value": "Aceptado"
+                },
+                {
+                  "name": "En ruta",
+                  "value": "En ruta"
+                },
+                {
+                  "name": "Entregado",
+                  "value": "Entregado"
+                },
+                {
+                  "name": "Cancelado",
+                  "value": "Cancelado"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tipo pago",
+              "displayName": "Tipo pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Efectivo",
+                  "value": "Efectivo"
+                },
+                {
+                  "name": "Yape",
+                  "value": "Yape"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Comprobante",
+              "displayName": "Comprobante",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Boleta",
+                  "value": "Boleta"
+                },
+                {
+                  "name": "Factura",
+                  "value": "Factura"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado del pago",
+              "displayName": "Estado del pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Credito",
+                  "value": "Credito"
+                },
+                {
+                  "name": "Pagado",
+                  "value": "Pagado"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ultimo recordatorio realizado",
+              "displayName": "Ultimo recordatorio realizado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Fecha y hora para recordatorios",
+              "displayName": "Fecha y hora para recordatorios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notas",
+              "displayName": "Notas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Name (de Clien. Personas)",
+              "displayName": "Name (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Creada",
+              "displayName": "Creada",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "cel_1 (de Clien. Personas)",
+              "displayName": "cel_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_pedido_n8n_1",
+              "displayName": "id_pedido_n8n_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Precio x bolsa",
+              "displayName": "Precio x bolsa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto a cobrar",
+              "displayName": "Monto a cobrar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto pagado",
+              "displayName": "Monto pagado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notas Yaku Rumi",
+              "displayName": "Notas Yaku Rumi",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nombre Empresa (de Clien. Personas)",
+              "displayName": "Nombre Empresa (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "direccion_1 (de Clien. Personas)",
+              "displayName": "direccion_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "referencia_1 (de Clien. Personas)",
+              "displayName": "referencia_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_record (de Clien. Personas)",
+              "displayName": "id_record (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_autonumber",
+              "displayName": "id_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Monto total a pagar",
+              "displayName": "Monto total a pagar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Fecha de envio",
+              "displayName": "Fecha de envio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        7536,
+        -176
+      ],
+      "id": "c9076b36-0c29-4676-ac9e-b82cacc6dacb",
+      "name": "Update record1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n\n<h2 style=\"margin-bottom: 16px;\">El pedido se definio como enviar otro dia</h2>\n\n<a href=\"{{ $('var_0').item.json.form_url }}\" style=\"color: white; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a> \n\n\n</div>",
+        "limitWaitTime": true
+      },
+      "id": "2c7c6d3e-41ed-4050-bee6-10a8863aa9ec",
+      "name": "Form16",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        7312,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## buscar repartidores",
+        "height": 416,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        7120,
+        -768
+      ],
+      "id": "f04383d8-334c-4434-9de0-722bed982718",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "values",
+        "options": {}
+      },
+      "id": "aaf9ed4d-7a57-43f9-9e18-50cf98edada4",
+      "name": "Aggregate1",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        8192,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblquoUUhor1B2bT7",
+          "mode": "list",
+          "cachedResultName": "Repartidores",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblquoUUhor1B2bT7"
+        },
+        "filterByFormula": "=FIND(\"Repartidor\",{Funciones}) > 0",
+        "options": {},
+        "sort": {
+          "property": []
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        7152,
+        -640
+      ],
+      "id": "54736992-6f88-4f5e-9baf-8228e433313c",
+      "name": "get - repartidores",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        6416,
+        -768
+      ],
+      "id": "f680a072-e381-4e62-bdad-63011281be0a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
+              "name": "nombre_repartidor",
+              "value": "={{ $('get - repartidores').item.json.fields.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "8bbd2e24-061e-4078-a44a-fe68f77b62df",
+              "name": "Disponibilidad_anuncio",
+              "value": "={{ $('get - repartidores').item.json.fields.Disponibilidad_anuncio }}",
+              "type": "string"
+            },
+            {
+              "id": "5b07a38f-e122-492c-bf28-04e349f3bd31",
+              "name": "Prioridad",
+              "value": "={{ $if($('get - repartidores').item.json.fields.Disponibilidad_anuncio = \"Sin rutas y disponible\",0,1) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7408,
+        -640
+      ],
+      "id": "028de02b-6230-4bde-a601-ae6eed0c2339",
+      "name": "repartidores_var"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "Prioridad"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        7632,
+        -640
+      ],
+      "id": "54cd0ffd-d7ff-418e-b7a0-175c43fb1d76",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "option",
+              "value": "={{ $json.nombre_repartidor }} | {{ $json.Disponibilidad_anuncio }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "08322d33-9d9d-45cd-ba4f-efb4fc0376fd",
+      "name": "repartidores_resumen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7888,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n\n  {\n    \"fieldLabel\": \"¿Que repartidor hara el pedido?\",\n    \"fieldType\": \"radio\",\n    \"fieldName\":\"elegir_repartidor\",\n    \"fieldOptions\": {\n      \"values\":{{ JSON.stringify($json.values) }}\n    },\n    \"requiredField\": true\n  }\n\n]\n",
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Elige el repartidor en donde se delegara el pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "439327c0-ae24-404b-bd02-1980123c748f",
+      "name": "Form17",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        8480,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Definir dias de credito y fecha de envio",
+        "height": 288,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5392,
+        -416
+      ],
+      "id": "8440d210-6cef-4a33-8fa7-a6cc6cb391c0",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Definir si se hara pago por adelantado",
+        "height": 272,
+        "width": 528
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5456,
+        400
+      ],
+      "id": "fa5e4c56-1f11-498c-9ded-4ecfa4b64830",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ $('html_descripcion_resumen_pedido').item.json.html_descripcion }}"
+            },
+            {
+              "fieldLabel": "=¿El cliente quiere hacer pago por adelantado de varios pedidos?",
+              "fieldType": "radio",
+              "fieldName": "pago_adelantado",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No, solo hará el pago de este pedido"
+                  },
+                  {
+                    "option": "Si, quiere hacer el pago de varios pedidos por adelantado"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define si el cliente hara pago por adelantado",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "62242951-1038-4003-9b57-46c3f57a09f2",
+      "name": "pago por adelantado?",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5760,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1ca4bf95-bc29-4a27-b8a9-6b3c3a52fb3c",
+              "leftValue": "={{ $('pago por adelantado?').item.json.pago_adelantado }}",
+              "rightValue": "Si, quiere hacer el pago de varios pedidos por adelantado",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6064,
+        480
+      ],
+      "id": "2c09e67e-9906-48d4-91be-1fe48d89b80c",
+      "name": "pago por adelantado?1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8dbc54e-ca19-4d3b-af89-ca06430d11e2",
+              "name": "html_descripcion",
+              "value": "=<div>\n  <h3>Resumen del pedido:</h2>\n\n  <p>\n    <strong>🏷️ Precio de cada bolsa:</strong>S/{{ $('respuesta_info_pedido').item.json.precio_cada_bolsa }}<br>\n    <strong>⚖️ Peso de cada bolsa: </strong>{{ $('respuesta_info_pedido').item.json.peso_bolsas }} KG<br>\n<strong>🛍️ Cantidad de bolsas: </strong>{{ $('respuesta_info_pedido').item.json.cantidad_bolsas }}<br>\n<strong>💳  Tipo de pago: </strong>{{ $('respuesta_info_pedido').item.json.tipo_pago_pedido }}<br>\n<strong>🧾  Tipo comprobante: </strong>{{ $('respuesta_info_pedido').item.json.facturacion_pedido }}<br>\n    <strong>🕒 Día y hora realizacion del pedido:</strong> {{ $('pedido_a_gestionar').item.json.dia_hora_pedido }}\n  </p>\n  \n  <p>=======================================</p>\n\n  <p>\n<h3>Informacion de cliente:</h2>\n  <p>\n    <strong>👤 Nombre:</strong> {{ $('pedido_a_gestionar').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_a_gestionar').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_a_gestionar').item.json.cel_cliente }}</a>\n    <strong>📍 Dirección:</strong> {{ $('pedido_a_gestionar').item.json.dir_cliente }} | {{ $('pedido_a_gestionar').item.json.dir_referencia_cliente }}<br>\n  </p>\n\n  </p>\n<p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5520,
+        480
+      ],
+      "id": "4ecbda43-32d1-4c37-9b91-fd0462254637",
+      "name": "html_descripcion_resumen_pedido"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ $('html_descripcion_resumen_pedido').item.json.html_descripcion }}"
+            },
+            {
+              "fieldLabel": "=Colocar aqui el monto que depositara el cliente como adelanto",
+              "fieldType": "number",
+              "fieldName": "monto_adelanto",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Cuánto cobraras por todo este pedido? (se calculo de forma autoamtica en base al costo de cada paquete y cantidad pero puedes aditarlo si deseas)",
+              "fieldType": "number",
+              "fieldName": "precio_final_pedido",
+              "defaultValue": "={{ $('respuesta_info_pedido').item.json.precio_cada_bolsa *  $('respuesta_info_pedido').item.json.cantidad_bolsas}}",
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define el pago por adelantado y precio del pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "b1dbd715-19fb-46ac-b4f5-a090c512a265",
+      "name": "Pago por adelantado y  precio pedido",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6368,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ $('html_descripcion_resumen_pedido').item.json.html_descripcion }}"
+            },
+            {
+              "fieldLabel": "=¿Es un cliente que tiene un saldo a favor? osea, ¿que ya hizo un pago por adelantado antes?",
+              "fieldType": "radio",
+              "fieldName": "definir_si_tiene_adelanto",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No, es un cliente que solo pagara el pedido de ahora"
+                  },
+                  {
+                    "option": "Si, tiene un saldo a favor"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Cuánto cobraras por todo este pedido? (se calculo de forma autoamtica en base al costo de cada paquete y cantidad pero puedes aditarlo si deseas)",
+              "fieldType": "number",
+              "fieldName": "precio_final_pedido",
+              "defaultValue": "={{ $('respuesta_info_pedido').item.json.precio_cada_bolsa *  $('respuesta_info_pedido').item.json.cantidad_bolsas}}",
+              "requiredField": true
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Define el pago por adelantado y precio del pedido",
+          "customCss": "={{ $('var_0').item.json.custom_stylish_form }}"
+        }
+      },
+      "id": "963c9e7a-eac4-46b2-820c-f5a822430ee9",
+      "name": "Definir cliente pago adelantado y precio pedido",
+      "webhookId": "92986659-1e32-4174-b19b-865cd7e0a85d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6368,
+        608
+      ]
     }
   ],
-  "pinData": {},
+  "pinData": {
+    "fecha_de_envio": [
+      {
+        "json": {
+          "fecha_de_envio": "26/11/2026"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "On form submission": [
+      {
+        "json": {
+          "¿Que vas hacer?": "Confirmacion de pedidos nuevos",
+          "submittedAt": "2026-11-26T19:13:43.991-05:00",
+          "formMode": "production",
+          "headers": {
+            "host": "appn8n.yacurumitech.store",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "content-length": "376",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br, zstd",
+            "accept-language": "es-ES,es;q=0.9",
+            "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryAI655iIg5gLyCKHH",
+            "origin": "null",
+            "priority": "u=1, i",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "x-forwarded-for": "38.253.151.170",
+            "x-forwarded-host": "appn8n.yacurumitech.store",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "efe7471be514",
+            "x-real-ip": "38.253.151.170"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
   "repo_name": "n8n_backups",
   "repo_owner": "Yakurumi61",
   "repo_path": "n8n_personal",
@@ -298,6 +3006,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-26T05:00:57.766Z",
-  "versionId": "8da25668-64df-4eab-9644-0e5da49c3e14"
+  "updatedAt": "2026-11-27T04:51:26.170Z",
+  "versionId": "6ab24205-d3a8-49d1-b7c1-e8f3366212a7"
 }
