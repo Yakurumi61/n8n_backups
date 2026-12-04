@@ -4671,7 +4671,7 @@
     "timeSavedMode": "fixed",
     "errorWorkflow": "eHTmYvthjosh2UGn",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
+    "availableInMCP": true
   },
   "shared": [
     {
@@ -4685,6 +4685,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-26T05:42:04.314Z",
+  "updatedAt": "2026-12-03T20:18:04.440Z",
   "versionId": "94568aa8-4aa0-448e-b5fc-824e57ab0b53"
 }
