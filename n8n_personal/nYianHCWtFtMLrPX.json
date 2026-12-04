@@ -4116,7 +4116,8 @@
   "repo_path": "n8n_personal",
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "availableInMCP": true
   },
   "shared": [
     {
@@ -4130,6 +4131,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-27T05:29:25.417Z",
+  "updatedAt": "2026-12-03T20:18:04.440Z",
   "versionId": "b11cdbe3-6156-4bd1-a566-b497a0fb7680"
 }
