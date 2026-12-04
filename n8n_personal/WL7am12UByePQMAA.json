@@ -4345,13 +4345,7 @@
     },
     "pedido_a_gestionar": {
       "main": [
-        [
-          {
-            "node": "html_descripcion2",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "get - pedidos2": {
@@ -8358,8 +8352,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2464,
-        -368
+        2416,
+        -816
       ],
       "id": "ca5e0654-a414-4adc-9e76-5a0b0759f918",
       "name": "html_descripcion2"
@@ -8373,8 +8367,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2400,
-        -512
+        2352,
+        -960
       ],
       "id": "a538af3e-ba9e-4e18-a49a-c13254a77873",
       "name": "Sticky Note10"
@@ -8417,8 +8411,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        2720,
-        -368
+        2672,
+        -816
       ]
     },
     {
@@ -8438,8 +8432,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2928,
-        -368
+        2880,
+        -816
       ],
       "id": "39710ebd-36b3-4568-b1f4-0808f5b941ea",
       "name": "respuesta_pago_adelantado"
@@ -8472,8 +8466,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        3152,
-        -368
+        3104,
+        -816
       ],
       "id": "cd94e057-2269-4bb1-80ce-9daf34a18add",
       "name": "cliente con pago adelantado?"
@@ -8511,8 +8505,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        3600,
-        -512
+        3552,
+        -960
       ],
       "id": "f4329b8e-d2ed-4c93-905a-501721826b01",
       "name": "get - pedidos3",
@@ -8523,6 +8517,21 @@
           "name": "airtable_1"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## Buscar si cliente tiene un pedido adelantado",
+        "height": 416,
+        "width": 1008
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        -512
+      ],
+      "id": "e4c59f81-05f4-48c1-9e07-38458bf5213c",
+      "name": "Sticky Note11"
     }
   ],
   "pinData": {
@@ -8535,41 +8544,6 @@
           "item": 0
         }
       }
-    ],
-    "On form submission": [
-      {
-        "json": {
-          "¿Que vas hacer?": "Confirmacion de pedidos nuevos",
-          "submittedAt": "2026-11-27T18:50:35.732-05:00",
-          "formMode": "production",
-          "headers": {
-            "host": "appn8n.yacurumitech.store",
-            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-            "content-length": "695",
-            "accept": "*/*",
-            "accept-encoding": "gzip, deflate, br, zstd",
-            "accept-language": "es-ES,es;q=0.9",
-            "content-type": "multipart/form-data; boundary=----WebKitFormBoundary2KZBXqOUhHu1VhKe",
-            "origin": "null",
-            "priority": "u=1, i",
-            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
-            "sec-ch-ua-mobile": "?0",
-            "sec-ch-ua-platform": "\"Windows\"",
-            "sec-fetch-dest": "empty",
-            "sec-fetch-mode": "cors",
-            "sec-fetch-site": "cross-site",
-            "x-forwarded-for": "38.253.151.170",
-            "x-forwarded-host": "appn8n.yacurumitech.store",
-            "x-forwarded-port": "443",
-            "x-forwarded-proto": "https",
-            "x-forwarded-server": "efe7471be514",
-            "x-real-ip": "38.253.151.170"
-          }
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
     ]
   },
   "repo_name": "n8n_backups",
@@ -8577,7 +8551,8 @@
   "repo_path": "n8n_personal",
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "availableInMCP": true
   },
   "shared": [
     {
@@ -8591,6 +8566,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-28T01:06:22.467Z",
-  "versionId": "e88638df-94dc-4712-bfc5-0b25fd4569c1"
+  "updatedAt": "2026-12-03T21:16:47.618Z",
+  "versionId": "222be8dd-1a5c-4885-8b63-c6a72d41e83e"
 }
