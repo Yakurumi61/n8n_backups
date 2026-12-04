@@ -1,0 +1,3354 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "var_0",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "var_0": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "get - pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Modulo Pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Modulo Pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Modulo Pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - pedidos": {
+      "main": [
+        [
+          {
+            "node": "existen pedidos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "existen pedidos?": {
+      "main": [
+        [
+          {
+            "node": "var_20",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "var_20": {
+      "main": [
+        [
+          {
+            "node": "juntar_pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "juntar_pedidos": {
+      "main": [
+        [
+          {
+            "node": "Form Seleccionar Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Seleccionar Pedido": {
+      "main": [
+        [
+          {
+            "node": "var_juntar_pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "var_juntar_pedidos": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Pedido elegido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido elegido": {
+      "main": [
+        [
+          {
+            "node": "pedido_inicial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido_inicial": {
+      "main": [
+        [
+          {
+            "node": "Buscar Pedidos adelantados del cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Pedidos adelantados del cliente": {
+      "main": [
+        [
+          {
+            "node": "encontro?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "encontro?": {
+      "main": [
+        [
+          {
+            "node": "pedido_adelantado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Preguntar Pago Adelantado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido_adelantado": {
+      "main": [
+        [
+          {
+            "node": "pedido inicial es mayor a bolsas por enviar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pedido inicial es mayor a bolsas por enviar?": {
+      "main": [
+        [
+          {
+            "node": "update pedido en base a excedente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar Vista Reserva Suficiente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update pedido en base a excedente": {
+      "main": [
+        [
+          {
+            "node": "Preparar Vista Reserva Dividida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Preguntar Pago Adelantado": {
+      "main": [
+        [
+          {
+            "node": "Puso que si?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puso que si?": {
+      "main": [
+        [
+          {
+            "node": "Checkbox Pedido Adelantado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Confirmar Normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checkbox Pedido Adelantado": {
+      "main": [
+        [
+          {
+            "node": "Form Confirmar Adelantado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Confirmar Adelantado": {
+      "main": [
+        [
+          {
+            "node": "Cancelo Pedido Adelantado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelo Pedido Adelantado?": {
+      "main": [
+        [
+          {
+            "node": "Cambiar a Estado Cancelado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pedido Mayor a Reserva Manual?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido Mayor a Reserva Manual?": {
+      "main": [
+        [
+          {
+            "node": "Crear Pedido Adelantado Pasado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar Reserva en Pedido Inicial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Pedido Adelantado Pasado": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Pedido Inicial Excedente Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Pedido Inicial Excedente Manual": {
+      "main": [
+        [
+          {
+            "node": "Preparar Vista Reserva Dividida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar Reserva en Pedido Inicial": {
+      "main": [
+        [
+          {
+            "node": "Preparar Vista Reserva Suficiente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Vista Reserva Dividida": {
+      "main": [
+        [
+          {
+            "node": "Form Bolsas Reserva Dividida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Bolsas Reserva Dividida": {
+      "main": [
+        [
+          {
+            "node": "Validar Seguro de Bolsas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Vista Reserva Suficiente": {
+      "main": [
+        [
+          {
+            "node": "Form Bolsas Adelantado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Bolsas Adelantado": {
+      "main": [
+        [
+          {
+            "node": "Validar Seguro de Bolsas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cambiar a Estado Cancelado": {
+      "main": [
+        [
+          {
+            "node": "Aviso Pedido Cancelado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Confirmar Normal": {
+      "main": [
+        [
+          {
+            "node": "Cancelo Pedido Normal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelo Pedido Normal?": {
+      "main": [
+        [
+          {
+            "node": "Cambiar a Estado Cancelado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Puso a Credito?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puso a Credito?": {
+      "main": [
+        [
+          {
+            "node": "Form Dias Credito",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar Vista Pedido Normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Dias Credito": {
+      "main": [
+        [
+          {
+            "node": "Checkbox Pedido a Credito",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checkbox Pedido a Credito": {
+      "main": [
+        [
+          {
+            "node": "Preparar Vista Pedido Normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Vista Pedido Normal": {
+      "main": [
+        [
+          {
+            "node": "Form Bolsas Normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Bolsas Normal": {
+      "main": [
+        [
+          {
+            "node": "Validar Seguro de Bolsas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar Seguro de Bolsas": {
+      "main": [
+        [
+          {
+            "node": "Seguro Cantidad Valida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seguro Cantidad Valida?": {
+      "main": [
+        [
+          {
+            "node": "get - repartidores",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Seguro Corregir Bolsas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Seguro Corregir Bolsas": {
+      "main": [
+        [
+          {
+            "node": "Validar Seguro de Bolsas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - repartidores": {
+      "main": [
+        [
+          {
+            "node": "get - envios activos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get - envios activos": {
+      "main": [
+        [
+          {
+            "node": "Armar Selector Repartidores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar Selector Repartidores": {
+      "main": [
+        [
+          {
+            "node": "Form Escoger Repartidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Escoger Repartidor": {
+      "main": [
+        [
+          {
+            "node": "Preparar Info Repartidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Info Repartidor": {
+      "main": [
+        [
+          {
+            "node": "Eligio uno que tiene pedidos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligio uno que tiene pedidos?": {
+      "main": [
+        [
+          {
+            "node": "Form Confirmar Repartidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crear Registro en Envios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Confirmar Repartidor": {
+      "main": [
+        [
+          {
+            "node": "Dijo que esta bien delegar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dijo que esta bien delegar?": {
+      "main": [
+        [
+          {
+            "node": "Crear Registro en Envios",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get - repartidores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Registro en Envios": {
+      "main": [
+        [
+          {
+            "node": "Cambiar Pedido a Aceptado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cambiar Pedido a Aceptado": {
+      "main": [
+        [
+          {
+            "node": "Ajustar Solicitud Entrante?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ajustar Solicitud Entrante?": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Solicitud Entrante Cubierta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin Confirmacion Exitosa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Solicitud Entrante Cubierta": {
+      "main": [
+        [
+          {
+            "node": "Fin Confirmacion Exitosa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-04T03:24:35.850Z",
+  "id": "FSwKuwC3QxKrFDDp",
+  "isArchived": false,
+  "meta": null,
+  "name": "Formulario de administracion Yacu Rumi",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Formulario de administracion Yacu Rumi",
+        "formDescription": "=<img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" \n     width=\"150\">",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "¿Que vas hacer?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "=Confirmacion de pedidos nuevos"
+                  },
+                  {
+                    "option": "Agregar pedidos antiguos a rutas"
+                  },
+                  {
+                    "option": "Editar pedidos"
+                  },
+                  {
+                    "option": "Crear pedido"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 23px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #ffffff;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #60a5fa;\n\t--color-header-subtext: #ffffff;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 1;\n}\n\na {\n  color: #60a5fa !important;\n}\n\n/* Aplica blanco a párrafos y listas, EXCEPTO a los mensajes de error */\np:not([class*=\"error\"]), ul, li, strong {\n  color: #ffffff !important;\n}\n\n/* Asegura que el mensaje \"This field is required\" use el color de error */\np[class*=\"error\"] {\n  color: var(--color-error) !important;\n}\n\n/* Fondo oscuro para inputs y selects para contraste con --color-input-text: #ffffff */\ninput, select, textarea {\n  background-color: #18181b !important;\n  color: #ffffff !important;\n}\n",
+          "showHeaders": true
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        64,
+        640
+      ],
+      "id": "a5cfa4f2-929a-444d-9b28-0fbb0302bf04",
+      "name": "On form submission",
+      "webhookId": "5713a9e0-bfad-4dc7-bda1-0b8aeab49db4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ecbd601e-356c-492d-b8cb-bf5965f1c1a2",
+              "name": "custom_stylish_form",
+              "value": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 23px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #454545;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #000000;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #ffffff;\n\t--color-header: #ffffff;\n\t--color-label: #ffffff;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #ffffff;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #FFA500;\n\t--color-submit-btn-text: #000000;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #FFA500;\n\t--color-html-text: #ffffff;\n\t--color-html-link: #60a5fa;\n\t--color-header-subtext: #ffffff;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 1;\n}\n\na {\n  color: #60a5fa !important;\n}\n\n/* Aplica blanco a párrafos y listas, EXCEPTO a los mensajes de error */\np:not([class*=\"error\"]), ul, li, strong {\n  color: #ffffff !important;\n}\n\n/* Asegura que el mensaje \"This field is required\" use el color de error */\np[class*=\"error\"] {\n  color: var(--color-error) !important;\n}\n\n/* Fondo oscuro para inputs y selects para contraste con --color-input-text: #ffffff */\ninput, select, textarea {\n  background-color: #18181b !important;\n  color: #ffffff !important;\n}\n",
+              "type": "string"
+            },
+            {
+              "id": "b760aa59-c917-4201-a435-1898915d8319",
+              "name": "tipo_de_form",
+              "value": "={{ $('On form submission').item.json['¿Que vas hacer?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5298d7f5-9ece-45b8-a6f5-50caa0861e33",
+              "name": "link_reiniciar_form",
+              "value": "=<p>Psd: Si deseas reiniciar este formulario, <a href=\"https://appn8n.yacurumitech.store/form/4d4f906c-ba2a-4c86-9da1-fe9d7593439a\">haz click aquí</a></p>",
+              "type": "string"
+            },
+            {
+              "id": "ee7af2be-45b9-4c32-8e34-c5dd173434f6",
+              "name": "form_url",
+              "value": "https://appn8n.yacurumitech.store/form/4d4f906c-ba2a-4c86-9da1-fe9d7593439a",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        640
+      ],
+      "id": "e9af24a9-83a1-4ca8-b518-85bf7ebb26c2",
+      "name": "var_0"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('var_0').item.json.tipo_de_form }}",
+                    "rightValue": "Confirmacion de pedidos nuevos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a3c18535-8611-4c69-8dcd-b4001bb942d4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Confirmacion pedidos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('var_0').item.json.tipo_de_form }}",
+                    "rightValue": "Agregar pedidos antiguos a rutas",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "00000000-0000-4000-8000-000000000c1d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pedidos antiguos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('var_0').item.json.tipo_de_form }}",
+                    "rightValue": "Editar pedidos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "00000000-0000-4000-8000-000000000c1e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Editar pedidos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('var_0').item.json.tipo_de_form }}",
+                    "rightValue": "Crear pedido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "00000000-0000-4000-8000-000000000c1f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Crear pedido"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        528,
+        608
+      ],
+      "id": "15abb31e-1bbc-429e-a010-e5dae4818b44",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "filterByFormula": "{Estado de pedido} = \"Nuevo\"",
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Creada"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        432
+      ],
+      "id": "e1a7c240-c6b8-40e5-86e5-fd51c7b430df",
+      "name": "get - pedidos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "39578d9b-e340-4eea-914c-f4e18c92314f",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1056,
+        432
+      ],
+      "id": "f9d4e555-8ced-4f14-b59b-6b52cd108f41",
+      "name": "existen pedidos?"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n\n<h2 style=\"margin-bottom: 16px;\">No se encontro ninguna pedido nuevo</h2>\n\n<a href=\"{{ $('var_0').first().json.form_url }}\" style=\"color: white; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a> \n\n\n</div>"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1296,
+        576
+      ],
+      "id": "d876190b-7569-40ae-a527-bfddf1aae611",
+      "name": "Form",
+      "webhookId": "23377da4-411e-4953-a7f8-280a05e18397"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n\n  {\n    \"fieldLabel\": \"¿Que pedido nuevo vas a gestionar?\",\n    \"fieldType\": \"radio\",\n    \"fieldName\":\"pedido_a_gestionar\",\n    \"fieldOptions\": {\n      \"values\":{{ JSON.stringify($json.values.map(({ id_airtable, ...resto }) => resto)) }}\n    },\n    \"requiredField\": true,\n    \"defaultValue\": \"{{ $('juntar_pedidos').item.json.values[0].option }}\"\n  }\n\n]\n",
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "=Tenemos {{ $('juntar_pedidos').item.json.values.length }} pedidos nuevos a gestionar",
+          "formDescription": "=De forma predeterminada se prioriza gestionar desde el pedido mas antiguo hasta el mas reciente, el que esta marcado ahora es el mas antiguo\n\n{{ $('var_0').first().json.link_reiniciar_form }}",
+          "buttonLabel": "Elegir pedido",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "83309d53-4ec6-40ef-9982-a6ed2183293b",
+      "name": "Form Seleccionar Pedido",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1792,
+        352
+      ],
+      "webhookId": "0afe722f-74e5-4b9f-ad5a-bdf21aa75763"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n  <h2 style=\"margin-bottom: 12px; color: #FFA500;\">Módulo en construcción: {{ $('var_0').first().json.tipo_de_form }}</h2>\n  <p style=\"margin-bottom: 20px;\">Esta rama del Switch está lista para conectarse en el siguiente avance.</p>\n  <a href=\"{{ $('var_0').first().json.form_url }}\" style=\"color: white; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a>\n</div>"
+      },
+      "id": "77c126c4-c883-45f1-8499-f1dbfb1fa1ad",
+      "name": "Form Modulo Pendiente",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        832,
+        784
+      ],
+      "webhookId": "262f5cf3-279d-43bc-a69b-c4fe9e2ac463"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d09f82a-a446-4530-9508-f276a018d4a4",
+              "name": "option",
+              "value": "={{ $json.fields.id_pedidos }} || {{ $json.fields['Name (de Clien. Personas)'][0] }} || {{ $json.fields['Cantidad de bolsas de pedido'] }} bolsas || {{ DateTime.fromISO($('get - pedidos').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            },
+            {
+              "id": "5fd237ec-888f-4854-b8d7-47b9f613ccc5",
+              "name": "id_airtable",
+              "value": "={{ $('existen pedidos?').item.json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9504e3e5-2189-4a6d-8a2b-283e444c1221",
+      "name": "var_20",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1296,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "values",
+        "options": {}
+      },
+      "id": "2a94d5d9-1a78-48d2-8f4b-7a5b0ec9a2d4",
+      "name": "juntar_pedidos",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9114852b-cc8e-43b2-8d6b-48ccb361aa54",
+              "name": "values",
+              "value": "={{ $('juntar_pedidos').item.json.values }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9eb37fa8-9379-40ef-b1cc-5de0356947a7",
+      "name": "var_juntar_pedidos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2000,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "values",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        2224,
+        352
+      ],
+      "id": "184bc00c-b8af-43b7-a49c-d6aca7987fc0",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b88a90b7-7bf6-4bf3-9dcc-9bb912709c64",
+              "leftValue": "={{ $('Split Out').item.json.option }}",
+              "rightValue": "={{ $('Form Seleccionar Pedido').item.json.pedido_a_gestionar }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        2448,
+        352
+      ],
+      "id": "a7be097f-3ba4-4a58-8dbd-6010ee3c7496",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-encontro-previos",
+              "leftValue": "={{ $('Buscar Pedidos adelantados del cliente').item.json.id }}",
+              "rightValue": true,
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "76e46c8b-6d82-4955-9feb-9c1a93a4fa22",
+      "name": "encontro?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3392,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "id": "={{ $('Filter').item.json.id_airtable }}",
+        "options": {}
+      },
+      "id": "c00d03d4-4f98-41c8-b9c6-7f0fee388efe",
+      "name": "Pedido elegido",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2656,
+        352
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "filterByFormula": "={{ `AND(RECORD_ID() != '${$('Filter').item.json.id_airtable}', {Estado de pedido} = 'Aceptado', {Bolsas disponibles a enviar} > 0, {id_record (de Clien. Personas)} = '${$('Pedido elegido').item.json.fields['id_record (de Clien. Personas)'][0]}' )` }}",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "id": "b490c500-e1a0-4b0a-9246-3296a04d91b6",
+      "name": "Buscar Pedidos adelantados del cliente",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        352
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
+              "name": "cantidad_bolsas",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['Cantidad de bolsas de pedido'] }}",
+              "type": "number"
+            },
+            {
+              "id": "4a8c9157-cf80-4a95-9836-2affc1a3ab24",
+              "name": "id_pedido_airtable",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69b260a3-359e-4db2-b765-2d646a1eae24",
+              "name": "dia_hora_pedido",
+              "value": "={{ DateTime.fromISO($('Buscar Pedidos adelantados del cliente').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            },
+            {
+              "id": "7d0b7187-b682-4ad4-b3e5-f8fe3fa5f0f2",
+              "name": "nombre_cliente",
+              "value": "={{$('Buscar Pedidos adelantados del cliente').item.json.fields['Name (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "369c89db-01df-4f5c-96e1-7211428b1168",
+              "name": "nombre_empresa",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['Nombre Empresa (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "b932de6e-9316-4401-9bd8-aea0d3999b49",
+              "name": "cel_cliente",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['cel_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "86d1656f-533c-42de-9431-21da3b792cdd",
+              "name": "dir_cliente",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['direccion_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "1b7432f2-216c-41e5-8932-36dbc723471e",
+              "name": "dir_referencia_cliente",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['referencia_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "fb99444d-725c-4aa8-b3de-b07116f69ca4",
+              "name": "id_pedido",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields.id_pedidos }}",
+              "type": "string"
+            },
+            {
+              "id": "4f56dcac-f378-4006-af3d-f4057554805b",
+              "name": "id_persona_pedido",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['Clien. Personas'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "14e12a79-6b20-40e7-b9a7-177e2c4f7024",
+              "name": "notas_cliente",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields.Notas }}",
+              "type": "string"
+            },
+            {
+              "id": "8eeca65c-0bfc-4e04-8e0a-69a3c3143892",
+              "name": "bolsas_por_enviar",
+              "value": "={{ $('Buscar Pedidos adelantados del cliente').item.json.fields['Bolsas disponibles a enviar'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3648,
+        224
+      ],
+      "id": "babf0e8a-46d2-4178-80ae-e1f8243d65b8",
+      "name": "pedido_adelantado"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
+              "name": "cantidad_bolsas",
+              "value": "={{ $('Pedido elegido').item.json.fields['Cantidad de bolsas de pedido'] }}",
+              "type": "number"
+            },
+            {
+              "id": "4a8c9157-cf80-4a95-9836-2affc1a3ab24",
+              "name": "id_pedido_airtable",
+              "value": "={{ $('Pedido elegido').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69b260a3-359e-4db2-b765-2d646a1eae24",
+              "name": "dia_hora_pedido",
+              "value": "={{ DateTime.fromISO($('Pedido elegido').item.json.createdTime).setZone('America/Lima').toFormat(\"dd/MM - h:mm a\").replace('AM', 'a.m').replace('PM', 'p.m') }}",
+              "type": "string"
+            },
+            {
+              "id": "7d0b7187-b682-4ad4-b3e5-f8fe3fa5f0f2",
+              "name": "nombre_cliente",
+              "value": "={{$('Pedido elegido').item.json.fields['Name (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "369c89db-01df-4f5c-96e1-7211428b1168",
+              "name": "nombre_empresa",
+              "value": "={{ $('Pedido elegido').item.json.fields['Nombre Empresa (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "b932de6e-9316-4401-9bd8-aea0d3999b49",
+              "name": "cel_cliente",
+              "value": "={{ $('Pedido elegido').item.json.fields['cel_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "86d1656f-533c-42de-9431-21da3b792cdd",
+              "name": "dir_cliente",
+              "value": "={{ $('Pedido elegido').item.json.fields['direccion_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "1b7432f2-216c-41e5-8932-36dbc723471e",
+              "name": "dir_referencia_cliente",
+              "value": "={{ $('Pedido elegido').item.json.fields['referencia_1 (de Clien. Personas)'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "fb99444d-725c-4aa8-b3de-b07116f69ca4",
+              "name": "id_pedido",
+              "value": "={{ $('Pedido elegido').item.json.fields.id_pedidos }}",
+              "type": "string"
+            },
+            {
+              "id": "4f56dcac-f378-4006-af3d-f4057554805b",
+              "name": "id_persona_pedido",
+              "value": "={{ $('Pedido elegido').item.json.fields['Clien. Personas'][0] }}",
+              "type": "string"
+            },
+            {
+              "id": "14e12a79-6b20-40e7-b9a7-177e2c4f7024",
+              "name": "notas_cliente",
+              "value": "={{ $('Pedido elegido').item.json.fields.Notas }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2880,
+        352
+      ],
+      "id": "1e1891a7-81ba-49fd-a77e-3c0aa9e53e72",
+      "name": "pedido_inicial"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-encontro-previos",
+              "leftValue": "={{ $('pedido_inicial').item.json.cantidad_bolsas }}",
+              "rightValue": "={{ $('pedido_adelantado').item.json.bolsas_por_enviar }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8fb787ea-b599-4f63-a711-651f90eae20d",
+      "name": "pedido inicial es mayor a bolsas por enviar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3936,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Estado de pedido": "Nuevo",
+            "Notas Yaku Rumi": "=Este pedido originalmente el usuario pidio {{ $('pedido_inicial').item.json.cantidad_bolsas }} bolsas, pero como el cliente tenia pendiente a enviar {{ $('pedido_adelantado').item.json.bolsas_por_enviar }} bolsas del pedido con ID {{ $('pedido_adelantado').item.json.id_pedido }}, este pedido se redujo a solo enviar {{ $('pedido_inicial').item.json.cantidad_bolsas - $('pedido_adelantado').item.json.bolsas_por_enviar }} bolsas",
+            "id_pedidos": "={{ $('pedido_inicial').item.json.id_pedido }}",
+            "id": "={{ $('pedido_inicial').item.json.id_pedido_airtable }}",
+            "Cantidad de bolsas de pedido": "={{ $('pedido_inicial').item.json.cantidad_bolsas - $('pedido_adelantado').item.json.bolsas_por_enviar }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id_pedidos",
+              "displayName": "id_pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Clien. Personas",
+              "displayName": "Clien. Personas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado de pedido",
+              "displayName": "Estado de pedido",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Nuevo",
+                  "value": "Nuevo"
+                },
+                {
+                  "name": "Aceptado",
+                  "value": "Aceptado"
+                },
+                {
+                  "name": "Entregado",
+                  "value": "Entregado"
+                },
+                {
+                  "name": "Cancelado",
+                  "value": "Cancelado"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tipo pago",
+              "displayName": "Tipo pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Efectivo",
+                  "value": "Efectivo"
+                },
+                {
+                  "name": "Yape",
+                  "value": "Yape"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Comprobante",
+              "displayName": "Comprobante",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Boleta",
+                  "value": "Boleta"
+                },
+                {
+                  "name": "Factura",
+                  "value": "Factura"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado del pago",
+              "displayName": "Estado del pago",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Credito",
+                  "value": "Credito"
+                },
+                {
+                  "name": "Pagado",
+                  "value": "Pagado"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notas",
+              "displayName": "Notas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Name (de Clien. Personas)",
+              "displayName": "Name (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Creada",
+              "displayName": "Creada",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "cel_1 (de Clien. Personas)",
+              "displayName": "cel_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Peso x bolsa",
+              "displayName": "Peso x bolsa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto a cobrar",
+              "displayName": "Monto a cobrar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de bolsas de pedido",
+              "displayName": "Cantidad de bolsas de pedido",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pagos",
+              "displayName": "Pagos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto pagado (de Pagos)",
+              "displayName": "Monto pagado (de Pagos)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Monto total a pagar",
+              "displayName": "Monto total a pagar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_record (de Clien. Personas)",
+              "displayName": "id_record (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Ultimo recordatorio realizado",
+              "displayName": "Ultimo recordatorio realizado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notas Yaku Rumi",
+              "displayName": "Notas Yaku Rumi",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre Empresa (de Clien. Personas)",
+              "displayName": "Nombre Empresa (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "direccion_1 (de Clien. Personas)",
+              "displayName": "direccion_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "referencia_1 (de Clien. Personas)",
+              "displayName": "referencia_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_autonumber",
+              "displayName": "id_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Fecha de envio",
+              "displayName": "Fecha de envio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Fecha y hora para recordatorios",
+              "displayName": "Fecha y hora para recordatorios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Envios",
+              "displayName": "Envios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pedido adelantado",
+              "displayName": "Pedido adelantado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de hielo Compilación (de Envios)",
+              "displayName": "Cantidad de hielo Compilación (de Envios)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Bolsas disponibles a enviar",
+              "displayName": "Bolsas disponibles a enviar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "2134bb36-c5cf-4245-bfc3-63e1da38bd15",
+      "name": "update pedido en base a excedente",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4240,
+        96
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 1. Avance Propio Conservado Intacto (20 nodos)\nIncluye toda tu secuencia desde `On form submission` hasta `encontro?`, `pedido_adelantado`, `pedido inicial es mayor a bolsas por enviar?` y `update pedido en base a excedente` (`N90`).",
+        "height": 840,
+        "width": 4460,
+        "color": 4
+      },
+      "id": "97293263-e942-46db-8e18-da16f69873e0",
+      "name": "Nota 1 - Avance Usuario Intacto",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Ramas de Confirmación (`N43`→`N73`), Reserva Manual (`N75`→`N82`), Crédito (`N30`→`N84`) y Vistas de Bolsas (`N88`, `N45`, `N86`)\n- Si `encontro?` = **no**, muestra el resumen del cliente (`N43`) y pregunta si hizo un pago por adelantado (`N73`).\n- Si responde **sí**, marca `Pedido adelantado` (`N75`), confirma datos del pedido adelantado pasado (`N77`), valida cancelación (`N82`) y evalúa si el pedido inicial supera las bolsas pendientes (`N68`→`N90`).\n- Si responde **no**, confirma pedido normal (`N41`), valida cancelación (`N52`) y crédito (`N39`→`N30`→`N84`).",
+        "height": 1220,
+        "width": 2680,
+        "color": 5
+      },
+      "id": "c8975c11-340e-4d49-b060-50a90a3829b8",
+      "name": "Nota 2 - Ramas Adelantado Normal y Credito",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3584,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Seguro de Cantidad + Delegación a Repartidor (`N14`→`N21`→`N16`→`N28`) + Tabla `Envios` (`N23`→`N55`)\n- **Seguro:** Bloquea cantidades `<= 0` o mayores al tope permitido.\n- **Repartidor:** Cruza `Repartidores` con `Envios` activos; si está libre salta directo a crear el envío (`N21`→no→`N23`), y si tiene pedidos pendientes muestra todas sus direcciones actuales para confirmar (`N16`→`N28`).",
+        "height": 880,
+        "width": 2840,
+        "color": 6
+      },
+      "id": "d3185aa7-2e8e-4126-bda8-3ec54122db89",
+      "name": "Nota 3 - Seguro Repartidor y Envios",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6320,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "resumen_cliente_n43",
+              "html": "{{ (() => {\n  const pi = $('pedido_inicial').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong></li></ul><p><strong>🧊 Pedido elegido (${pi.id_pedido}):</strong> ${pi.cantidad_bolsas} bolsas (${peso} kg) — Total: <strong>S/ ${cobro}</strong> (${pi.dia_hora_pedido})</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}"
+            },
+            {
+              "fieldLabel": "¿Este cliente ha hecho un pago de bolsas de hielo por adelantado?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Sí"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Verificar Pago por Adelantado",
+          "buttonLabel": "Continuar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "c627f1c3-adde-4990-ad69-0157f0e00ae8",
+      "name": "Form Preguntar Pago Adelantado",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        3648,
+        624
+      ],
+      "webhookId": "d4096600-8bb0-49ee-b64a-a01d0a17e8d0"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-puso-si-n73",
+              "leftValue": "={{ $json['¿Este cliente ha hecho un pago de bolsas de hielo por adelantado?'] }}",
+              "rightValue": "Sí",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5bd70003-c2fa-4d72-ba0b-8c8580b96a8c",
+      "name": "Puso que si?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3872,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_inicial').first().json.id_pedido_airtable }}",
+            "Pedido adelantado": true
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "85d72ece-87bc-47f0-8700-a0b9eafc7578",
+      "name": "Checkbox Pedido Adelantado",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4096,
+        480
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "resumen_adelantado_n77",
+              "html": "{{ (() => {\n  const pi = $('pedido_inicial').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>📌 Pedido adelantado del pasado:</strong> Agrega abajo la información de ese pedido adelantado que se hizo en el pasado y busca en tus registros cuántas bolsas tiene pendientes por adelantado.</p><p>💬 Si tienes que hablar con el cliente para recordar cuántos pedidos tiene por adelantado: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr style=\"border:none;border-top:1px solid #27272a;margin:10px 0;\"/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Peso por bolsa: <strong>${peso} kg</strong></li><li>Cantidad de bolsas solicitadas hoy: <strong>${pi.cantidad_bolsas} bolsas</strong></li><li>Cobro total registrado: <strong>S/ ${cobro}</strong></li></ul>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}"
+            },
+            {
+              "fieldLabel": "Bolsas pendientes por enviar de ese pedido adelantado",
+              "fieldType": "number",
+              "defaultValue": "={{ $('pedido_inicial').first().json.cantidad_bolsas }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Peso por bolsa (kg)",
+              "fieldType": "number",
+              "defaultValue": "={{ $('Pedido elegido').first().json.fields['Peso x bolsa'] ?? 0 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Cobro total del pedido adelantado (S/)",
+              "fieldType": "number",
+              "defaultValue": "={{ $('Pedido elegido').first().json.fields['Monto a cobrar'] ?? 0 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Método de pago",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Efectivo"
+                  },
+                  {
+                    "option": "Yape"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Factura o boleta simple?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Boleta"
+                  },
+                  {
+                    "option": "Factura"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Deseas cancelar este pedido o todo está bien?",
+              "fieldType": "dropdown",
+              "defaultValue": "Todo bien",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Todo bien"
+                  },
+                  {
+                    "option": "Cancelar pedido"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Confirmar Pedido Adelantado",
+          "buttonLabel": "Continuar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "407c92c0-65e1-4a4d-b14f-c94517b9b02d",
+      "name": "Form Confirmar Adelantado",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4320,
+        480
+      ],
+      "webhookId": "329f7fbc-dca3-402b-b6c6-d65d3178c8e3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-cancel-adel-n82",
+              "leftValue": "={{ $json['¿Deseas cancelar este pedido o todo está bien?'] }}",
+              "rightValue": "Cancelar pedido",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5ca361e-1de7-4091-ac46-d7b8f8eb0e68",
+      "name": "Cancelo Pedido Adelantado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4544,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-mayor-manual-n68",
+              "leftValue": "={{ Number($('pedido_inicial').first().json.cantidad_bolsas) }}",
+              "rightValue": "={{ Number($('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado']) }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cbebdeb4-079e-4dfe-9d4a-483357bc79a3",
+      "name": "Pedido Mayor a Reserva Manual?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4768,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Clien. Personas": "={{ $('pedido_inicial').first().json.id_persona_pedido ? [$('pedido_inicial').first().json.id_persona_pedido] : [] }}",
+            "Estado de pedido": "Aceptado",
+            "Pedido adelantado": true,
+            "Cantidad de bolsas de pedido": "={{ Number($('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado']) }}",
+            "Peso x bolsa": "={{ Number($('Form Confirmar Adelantado').last().json['Peso por bolsa (kg)']) }}",
+            "Monto a cobrar": "={{ Number($('Form Confirmar Adelantado').last().json['Cobro total del pedido adelantado (S/)']) }}",
+            "Tipo pago": "={{ $('Form Confirmar Adelantado').last().json['Método de pago'] }}",
+            "Comprobante": "={{ $('Form Confirmar Adelantado').last().json['¿Factura o boleta simple?'] }}",
+            "Notas Yaku Rumi": "={{ `Pedido adelantado histórico registrado manualmente durante la gestión de ${$('pedido_inicial').first().json.id_pedido}.` }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "24acfeeb-dc4f-4520-ab03-7a059c8577f5",
+      "name": "Crear Pedido Adelantado Pasado",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4992,
+        320
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_inicial').first().json.id_pedido_airtable }}",
+            "Estado de pedido": "Nuevo",
+            "Pedido adelantado": false,
+            "Cantidad de bolsas de pedido": "={{ Number($('pedido_inicial').first().json.cantidad_bolsas) - Number($('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado']) }}",
+            "Notas Yaku Rumi": "={{ `Este pedido originalmente pidió ${$('pedido_inicial').first().json.cantidad_bolsas} bolsas, pero como tenía pendiente enviar ${$('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado']} bolsas de un pedido adelantado pasado, se redujo a ${Number($('pedido_inicial').first().json.cantidad_bolsas) - Number($('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado'])} bolsas.` }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "4d752e28-13aa-4a33-9204-7d29fa1caf5f",
+      "name": "Actualizar Pedido Inicial Excedente Manual",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        5216,
+        320
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_inicial').first().json.id_pedido_airtable }}",
+            "Pedido adelantado": true,
+            "Cantidad de bolsas de pedido": "={{ Number($('Form Confirmar Adelantado').last().json['Bolsas pendientes por enviar de ese pedido adelantado']) }}",
+            "Peso x bolsa": "={{ Number($('Form Confirmar Adelantado').last().json['Peso por bolsa (kg)']) }}",
+            "Monto a cobrar": "={{ Number($('Form Confirmar Adelantado').last().json['Cobro total del pedido adelantado (S/)']) }}",
+            "Tipo pago": "={{ $('Form Confirmar Adelantado').last().json['Método de pago'] }}",
+            "Comprobante": "={{ $('Form Confirmar Adelantado').last().json['¿Factura o boleta simple?'] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "638f4ce3-8db8-46ba-a40f-a6b9c63fbd13",
+      "name": "Guardar Reserva en Pedido Inicial",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        5216,
+        480
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const pi = $('pedido_inicial').first().json;\nconst peFields = $('Pedido elegido').first().json.fields || {};\nconst vinoDeEncontro = $('pedido_adelantado').isExecuted;\n\nlet xPendientes = 0;\nconst yPedidoInicial = Number(pi.cantidad_bolsas || 0);\nlet idPedidoDestinoEnvio = '';\nlet codigoPedidoDestino = '';\nlet tipoPago = peFields['Tipo pago'] || 'Efectivo';\nlet comprobante = peFields['Comprobante'] || 'Boleta';\nlet pesoBolsa = Number(peFields['Peso x bolsa'] || 0);\nlet montoACobrarPedido = Number(peFields['Monto a cobrar'] || 0);\n\nif (vinoDeEncontro) {\n  const pa = $('pedido_adelantado').first().json;\n  const paFields = $('Buscar Pedidos adelantados del cliente').first().json.fields || {};\n  xPendientes = Number(pa.bolsas_por_enviar || 0);\n  idPedidoDestinoEnvio = pa.id_pedido_airtable;\n  codigoPedidoDestino = pa.id_pedido;\n  tipoPago = paFields['Tipo pago'] || tipoPago;\n  comprobante = paFields['Comprobante'] || comprobante;\n  pesoBolsa = Number(paFields['Peso x bolsa'] ?? pesoBolsa);\n  montoACobrarPedido = Number(paFields['Monto a cobrar'] ?? montoACobrarPedido);\n} else {\n  const fAd = $('Form Confirmar Adelantado').last().json;\n  const creado = $('Crear Pedido Adelantado Pasado').last().json;\n  xPendientes = Number(fAd['Bolsas pendientes por enviar de ese pedido adelantado'] || 0);\n  idPedidoDestinoEnvio = creado.id;\n  codigoPedidoDestino = (creado.fields && creado.fields.id_pedidos) ? creado.fields.id_pedidos : 'Adelantado';\n  tipoPago = fAd['Método de pago'] || tipoPago;\n  comprobante = fAd['¿Factura o boleta simple?'] || comprobante;\n  pesoBolsa = Number(fAd['Peso por bolsa (kg)'] ?? pesoBolsa);\n  montoACobrarPedido = Number(fAd['Cobro total del pedido adelantado (S/)'] ?? montoACobrarPedido);\n}\n\nconst zRestantes = yPedidoInicial - xPendientes;\n\nconst resumenHtml = `<div style=\"background:#1c1917;padding:14px;border-radius:8px;border:1px solid #f59e0b;line-height:1.55;\">\n  <p><strong>👤 Resumen del cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/>📍 ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p>\n  <p><strong>📦 RESUMEN DE BOLSAS DISPONIBLES A ENVIAR:</strong> <strong>${xPendientes} bolsas</strong> (Pedido adelantado: <strong>${codigoPedidoDestino}</strong>)</p>\n  <p><strong>🧊 Pedido inicial del cliente (${pi.id_pedido}):</strong> pidió <strong>${yPedidoInicial} bolsas</strong> (${pi.dia_hora_pedido})</p>\n  <hr style=\"border:none;border-top:1px solid #44403c;margin:10px 0;\"/>\n  <p><strong>⚠️ Importante:</strong> En este proceso solo podrás enviar como máximo <strong>${xPendientes} bolsas</strong> porque es lo que el cliente tiene pendiente. Como en su pedido inicial pidió <strong>${yPedidoInicial} bolsas</strong>, el pedido <strong>${pi.id_pedido}</strong> ya se actualizó a las <strong>${zRestantes} bolsas</strong> restantes. Primero termina este proceso y luego vuelve a entrar al formulario para procesar esas <strong>${zRestantes} bolsas</strong> restantes.</p>\n  <p><em>Seguro activo: solo puedes elegir ${xPendientes} bolsas o menos.</em></p>\n  ${$('var_0').first().json.link_reiniciar_form}\n</div>`;\n\nreturn [{\n  json: {\n    modoFlujo: 'reserva_dividida',\n    vinoDeEncontro,\n    idPedidoDestinoEnvio,\n    codigoPedidoDestino,\n    idSolicitudEntranteAjustar: '',\n    bolsasPedidasInicial: yPedidoInicial,\n    xPendientes,\n    zRestantes,\n    defaultBolsasHoy: xPendientes,\n    maxBolsasSeguro: xPendientes,\n    tipoPago,\n    comprobante,\n    esCredito: false,\n    diasCredito: 0,\n    pesoBolsa,\n    montoACobrarPedido,\n    resumenHtml\n  }\n}];"
+      },
+      "id": "7882e8ed-983e-4eec-9acc-fc0e3dd054f7",
+      "name": "Preparar Vista Reserva Dividida",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5472,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "html_n88",
+              "html": "{{ $json.resumenHtml }}"
+            },
+            {
+              "fieldLabel": "¿Cuántas bolsas enviarán hoy?",
+              "fieldType": "number",
+              "defaultValue": "={{ $json.defaultBolsasHoy }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Bolsas a Enviar Hoy (Máximo de Reserva)",
+          "buttonLabel": "Validar cantidad",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "170d6185-6312-48fc-ab03-c60f1a0e3049",
+      "name": "Form Bolsas Reserva Dividida",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5696,
+        128
+      ],
+      "webhookId": "81ae677c-b7e9-45a9-85c3-2f19ed3d43d9"
+    },
+    {
+      "parameters": {
+        "jsCode": "const pi = $('pedido_inicial').first().json;\nconst peFields = $('Pedido elegido').first().json.fields || {};\nconst vinoDeEncontro = $('pedido_adelantado').isExecuted;\n\nlet xPendientes = 0;\nconst yPedidoInicial = Number(pi.cantidad_bolsas || 0);\nlet idPedidoDestinoEnvio = '';\nlet codigoPedidoDestino = '';\nlet idSolicitudEntranteAjustar = '';\nlet tipoPago = peFields['Tipo pago'] || 'Efectivo';\nlet comprobante = peFields['Comprobante'] || 'Boleta';\nlet pesoBolsa = Number(peFields['Peso x bolsa'] || 0);\nlet montoACobrarPedido = Number(peFields['Monto a cobrar'] || 0);\n\nif (vinoDeEncontro) {\n  const pa = $('pedido_adelantado').first().json;\n  const paFields = $('Buscar Pedidos adelantados del cliente').first().json.fields || {};\n  xPendientes = Number(pa.bolsas_por_enviar || 0);\n  idPedidoDestinoEnvio = pa.id_pedido_airtable;\n  codigoPedidoDestino = pa.id_pedido;\n  idSolicitudEntranteAjustar = pi.id_pedido_airtable;\n  tipoPago = paFields['Tipo pago'] || tipoPago;\n  comprobante = paFields['Comprobante'] || comprobante;\n  pesoBolsa = Number(paFields['Peso x bolsa'] ?? pesoBolsa);\n  montoACobrarPedido = Number(paFields['Monto a cobrar'] ?? montoACobrarPedido);\n} else {\n  const fAd = $('Form Confirmar Adelantado').last().json;\n  xPendientes = Number(fAd['Bolsas pendientes por enviar de ese pedido adelantado'] || 0);\n  idPedidoDestinoEnvio = pi.id_pedido_airtable;\n  codigoPedidoDestino = pi.id_pedido;\n  idSolicitudEntranteAjustar = '';\n  tipoPago = fAd['Método de pago'] || tipoPago;\n  comprobante = fAd['¿Factura o boleta simple?'] || comprobante;\n  pesoBolsa = Number(fAd['Peso por bolsa (kg)'] ?? pesoBolsa);\n  montoACobrarPedido = Number(fAd['Cobro total del pedido adelantado (S/)'] ?? montoACobrarPedido);\n}\n\nconst resumenHtml = `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\">\n  <p><strong>👤 Resumen del cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/>📍 ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p>\n  <p><strong>📦 RESUMEN DE BOLSAS DISPONIBLES A ENVIAR (${codigoPedidoDestino}):</strong> <strong>${xPendientes} bolsas</strong></p>\n  <p><strong>🧊 Resumen de pedido inicial del cliente (${pi.id_pedido}):</strong> <strong>${yPedidoInicial} bolsas</strong> (${pesoBolsa} kg c/u — ${pi.dia_hora_pedido})</p>\n  <p><em>Nota: Se puso por defecto las <strong>${yPedidoInicial} bolsas</strong> que pidió el cliente en un inicio. El seguro solo permite elegir la cantidad de hielo del pedido o menos.</em></p>\n  ${$('var_0').first().json.link_reiniciar_form}\n</div>`;\n\nreturn [{\n  json: {\n    modoFlujo: 'reserva_suficiente',\n    vinoDeEncontro,\n    idPedidoDestinoEnvio,\n    codigoPedidoDestino,\n    idSolicitudEntranteAjustar,\n    bolsasPedidasInicial: yPedidoInicial,\n    xPendientes,\n    defaultBolsasHoy: yPedidoInicial,\n    maxBolsasSeguro: yPedidoInicial,\n    tipoPago,\n    comprobante,\n    esCredito: false,\n    diasCredito: 0,\n    pesoBolsa,\n    montoACobrarPedido,\n    resumenHtml\n  }\n}];"
+      },
+      "id": "76a4dfcc-5c3d-42bb-8d86-4e4d1f40951b",
+      "name": "Preparar Vista Reserva Suficiente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5472,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "html_n45",
+              "html": "{{ $json.resumenHtml }}"
+            },
+            {
+              "fieldLabel": "¿Cuántas bolsas enviarán hoy?",
+              "fieldType": "number",
+              "defaultValue": "={{ $json.defaultBolsasHoy }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Bolsas a Enviar Hoy (Pedido Adelantado)",
+          "buttonLabel": "Validar cantidad",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "29e92df2-4b33-41f0-a7fc-84a0505089bb",
+      "name": "Form Bolsas Adelantado",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5696,
+        368
+      ],
+      "webhookId": "f46fb4e1-79d7-46cc-aec7-5edb5f1f46e6"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_inicial').first().json.id_pedido_airtable }}",
+            "Estado de pedido": "Cancelado"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "5338ee6f-1e8d-48e2-b34c-ef46502b4f3c",
+      "name": "Cambiar a Estado Cancelado",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4768,
+        656
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 20px; box-sizing: border-box; margin: -10px;\">\n  <h2 style=\"margin-bottom: 12px; color: #ff6d5a;\">Aviso: El pedido se canceló</h2>\n  <p style=\"margin-bottom: 20px; font-size: 15px;\">El pedido <strong>{{ $('pedido_inicial').first().json.id_pedido }}</strong> de <strong>{{ $('pedido_inicial').first().json.nombre_cliente }}</strong> fue actualizado al estado <strong>Cancelado</strong>.</p>\n  <a href=\"{{ $('var_0').first().json.form_url }}\" style=\"color: #FFA500; text-decoration: underline; font-size: 16px; font-weight: bold;\">Haz click aquí si quieres reiniciar el formulario</a>\n</div>"
+      },
+      "id": "532890bd-bdc5-45b1-870f-0341378170f6",
+      "name": "Aviso Pedido Cancelado",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4992,
+        656
+      ],
+      "webhookId": "634be1fd-72c4-4b2d-8cc5-352a5bd21d77"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "resumen_normal_n41",
+              "html": "{{ (() => {\n  const pi = $('pedido_inicial').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p>💬 Si tienes que hablar con el cliente para pedirle que haga más pedido de bolsas o definir el pago: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr style=\"border:none;border-top:1px solid #27272a;margin:10px 0;\"/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Peso por bolsa: <strong>${peso} kg</strong></li><li>Cantidad de bolsas: <strong>${pi.cantidad_bolsas} bolsas</strong></li><li>Cobro total del pedido: <strong>S/ ${cobro}</strong></li></ul>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}"
+            },
+            {
+              "fieldLabel": "Método de pago",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Efectivo"
+                  },
+                  {
+                    "option": "Yape"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Factura o boleta simple?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Boleta"
+                  },
+                  {
+                    "option": "Factura"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿El cliente quiere el hielo a crédito?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Sí"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Deseas cancelar este pedido o todo está bien?",
+              "fieldType": "dropdown",
+              "defaultValue": "Todo bien",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Todo bien"
+                  },
+                  {
+                    "option": "Cancelar pedido"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Confirmar Pedido Normal",
+          "buttonLabel": "Continuar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "03758ae9-a044-4898-87f1-d657c1b2c3b6",
+      "name": "Form Confirmar Normal",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4096,
+        864
+      ],
+      "webhookId": "a406929c-31ed-4a93-bd08-e6401d2527c9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-cancel-norm-n52",
+              "leftValue": "={{ $json['¿Deseas cancelar este pedido o todo está bien?'] }}",
+              "rightValue": "Cancelar pedido",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "aa774c89-570b-4688-8d17-b0240134baa3",
+      "name": "Cancelo Pedido Normal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4544,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-credito-n39",
+              "leftValue": "={{ $json['¿El cliente quiere el hielo a crédito?'] }}",
+              "rightValue": "Sí",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6bd7b6ca-5f2f-4d82-9aef-183baa5d9497",
+      "name": "Puso a Credito?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4768,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "resumen_credito_n30",
+              "html": "{{ (() => {\n  const pi = $('pedido_inicial').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>💳 Resumen de Pedido a Crédito</strong></p><ul><li>Cliente: <strong>${pi.nombre_cliente}</strong> (${pi.nombre_empresa || 'Sin empresa'})</li><li>Pedido: <strong>${pi.id_pedido}</strong> — ${pi.cantidad_bolsas} bolsas (${peso} kg)</li><li>Cobro total: <strong>S/ ${cobro}</strong></li></ul>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}"
+            },
+            {
+              "fieldLabel": "¿Cuántos días será el crédito?",
+              "fieldType": "number",
+              "defaultValue": 7,
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Definir Días de Crédito",
+          "buttonLabel": "Guardar crédito y continuar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "728e3cca-c601-4c7e-86c7-3a4da0001268",
+      "name": "Form Dias Credito",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4992,
+        1056
+      ],
+      "webhookId": "4e3889e0-16d7-46b5-a337-b6c0f6287475"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('pedido_inicial').first().json.id_pedido_airtable }}",
+            "Pedido a credito": true,
+            "Estado del pago": "Credito",
+            "Notas Yaku Rumi": "={{ `Pedido a crédito por ${$json['¿Cuántos días será el crédito?']} días.` }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "d7e0a9dd-bc68-4a1a-97c4-d4f69a28f77f",
+      "name": "Checkbox Pedido a Credito",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        5216,
+        1056
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const pi = $('pedido_inicial').first().json;\nconst peFields = $('Pedido elegido').first().json.fields || {};\nconst fNorm = $('Form Confirmar Normal').last().json;\n\nconst disp = Number(peFields['Bolsas disponibles a enviar'] ?? pi.cantidad_bolsas ?? 0);\nconst pesoBolsa = Number(peFields['Peso x bolsa'] ?? 0);\nconst montoACobrarPedido = Number(peFields['Monto a cobrar'] ?? 0);\nconst tipoPago = fNorm['Método de pago'] || peFields['Tipo pago'] || 'Efectivo';\nconst comprobante = fNorm['¿Factura o boleta simple?'] || peFields['Comprobante'] || 'Boleta';\nconst esCredito = fNorm['¿El cliente quiere el hielo a crédito?'] === 'Sí';\nconst diasCredito = (esCredito && $('Form Dias Credito').isExecuted)\n  ? Number($('Form Dias Credito').last().json['¿Cuántos días será el crédito?'] || 0)\n  : 0;\n\nconst resumenHtml = `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\">\n  <p><strong>📦 RESUMEN DE BOLSAS DISPONIBLES A ENVIAR:</strong> <strong>${disp} bolsas</strong> (${pesoBolsa} kg c/u)</p>\n  <p><strong>👤 Resumen del cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/>📍 ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p>\n  <p><em>Nota: Se puso por defecto las <strong>${disp} bolsas</strong> disponibles a enviar. El seguro solo permite elegir la cantidad de hielo del pedido o menos.</em></p>\n  ${$('var_0').first().json.link_reiniciar_form}\n</div>`;\n\nreturn [{\n  json: {\n    modoFlujo: 'normal',\n    vinoDeEncontro: false,\n    idPedidoDestinoEnvio: pi.id_pedido_airtable,\n    codigoPedidoDestino: pi.id_pedido,\n    idSolicitudEntranteAjustar: '',\n    bolsasPedidasInicial: Number(pi.cantidad_bolsas || 0),\n    xPendientes: disp,\n    defaultBolsasHoy: disp,\n    maxBolsasSeguro: disp,\n    tipoPago,\n    comprobante,\n    esCredito,\n    diasCredito,\n    pesoBolsa,\n    montoACobrarPedido,\n    resumenHtml\n  }\n}];"
+      },
+      "id": "3365bc79-34b0-4027-8622-3231a50b74a9",
+      "name": "Preparar Vista Pedido Normal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5472,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "html_n86",
+              "html": "{{ $json.resumenHtml }}"
+            },
+            {
+              "fieldLabel": "¿Cuántas bolsas enviarán hoy?",
+              "fieldType": "number",
+              "defaultValue": "={{ $json.defaultBolsasHoy }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Bolsas a Enviar Hoy",
+          "buttonLabel": "Validar cantidad",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "44fcb78e-817b-4979-8c46-df13cc64b88b",
+      "name": "Form Bolsas Normal",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5696,
+        880
+      ],
+      "webhookId": "101ddb33-205e-4fa8-89f0-b9ff3eb8b732"
+    },
+    {
+      "parameters": {
+        "jsCode": "const pi = $('pedido_inicial').first().json;\n\nlet baseCtx = null;\nlet bolsasHoy = 0;\n\nif ($('Preparar Vista Reserva Dividida').isExecuted) {\n  baseCtx = $('Preparar Vista Reserva Dividida').last().json;\n  bolsasHoy = Number($('Form Bolsas Reserva Dividida').last().json['¿Cuántas bolsas enviarán hoy?']);\n} else if ($('Preparar Vista Reserva Suficiente').isExecuted) {\n  baseCtx = $('Preparar Vista Reserva Suficiente').last().json;\n  bolsasHoy = Number($('Form Bolsas Adelantado').last().json['¿Cuántas bolsas enviarán hoy?']);\n} else {\n  baseCtx = $('Preparar Vista Pedido Normal').last().json;\n  bolsasHoy = Number($('Form Bolsas Normal').last().json['¿Cuántas bolsas enviarán hoy?']);\n}\n\nif ($('Form Seguro Corregir Bolsas').isExecuted) {\n  bolsasHoy = Number($('Form Seguro Corregir Bolsas').last().json['¿Cuántas bolsas enviarán hoy? (Corregido)']);\n}\n\nconst maxSeguro = Number(baseCtx.maxBolsasSeguro || 0);\nconst cantidadValida = Number.isFinite(bolsasHoy) && bolsasHoy > 0 && bolsasHoy <= maxSeguro;\n\nlet indicacionesPago = '';\nif (baseCtx.esCredito) {\n  indicacionesPago = `CRÉDITO (${baseCtx.diasCredito} días): Entregar ${bolsasHoy} bolsas y dejar pendiente de cobro.`;\n} else if (baseCtx.modoFlujo !== 'normal') {\n  indicacionesPago = `PEDIDO ADELANTADO (${baseCtx.codigoPedidoDestino}): Entregar ${bolsasHoy} bolsas con cargo a su reserva (${baseCtx.tipoPago} / ${baseCtx.comprobante}).`;\n} else if (baseCtx.tipoPago === 'Yape' && baseCtx.comprobante === 'Factura') {\n  indicacionesPago = `YAPE + FACTURA: Indicar yapear al número de EMPRESA (Yacu Rumi) y subir voucher en Envios.`;\n} else if (baseCtx.tipoPago === 'Yape' && baseCtx.comprobante === 'Boleta') {\n  indicacionesPago = `YAPE + BOLETA SIMPLE: Indicar yapear al número de ANA y subir voucher en Envios.`;\n} else {\n  indicacionesPago = `EFECTIVO (${baseCtx.comprobante}): Cobrar contra entrega y registrarlo en Envios.`;\n}\n\nreturn [{\n  json: {\n    ...baseCtx,\n    clienteNombre: pi.nombre_cliente,\n    empresa: pi.nombre_empresa,\n    celular: pi.cel_cliente,\n    direccion: pi.dir_cliente,\n    referencia: pi.dir_referencia_cliente,\n    bolsasHoy,\n    cantidadValida,\n    indicacionesPago\n  }\n}];"
+      },
+      "id": "5fcb6553-dced-4ed2-b71e-1d9599e475b3",
+      "name": "Validar Seguro de Bolsas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6384,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-seguro-bolsas-ok",
+              "leftValue": "={{ $json.cantidadValida }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "504d8408-f465-4b07-8a45-0627d3cecbe9",
+      "name": "Seguro Cantidad Valida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6608,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "alerta_seguro",
+              "html": "{{ `<div style=\"background:#2a1215;padding:14px;border-radius:8px;border:1px solid #ea1f30;line-height:1.55;\"><p><strong>⛔ SEGURO DE CANTIDAD ACTIVADO:</strong> Ingresaste <strong>${$json.bolsasHoy}</strong> bolsas, pero solo puedes elegir entre <strong>1</strong> y <strong>${$json.maxBolsasSeguro} bolsas</strong>.</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}"
+            },
+            {
+              "fieldLabel": "¿Cuántas bolsas enviarán hoy? (Corregido)",
+              "fieldType": "number",
+              "defaultValue": "={{ $json.maxBolsasSeguro }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Corregir Cantidad de Bolsas",
+          "buttonLabel": "Revalidar cantidad",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "0fb1dd3e-d1a7-47aa-a8fc-6a215e15aad1",
+      "name": "Form Seguro Corregir Bolsas",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6608,
+        688
+      ],
+      "webhookId": "d4002b4b-0d14-476f-93aa-1d335f6b36b5"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Repartidores",
+          "mode": "name"
+        },
+        "filterByFormula": "FIND('Repartidor', ARRAYJOIN({Funciones})) > 0",
+        "options": {}
+      },
+      "id": "fff1a40d-dd51-4eaa-861c-f127ce5f35ff",
+      "name": "get - repartidores",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        6848,
+        432
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Envios",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "740cab90-6e4f-47e1-8058-95702eac2e15",
+      "name": "get - envios activos",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        7072,
+        432
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const estado = $('Validar Seguro de Bolsas').last().json;\nconst reps = $('get - repartidores').all().filter(i => i.json && i.json.id);\nconst todosEnvios = $('get - envios activos').all().filter(i => i.json && i.json.id);\n\n// Filtrar solo envíos pendientes / en progreso (excluyendo Entregado, Finalizada, Cancelado)\nconst enviosPendientes = todosEnvios.filter(e => {\n  const f = e.json.fields || e.json;\n  const est = String(f['Estado'] || f['Estado del envio'] || f['Estado del envío'] || 'Pendiente').trim().toLowerCase();\n  return !['entregado', 'finalizada', 'finalizado', 'cancelado'].includes(est);\n});\n\nconst pickStr = (obj, prefixes, fallback = '') => {\n  for (const k of Object.keys(obj)) {\n    const kl = k.toLowerCase();\n    if (prefixes.some(p => kl.startsWith(p))) {\n      const v = obj[k];\n      if (v !== undefined && v !== null && v !== '') {\n        return Array.isArray(v) ? String(v[0]) : String(v);\n      }\n    }\n  }\n  return fallback;\n};\n\nconst listaRep = reps.length > 0\n  ? reps.map(r => {\n      const rf = r.json.fields || r.json;\n      const repId = r.json.id;\n      const nombre = rf['Name'] || 'Repartidor';\n\n      // Cruzar envíos activos asignados a este repartidor\n      const misEnvios = enviosPendientes.filter(e => {\n        const ef = e.json.fields || e.json;\n        const linkRep = ef['Repartidor'] || ef['Repartidores'] || [];\n        return Array.isArray(linkRep) ? linkRep.includes(repId) : linkRep === repId;\n      });\n\n      let enviosCount = misEnvios.length;\n      let bolsasLlevar = misEnvios.reduce((acc, e) => {\n        const ef = e.json.fields || e.json;\n        return acc + Number(ef['Cantidad de hielo'] ?? ef['Cantidad de bolsas'] ?? 0);\n      }, 0);\n\n      // Respaldo si tiene columnas Rollup en Repartidores\n      if (enviosCount === 0 && Number(rf['Envíos pendientes'] ?? rf['Envios pendientes'] ?? 0) > 0) {\n        enviosCount = Number(rf['Envíos pendientes'] ?? rf['Envios pendientes'] ?? 0);\n        bolsasLlevar = Number(rf['Bolsas pendientes'] ?? 0);\n      }\n\n      const infoBreve = misEnvios.map(e => {\n        const ef = e.json.fields || e.json;\n        const cod = pickStr(ef, ['id_pedidos', 'id_envio'], e.json.id.slice(-5));\n        const b = Number(ef['Cantidad de hielo'] ?? ef['Cantidad de bolsas'] ?? 0);\n        return `${cod} (${b} bls)`;\n      }).join(', ');\n\n      const detalleCompletoItems = misEnvios.map((e, idx) => {\n        const ef = e.json.fields || e.json;\n        const cod = pickStr(ef, ['id_pedidos', 'id_envio'], `Envío ${idx + 1}`);\n        const cli = pickStr(ef, ['name', 'cliente'], 'Cliente');\n        const dir = pickStr(ef, ['direccion', 'dirección'], 'Ver dirección en pedido');\n        const b = Number(ef['Cantidad de hielo'] ?? ef['Cantidad de bolsas'] ?? 0);\n        return `<li><strong>${cod}</strong> — ${cli}: <strong>${b} bolsas</strong><br/>📍 <em>${dir}</em></li>`;\n      });\n\n      const tienePedidos = enviosCount > 0 || bolsasLlevar > 0;\n      const etiquetaEstado = !tienePedidos\n        ? 'sin envios pendientes, esta libre'\n        : `${enviosCount} envío(s) pendiente(s) — lleva ${bolsasLlevar} bolsas${infoBreve ? ' [' + infoBreve + ']' : ''}`;\n\n      return {\n        id_airtable: repId,\n        nombre,\n        tienePedidos,\n        enviosCount,\n        bolsasLlevar,\n        detalleRutaHtml: detalleCompletoItems.length > 0\n          ? `<ul>${detalleCompletoItems.join('')}</ul>`\n          : '<p><em>Sin direcciones pendientes registradas.</em></p>',\n        option: `${nombre} || ${etiquetaEstado}`\n      };\n    }).sort((a, b) => a.bolsasLlevar - b.bolsasLlevar)\n  : [{\n      id_airtable: 'NONE',\n      nombre: 'Sin repartidores disponibles',\n      tienePedidos: false,\n      enviosCount: 0,\n      bolsasLlevar: 0,\n      detalleRutaHtml: '<p><em>Sin repartidores</em></p>',\n      option: 'Sin repartidores disponibles'\n    }];\n\nconst campos = [\n  {\n    fieldLabel: \"Escoger a un repartidor a quien delegar\",\n    fieldType: \"radio\",\n    fieldName: \"repartidor_a_delegar\",\n    fieldOptions: {\n      values: listaRep.map(({ option }) => ({ option }))\n    },\n    requiredField: true,\n    defaultValue: listaRep[0].option\n  }\n];\n\nconst descHtml = `<p><strong>Pedido a delegar:</strong> ${estado.codigoPedidoDestino} (${estado.clienteNombre}) — <strong>${estado.bolsasHoy} bolsas</strong></p><p><strong>Cobro:</strong> ${estado.indicacionesPago}</p>${$('var_0').first().json.link_reiniciar_form}`;\n\nreturn [{\n  json: {\n    repartidoresCatalogo: listaRep,\n    formRepartidorJson: JSON.stringify(campos),\n    descripcionRepartidorHtml: descHtml\n  }\n}];"
+      },
+      "id": "53ae95fc-9182-4937-b91c-55d14ca7286a",
+      "name": "Armar Selector Repartidores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7296,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.formRepartidorJson }}",
+        "limitWaitTime": true,
+        "options": {
+          "formTitle": "Escoger a un Repartidor a Delegar",
+          "formDescription": "={{ $json.descripcionRepartidorHtml }}",
+          "buttonLabel": "Continuar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "67c93642-5fef-44f0-b318-fb2b373d542b",
+      "name": "Form Escoger Repartidor",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        7520,
+        432
+      ],
+      "webhookId": "fb659910-6ebe-42e6-8984-da87f9a22cfa"
+    },
+    {
+      "parameters": {
+        "jsCode": "const estado = $('Validar Seguro de Bolsas').last().json;\nconst sel = $json.repartidor_a_delegar || $json['Escoger a un repartidor a quien delegar'] || '';\nconst catalogo = $('Armar Selector Repartidores').last().json.repartidoresCatalogo || [];\n\nconst elegido = catalogo.find(r => r.option === sel) || catalogo[0] || {\n  id_airtable: 'NONE',\n  nombre: 'Repartidor seleccionado',\n  tienePedidos: false,\n  enviosCount: 0,\n  bolsasLlevar: 0,\n  detalleRutaHtml: ''\n};\n\nreturn [{\n  json: {\n    ...estado,\n    repartidorRecordId: elegido.id_airtable !== 'NONE' ? elegido.id_airtable : '',\n    repartidorNombre: elegido.nombre,\n    tienePedidosPendientes: Boolean(elegido.tienePedidos),\n    bolsasActualesRep: elegido.bolsasLlevar,\n    bolsasTotalesConNuevo: elegido.bolsasLlevar + Number(estado.bolsasHoy),\n    enviosActualesRep: elegido.enviosCount,\n    detalleRutaHtml: elegido.detalleRutaHtml\n  }\n}];"
+      },
+      "id": "48c25564-1e91-4b1c-b7a1-b89681f3a894",
+      "name": "Preparar Info Repartidor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7744,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-eligio-con-pedidos-n21",
+              "leftValue": "={{ $json.tienePedidosPendientes }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "481038ab-2a4f-496a-b175-af8e78202c7d",
+      "name": "Eligio uno que tiene pedidos?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        7968,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "confirmacion_repartidor_n16",
+              "html": "{{ `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>🚚 Ruta actual de ${$json.repartidorNombre}:</strong><br/>• Envíos pendientes: <strong>${$json.enviosActualesRep}</strong> (lleva <strong>${$json.bolsasActualesRep} bolsas</strong>)<br/>• Total si agregas este pedido: <strong>${$json.bolsasTotalesConNuevo} bolsas</strong></p><p><strong>📍 Todos los pedidos y direcciones pendientes de su ruta:</strong></p>${$json.detalleRutaHtml}<hr style=\"border:none;border-top:1px solid #27272a;margin:10px 0;\"/><p><strong>➕ Nuevo pedido a agregar (${$json.codigoPedidoDestino}):</strong><br/>• Cliente: <strong>${$json.clienteNombre}</strong> — <strong>${$json.bolsasHoy} bolsas</strong><br/>• Dirección: <strong>${$json.direccion}</strong> (Ref: ${$json.referencia || 'S/R'})</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}"
+            },
+            {
+              "fieldLabel": "={{ `¿Confirmas que quieres agregar este pedido y la cantidad de ${$json.bolsasHoy} bolsas a este repartidor?` }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sí, confirmar delegación"
+                  },
+                  {
+                    "option": "No, escoger otro repartidor"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Confirmar Delegación al Repartidor",
+          "buttonLabel": "Confirmar",
+          "customCss": "={{ $('var_0').first().json.custom_stylish_form }}"
+        }
+      },
+      "id": "44cbe7bd-59cd-4974-a0d8-8075cc7686b2",
+      "name": "Form Confirmar Repartidor",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        8192,
+        624
+      ],
+      "webhookId": "3edece6a-6053-45bf-9196-31033c271f98"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-dijo-bien-delegar-n28",
+              "leftValue": "={{ Object.values($json)[0] }}",
+              "rightValue": "Sí, confirmar delegación",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c616a68c-3ed9-4ca2-9b81-0b0b4bf8a588",
+      "name": "Dijo que esta bien delegar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        8416,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Envios",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Pedidos": "={{ [$('Preparar Info Repartidor').last().json.idPedidoDestinoEnvio] }}",
+            "Repartidor": "={{ $('Preparar Info Repartidor').last().json.repartidorRecordId ? [$('Preparar Info Repartidor').last().json.repartidorRecordId] : [] }}",
+            "Cantidad de hielo": "={{ Number($('Preparar Info Repartidor').last().json.bolsasHoy) }}",
+            "Estado": "En progreso",
+            "Fecha de envio": "={{ $now.toISODate() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "aa180c40-08f8-4744-b4c5-caeab6adc7e9",
+      "name": "Crear Registro en Envios",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        8656,
+        384
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Preparar Info Repartidor').last().json.idPedidoDestinoEnvio }}",
+            "Estado de pedido": "Aceptado",
+            "Tipo pago": "={{ $('Preparar Info Repartidor').last().json.tipoPago }}",
+            "Comprobante": "={{ $('Preparar Info Repartidor').last().json.comprobante }}",
+            "Monto a cobrar": "={{ Number($('Preparar Info Repartidor').last().json.montoACobrarPedido) }}",
+            "Fecha de envio": "={{ $now.toISODate() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "0018a034-e70c-4aa5-9e2e-38238347f2a3",
+      "name": "Cambiar Pedido a Aceptado",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        8880,
+        384
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cond-ajustar-entrante",
+              "leftValue": "={{ $('Preparar Info Repartidor').last().json.idSolicitudEntranteAjustar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6ae80e7e-3a2c-4799-bfed-263633e8aed0",
+      "name": "Ajustar Solicitud Entrante?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        9104,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFjrGaU8S5O0nva",
+          "mode": "list",
+          "cachedResultName": "Pedidos",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Preparar Info Repartidor').last().json.idSolicitudEntranteAjustar }}",
+            "Estado de pedido": "={{ Number($('Preparar Info Repartidor').last().json.bolsasPedidasInicial) - Number($('Preparar Info Repartidor').last().json.bolsasHoy) > 0 ? 'Nuevo' : 'Cancelado' }}",
+            "Cantidad de bolsas de pedido": "={{ Math.max(0, Number($('Preparar Info Repartidor').last().json.bolsasPedidasInicial) - Number($('Preparar Info Repartidor').last().json.bolsasHoy)) }}",
+            "Notas Yaku Rumi": "={{ `Se despacharon ${$('Preparar Info Repartidor').last().json.bolsasHoy} bolsas con cargo al pedido adelantado ${$('Preparar Info Repartidor').last().json.codigoPedidoDestino}.` }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "29996749-9c90-4e64-ae6f-397210a18e95",
+      "name": "Actualizar Solicitud Entrante Cubierta",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        9328,
+        272
+      ],
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background-color: black; color: white; font-family: sans-serif; padding: 24px; box-sizing: border-box; margin: -10px;\">\n  <img src=\"https://appzipline.yacurumitech.store/u/rLxm3R.jpeg\" width=\"120\" style=\"margin-bottom: 16px; border-radius: 8px;\" />\n  <h2 style=\"margin-bottom: 12px; color: #FFA500;\">¡Envío registrado y delegado con éxito!</h2>\n  <p style=\"margin-bottom: 8px; font-size: 15px;\">Pedido <strong>{{ $('Preparar Info Repartidor').last().json.codigoPedidoDestino }}</strong> ({{ $('Preparar Info Repartidor').last().json.clienteNombre }}) actualizado a <strong>Aceptado</strong>.</p>\n  <p style=\"margin-bottom: 8px; font-size: 15px;\">Repartidor asignado: <strong>{{ $('Preparar Info Repartidor').last().json.repartidorNombre }}</strong> — <strong>{{ $('Preparar Info Repartidor').last().json.bolsasHoy }} bolsas</strong>.</p>\n  <p style=\"margin-bottom: 24px; font-size: 14px; max-width: 480px; background: #141414; padding: 12px; border-radius: 8px; border: 1px solid #3f3f46;\">{{ $('Preparar Info Repartidor').last().json.indicacionesPago }}</p>\n  <a href=\"{{ $('var_0').first().json.form_url }}\" style=\"background-color: #FFA500; color: black; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: bold;\">Gestionar otro pedido</a>\n</div>"
+      },
+      "id": "92c253e0-0e74-4f5c-b3fd-2638f683bcd8",
+      "name": "Fin Confirmacion Exitosa",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        9568,
+        384
+      ],
+      "webhookId": "610f8763-e53f-48ae-bd58-8e4eca33ebeb"
+    }
+  ],
+  "pinData": {},
+  "repo_name": "n8n_backups",
+  "repo_owner": "Yakurumi61",
+  "repo_path": "n8n_personal",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "FSwKuwC3QxKrFDDp",
+      "projectId": "a2ZB1ulA3n4SHivr",
+      "createdAt": "2026-12-04T03:24:35.850Z",
+      "updatedAt": "2026-12-04T03:24:35.850Z"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-04T03:24:35.850Z",
+  "versionId": "267bc435-134a-4713-8b48-233e3e963b5d"
+}
