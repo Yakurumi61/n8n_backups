@@ -2721,8 +2721,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        4992,
-        1056
+        4976,
+        816
       ],
       "webhookId": "4e3889e0-16d7-46b5-a337-b6c0f6287475"
     },
@@ -2766,8 +2766,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        5216,
-        1056
+        5200,
+        848
       ],
       "credentials": {
         "airtableOAuth2Api": {
@@ -2785,8 +2785,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5472,
-        880
+        5504,
+        1024
       ]
     },
     {
@@ -2817,8 +2817,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        5696,
-        880
+        5728,
+        1024
       ],
       "webhookId": "101ddb33-205e-4fa8-89f0-b9ff3eb8b732"
     },
@@ -3349,6 +3349,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-12-04T03:24:35.850Z",
-  "versionId": "267bc435-134a-4713-8b48-233e3e963b5d"
+  "updatedAt": "2026-12-04T16:19:42.555Z",
+  "versionId": "514d90d3-2b36-4f0c-9b38-6dd0a952846a"
 }
