@@ -1,0 +1,121 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-04T16:18:03.031Z",
+  "id": "2EHGxTgnnAFoSkXV",
+  "isArchived": true,
+  "meta": null,
+  "name": "a",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "383dcdbe-5894-4400-8801-be665ec2f9ae",
+      "name": "Edit Fields",
+      "disabled": false,
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2bdc4051-eaff-4047-bea9-39457a4e4ac7",
+              "name": "a",
+              "value": "a",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "type": "n8n-nodes-base.form",
+      "parameters": {
+        "triggerNotice": "",
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "a",
+        "completionMessage": "a",
+        "limitWaitTime": false,
+        "options": {}
+      },
+      "typeVersion": 2.6,
+      "position": [
+        448,
+        0
+      ],
+      "id": "0a3e55c0-c4f5-4cb8-8017-8550be0cbee5",
+      "name": "Form",
+      "disabled": false,
+      "webhookId": "5d66fbd9-b94e-482a-a9d3-7120c6d861c1",
+      "issues": {}
+    },
+    {
+      "id": "e47eb833-128f-4ea0-bb02-f90027fed6d6",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        16,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    }
+  ],
+  "pinData": null,
+  "repo_name": "n8n_backups",
+  "repo_owner": "Yakurumi61",
+  "repo_path": "n8n_personal",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "2EHGxTgnnAFoSkXV",
+      "projectId": "a2ZB1ulA3n4SHivr",
+      "createdAt": "2026-12-04T16:18:03.031Z",
+      "updatedAt": "2026-12-04T16:18:03.031Z"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-04T16:18:40.752Z",
+  "versionId": "40abbfc6-8129-455b-b7cc-249bfe762141"
+}
