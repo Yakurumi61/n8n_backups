@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "94568aa8-4aa0-448e-b5fc-824e57ab0b53",
+    "versionId": "a4926146-a120-416a-aa5d-08868f4eaa03",
     "workflowId": "KkLUflvUBsrHxPkG",
     "nodes": [
       {
@@ -1046,10 +1046,10 @@
           "columns": {
             "mappingMode": "defineBelow",
             "value": {
-              "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}",
               "Clien. Personas": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
               "Estado de pedido": "Nuevo",
-              "Notas": "={{ $('cantidad_de_bolsas_final').item.json.nota_opcional }}"
+              "Notas": "={{ $('cantidad_de_bolsas_final').item.json.nota_opcional }}",
+              "Cantidad de bolsas de pedido": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}"
             },
             "matchingColumns": [],
             "schema": [
@@ -1076,17 +1076,6 @@
                 "removed": false
               },
               {
-                "id": "Cantidad de bolsas",
-                "displayName": "Cantidad de bolsas",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "number",
-                "readOnly": false,
-                "removed": false
-              },
-              {
                 "id": "Estado de pedido",
                 "displayName": "Estado de pedido",
                 "required": false,
@@ -1102,10 +1091,6 @@
                   {
                     "name": "Aceptado",
                     "value": "Aceptado"
-                  },
-                  {
-                    "name": "En ruta",
-                    "value": "En ruta"
                   },
                   {
                     "name": "Entregado",
@@ -1162,49 +1147,6 @@
                 "removed": true
               },
               {
-                "id": "Estado del pago",
-                "displayName": "Estado del pago",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "options",
-                "options": [
-                  {
-                    "name": "Credito",
-                    "value": "Credito"
-                  },
-                  {
-                    "name": "Pagado",
-                    "value": "Pagado"
-                  }
-                ],
-                "readOnly": false,
-                "removed": true
-              },
-              {
-                "id": "Ultimo recordatorio realizado",
-                "displayName": "Ultimo recordatorio realizado",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "dateTime",
-                "readOnly": false,
-                "removed": true
-              },
-              {
-                "id": "Fecha y hora para recordatorios",
-                "displayName": "Fecha y hora para recordatorios",
-                "required": false,
-                "defaultMatch": false,
-                "canBeUsedToMatch": true,
-                "display": true,
-                "type": "string",
-                "readOnly": true,
-                "removed": true
-              },
-              {
                 "id": "Notas",
                 "displayName": "Notas",
                 "required": false,
@@ -1216,8 +1158,8 @@
                 "removed": false
               },
               {
-                "id": "id_autonumber",
-                "displayName": "id_autonumber",
+                "id": "Name (de Clien. Personas)",
+                "displayName": "Name (de Clien. Personas)",
                 "required": false,
                 "defaultMatch": false,
                 "canBeUsedToMatch": true,
@@ -1235,6 +1177,226 @@
                 "display": true,
                 "type": "string",
                 "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "cel_1 (de Clien. Personas)",
+                "displayName": "cel_1 (de Clien. Personas)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Peso x bolsa",
+                "displayName": "Peso x bolsa",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Monto a cobrar",
+                "displayName": "Monto a cobrar",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Cantidad de bolsas de pedido",
+                "displayName": "Cantidad de bolsas de pedido",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Bolsas disponibles a enviar",
+                "displayName": "Bolsas disponibles a enviar",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Pagos",
+                "displayName": "Pagos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Monto pagado (de Pagos)",
+                "displayName": "Monto pagado (de Pagos)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Monto total a pagar",
+                "displayName": "Monto total a pagar",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "id_record (de Clien. Personas)",
+                "displayName": "id_record (de Clien. Personas)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Ultimo recordatorio realizado",
+                "displayName": "Ultimo recordatorio realizado",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "dateTime",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Notas Yaku Rumi",
+                "displayName": "Notas Yaku Rumi",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Nombre Empresa (de Clien. Personas)",
+                "displayName": "Nombre Empresa (de Clien. Personas)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "direccion_1 (de Clien. Personas)",
+                "displayName": "direccion_1 (de Clien. Personas)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "referencia_1 (de Clien. Personas)",
+                "displayName": "referencia_1 (de Clien. Personas)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "id_autonumber",
+                "displayName": "id_autonumber",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Fecha y hora para recordatorios",
+                "displayName": "Fecha y hora para recordatorios",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Envios",
+                "displayName": "Envios",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Pedido adelantado",
+                "displayName": "Pedido adelantado",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Cantidad de hielo Compilación (de Envios)",
+                "displayName": "Cantidad de hielo Compilación (de Envios)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Pedido a credito",
+                "displayName": "Pedido a credito",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
                 "removed": true
               }
             ],
@@ -1573,6 +1735,17 @@
                 "type": "string",
                 "readOnly": false,
                 "removed": true
+              },
+              {
+                "id": "id_record",
+                "displayName": "id_record",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
               }
             ],
             "attemptToConvertTypes": false,
@@ -1802,6 +1975,166 @@
         ],
         "id": "bbd43f7e-6af9-41cc-8657-6c2193f432b1",
         "name": "format_numero4"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appOfjZfaZNzPLsVL",
+            "mode": "list",
+            "cachedResultName": "Inventario Yacu Rumi",
+            "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblVZXwp2xYvnNCgY",
+            "mode": "list",
+            "cachedResultName": "Clien. Personas",
+            "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
+              "cel_1": "={{ $('numero_final').item.json.format_numero }}",
+              "direccion_1": "={{ $('info_inicial_final').item.json.direccion_1 }}",
+              "referencia_1": "={{ $('info_inicial_final').item.json.referencia_1 }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "id_cliente",
+                "displayName": "id_cliente",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Nombre Empresa",
+                "displayName": "Nombre Empresa",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "cel_1",
+                "displayName": "cel_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "direccion_1",
+                "displayName": "direccion_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "referencia_1",
+                "displayName": "referencia_1",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Pedidos",
+                "displayName": "Pedidos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "ID_autonumber",
+                "displayName": "ID_autonumber",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "DNI",
+                "displayName": "DNI",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.2,
+        "position": [
+          13648,
+          2288
+        ],
+        "id": "b505e72d-0917-43d9-8040-f73c407d1f95",
+        "name": "Update record",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "U3oq6D2Bm4IFm5pA",
+            "name": "airtable_1"
+          }
+        }
       }
     ],
     "connections": {
@@ -2319,13 +2652,13 @@
     },
     "nodeGroups": [],
     "authors": "Jose Caceres",
-    "name": "Version 94568aa8",
+    "name": "Version a4926146",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-26T05:42:04.324Z",
-    "updatedAt": "2026-11-26T05:42:21.516Z"
+    "createdAt": "2026-12-11T03:50:34.110Z",
+    "updatedAt": "2026-12-11T03:50:36.271Z"
   },
-  "activeVersionId": "94568aa8-4aa0-448e-b5fc-824e57ab0b53",
+  "activeVersionId": "a4926146-a120-416a-aa5d-08868f4eaa03",
   "connections": {
     "On form submission": {
       "main": [
@@ -3890,10 +4223,10 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}",
             "Clien. Personas": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
             "Estado de pedido": "Nuevo",
-            "Notas": "={{ $('cantidad_de_bolsas_final').item.json.nota_opcional }}"
+            "Notas": "={{ $('cantidad_de_bolsas_final').item.json.nota_opcional }}",
+            "Cantidad de bolsas de pedido": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -3920,17 +4253,6 @@
               "removed": false
             },
             {
-              "id": "Cantidad de bolsas",
-              "displayName": "Cantidad de bolsas",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "number",
-              "readOnly": false,
-              "removed": false
-            },
-            {
               "id": "Estado de pedido",
               "displayName": "Estado de pedido",
               "required": false,
@@ -3946,10 +4268,6 @@
                 {
                   "name": "Aceptado",
                   "value": "Aceptado"
-                },
-                {
-                  "name": "En ruta",
-                  "value": "En ruta"
                 },
                 {
                   "name": "Entregado",
@@ -4006,49 +4324,6 @@
               "removed": true
             },
             {
-              "id": "Estado del pago",
-              "displayName": "Estado del pago",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "options",
-              "options": [
-                {
-                  "name": "Credito",
-                  "value": "Credito"
-                },
-                {
-                  "name": "Pagado",
-                  "value": "Pagado"
-                }
-              ],
-              "readOnly": false,
-              "removed": true
-            },
-            {
-              "id": "Ultimo recordatorio realizado",
-              "displayName": "Ultimo recordatorio realizado",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "dateTime",
-              "readOnly": false,
-              "removed": true
-            },
-            {
-              "id": "Fecha y hora para recordatorios",
-              "displayName": "Fecha y hora para recordatorios",
-              "required": false,
-              "defaultMatch": false,
-              "canBeUsedToMatch": true,
-              "display": true,
-              "type": "string",
-              "readOnly": true,
-              "removed": true
-            },
-            {
               "id": "Notas",
               "displayName": "Notas",
               "required": false,
@@ -4060,8 +4335,8 @@
               "removed": false
             },
             {
-              "id": "id_autonumber",
-              "displayName": "id_autonumber",
+              "id": "Name (de Clien. Personas)",
+              "displayName": "Name (de Clien. Personas)",
               "required": false,
               "defaultMatch": false,
               "canBeUsedToMatch": true,
@@ -4079,6 +4354,226 @@
               "display": true,
               "type": "string",
               "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "cel_1 (de Clien. Personas)",
+              "displayName": "cel_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Peso x bolsa",
+              "displayName": "Peso x bolsa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto a cobrar",
+              "displayName": "Monto a cobrar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de bolsas de pedido",
+              "displayName": "Cantidad de bolsas de pedido",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Bolsas disponibles a enviar",
+              "displayName": "Bolsas disponibles a enviar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Pagos",
+              "displayName": "Pagos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monto pagado (de Pagos)",
+              "displayName": "Monto pagado (de Pagos)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Monto total a pagar",
+              "displayName": "Monto total a pagar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_record (de Clien. Personas)",
+              "displayName": "id_record (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Ultimo recordatorio realizado",
+              "displayName": "Ultimo recordatorio realizado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notas Yaku Rumi",
+              "displayName": "Notas Yaku Rumi",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nombre Empresa (de Clien. Personas)",
+              "displayName": "Nombre Empresa (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "direccion_1 (de Clien. Personas)",
+              "displayName": "direccion_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "referencia_1 (de Clien. Personas)",
+              "displayName": "referencia_1 (de Clien. Personas)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "id_autonumber",
+              "displayName": "id_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Fecha y hora para recordatorios",
+              "displayName": "Fecha y hora para recordatorios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Envios",
+              "displayName": "Envios",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pedido adelantado",
+              "displayName": "Pedido adelantado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Cantidad de hielo Compilación (de Envios)",
+              "displayName": "Cantidad de hielo Compilación (de Envios)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Pedido a credito",
+              "displayName": "Pedido a credito",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
               "removed": true
             }
           ],
@@ -4417,6 +4912,17 @@
               "type": "string",
               "readOnly": false,
               "removed": true
+            },
+            {
+              "id": "id_record",
+              "displayName": "id_record",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -4646,14 +5152,174 @@
       ],
       "id": "bbd43f7e-6af9-41cc-8657-6c2193f432b1",
       "name": "format_numero4"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appOfjZfaZNzPLsVL",
+          "mode": "list",
+          "cachedResultName": "Inventario Yacu Rumi",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblVZXwp2xYvnNCgY",
+          "mode": "list",
+          "cachedResultName": "Clien. Personas",
+          "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblVZXwp2xYvnNCgY"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('var_2').item.json.id_cliente_airtable }}",
+            "cel_1": "={{ $('numero_final').item.json.format_numero }}",
+            "direccion_1": "={{ $('info_inicial_final').item.json.direccion_1 }}",
+            "referencia_1": "={{ $('info_inicial_final').item.json.referencia_1 }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id_cliente",
+              "displayName": "id_cliente",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nombre Empresa",
+              "displayName": "Nombre Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cel_1",
+              "displayName": "cel_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "direccion_1",
+              "displayName": "direccion_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "referencia_1",
+              "displayName": "referencia_1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pedidos",
+              "displayName": "Pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ID_autonumber",
+              "displayName": "ID_autonumber",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "DNI",
+              "displayName": "DNI",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        13648,
+        2288
+      ],
+      "id": "b505e72d-0917-43d9-8040-f73c407d1f95",
+      "name": "Update record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "U3oq6D2Bm4IFm5pA",
+          "name": "airtable_1"
+        }
+      }
     }
   ],
   "pinData": {
     "On form submission": [
       {
         "json": {
-          "numero_celular": 936639242,
-          "submittedAt": "2026-11-26T00:40:37.455-05:00",
+          "numero_celular": 934324213,
+          "submittedAt": "2026-12-10T22:03:06.244-05:00",
           "formMode": "production"
         },
         "pairedItem": {
@@ -4685,6 +5351,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-03T20:18:04.440Z",
-  "versionId": "94568aa8-4aa0-448e-b5fc-824e57ab0b53"
+  "updatedAt": "2026-12-11T03:50:34.102Z",
+  "versionId": "a4926146-a120-416a-aa5d-08868f4eaa03"
 }
