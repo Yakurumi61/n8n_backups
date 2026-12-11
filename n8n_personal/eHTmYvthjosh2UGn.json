@@ -1,26 +1,77 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "1f8ab1f3-bfe3-443e-a9a6-f8a1207112c5",
+    "versionId": "65818768-3172-4925-b748-0b14b5ccf7be",
     "workflowId": "eHTmYvthjosh2UGn",
     "nodes": [
       {
+        "parameters": {},
+        "id": "74b4910c-a127-4b2e-b82b-de231ae54d5c",
+        "name": "Error Trigger",
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          -112,
+          144
+        ]
+      },
+      {
         "parameters": {
-          "method": "POST",
-          "url": "https://appn8n.gianmarcorusher.com/webhook/de74a82f-0328-4cb7-a89e-4930ab979308",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $('Error Trigger').item.json.toJsonString() }}",
+          "assignments": {
+            "assignments": [
+              {
+                "id": "53a09c34-913a-469b-ac73-94347d7e5efb",
+                "name": "url_servidor",
+                "value": "https://appn8n.yacurumitech.store/",
+                "type": "string"
+              },
+              {
+                "id": "a972baa6-5e3e-45fd-84ea-ce8482551fea",
+                "name": "nombre_empresa",
+                "value": "Yacu Rumi",
+                "type": "string"
+              },
+              {
+                "id": "4cd49e26-8e43-4925-a9e9-d5db433c414f",
+                "name": "correos_a_enviar",
+                "value": "=gianmarcorusher@gmail.com, jvcm01101975@gmail.com",
+                "type": "string"
+              }
+            ]
+          },
           "options": {}
         },
-        "id": "e3f9f553-13aa-4835-873b-6d3e3e2cd28b",
-        "name": "enviar error",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.3,
+        "id": "64575d1b-7d7f-44f8-a0f2-f637aadd0ee9",
+        "name": "url_servidor",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
         "position": [
-          432,
-          0
+          384,
+          144
         ]
+      },
+      {
+        "parameters": {
+          "sendTo": "={{ $('url_servidor').item.json.correos_a_enviar }}",
+          "subject": "=⚠ Error {{ $('url_servidor').item.json.nombre_empresa }} n8n",
+          "message": "=<!DOCTYPE html> <html lang=\"es\"> <head>   <meta charset=\"UTF-8\">   <title>Reporte de Error - {{ $('Error Trigger').item.json.workflow.name }}</title>   <style>     :root {       --bg: #ffffff;       --primary: #111111;       --secondary: #555555;       --accent: #007acc;     }     * { box-sizing: border-box; margin: 0; padding: 0; }     body {       font-family: system-ui, -apple-system, Segoe UI, Roboto, \"Helvetica Neue\", Arial, sans-serif;       background: var(--bg);       color: var(--primary);       line-height: 1.5;       padding: 2rem;       max-width: 800px;       margin: auto;     }     h1 {       font-size: 1.75rem;       margin-bottom: 1rem;     }     section {       margin-bottom: 2rem;     }     section h2 {       font-size: 1.25rem;       margin-bottom: 0.5rem;       color: var(--accent);     }     ul {       list-style: none;       margin-left: 0;     }     li {       margin-bottom: 0.4rem;     }     .code {       font-family: monospace;       background: #f5f5f5;       padding: 0.15rem 0.35rem;       border-radius: 4px;     }     a {       color: var(--accent);       text-decoration: none;     }     a:hover {       text-decoration: underline;     }   </style> </head> <body>    <h1>Reporte de Error</h1>    <section>     <h2>Información más importante</h2>     <ul>       <li><strong>name_workflow:</strong> <span class=\"code\">{{$('Error Trigger').item.json.workflow.name}}</span></li>       <li><strong>error_url_workflow:</strong> <span class=\"code\">{{$('url_servidor').item.json.url_servidor}}/workflow/{{$('Error Trigger').item.json.workflow.id}}/executions/{{$('Error Trigger').item.json.execution.id}}</span></li>       <li><strong>Hora de error:</strong> <span class=\"code\">{{ DateTime.fromISO($now).set({ hour: 1, minute: 20, second: 35 }).toFormat(\"yyyy-MM-dd HH:mm:ss\") }} </span></li>     </ul>   </section>    <section>     <h2>Información secundaria</h2>     <ul>       <li><strong>Descripcion_error:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.error.message }}</span></li>       <li><strong>mensaje_error:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.error.stack }}</span></li>       <li><strong>ultimo_nodo_ejecutado:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.lastNodeExecuted }}</span></li>       <li><strong>url_solicitud_http_de_nodo_fallado:</strong> <a href=\"{{ $('Error Trigger').item.json.execution.error.node.parameters.url }}\" target=\"_blank\" class=\"code\">Ver solicitud</a></li>     </ul>   </section>    <section>     <h2>Información terciaria</h2>     <ul>       <li><strong>id_ejecucion:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.id }}</span></li>       <li><strong>id_workflow:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.workflow.id }}</span></li>     </ul>   </section>  </body> </html>",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          608,
+          144
+        ],
+        "id": "c0d3af78-05e3-4467-921c-41cee91a3e06",
+        "name": "Send a message",
+        "webhookId": "7af60c2f-90c3-46c3-89ff-907f5260432f",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "DURiqiXz2cGAkmHw",
+            "name": "Gmail_1"
+          }
+        }
       },
       {
         "parameters": {
@@ -47,44 +98,44 @@
           },
           "options": {}
         },
-        "id": "7867c637-5296-41a0-8647-19ecb400fc4f",
-        "name": "Filter",
+        "id": "473d4e1b-f33e-47f1-88b9-f14ec72b3da0",
+        "name": "Filter1",
         "type": "n8n-nodes-base.filter",
         "typeVersion": 2.3,
         "position": [
-          224,
-          0
-        ]
-      },
-      {
-        "parameters": {},
-        "id": "74b4910c-a127-4b2e-b82b-de231ae54d5c",
-        "name": "Error Trigger",
-        "type": "n8n-nodes-base.errorTrigger",
-        "typeVersion": 1,
-        "position": [
-          0,
-          0
+          128,
+          144
         ]
       }
     ],
     "connections": {
-      "Filter": {
+      "Error Trigger": {
         "main": [
           [
             {
-              "node": "enviar error",
+              "node": "Filter1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Error Trigger": {
+      "url_servidor": {
         "main": [
           [
             {
-              "node": "Filter",
+              "node": "Send a message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Filter1": {
+        "main": [
+          [
+            {
+              "node": "url_servidor",
               "type": "main",
               "index": 0
             }
@@ -94,30 +145,41 @@
     },
     "nodeGroups": [],
     "authors": "Jose Caceres",
-    "name": "Version 1f8ab1f3",
+    "name": "Version 65818768",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-10-31T21:17:56.787Z",
-    "updatedAt": "2026-10-31T21:17:59.380Z"
+    "createdAt": "2026-12-11T03:48:11.523Z",
+    "updatedAt": "2026-12-11T03:48:57.593Z"
   },
-  "activeVersionId": "1f8ab1f3-bfe3-443e-a9a6-f8a1207112c5",
+  "activeVersionId": "65818768-3172-4925-b748-0b14b5ccf7be",
   "connections": {
-    "Filter": {
+    "Error Trigger": {
       "main": [
         [
           {
-            "node": "enviar error",
+            "node": "Filter1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Error Trigger": {
+    "url_servidor": {
       "main": [
         [
           {
-            "node": "Filter",
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "url_servidor",
             "type": "main",
             "index": 0
           }
@@ -128,27 +190,80 @@
   "createdAt": "2026-10-31T21:13:54.814Z",
   "id": "eHTmYvthjosh2UGn",
   "isArchived": false,
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "name": "Aviso de errores",
   "nodeGroups": [],
   "nodes": [
     {
+      "parameters": {},
+      "id": "74b4910c-a127-4b2e-b82b-de231ae54d5c",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        144
+      ]
+    },
+    {
       "parameters": {
-        "method": "POST",
-        "url": "https://appn8n.gianmarcorusher.com/webhook/de74a82f-0328-4cb7-a89e-4930ab979308",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ $('Error Trigger').item.json.toJsonString() }}",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53a09c34-913a-469b-ac73-94347d7e5efb",
+              "name": "url_servidor",
+              "value": "https://appn8n.yacurumitech.store/",
+              "type": "string"
+            },
+            {
+              "id": "a972baa6-5e3e-45fd-84ea-ce8482551fea",
+              "name": "nombre_empresa",
+              "value": "Yacu Rumi",
+              "type": "string"
+            },
+            {
+              "id": "4cd49e26-8e43-4925-a9e9-d5db433c414f",
+              "name": "correos_a_enviar",
+              "value": "=gianmarcorusher@gmail.com, jvcm01101975@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
         "options": {}
       },
-      "id": "e3f9f553-13aa-4835-873b-6d3e3e2cd28b",
-      "name": "enviar error",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
+      "id": "64575d1b-7d7f-44f8-a0f2-f637aadd0ee9",
+      "name": "url_servidor",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
       "position": [
-        432,
-        0
+        384,
+        144
       ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('url_servidor').item.json.correos_a_enviar }}",
+        "subject": "=⚠ Error {{ $('url_servidor').item.json.nombre_empresa }} n8n",
+        "message": "=<!DOCTYPE html> <html lang=\"es\"> <head>   <meta charset=\"UTF-8\">   <title>Reporte de Error - {{ $('Error Trigger').item.json.workflow.name }}</title>   <style>     :root {       --bg: #ffffff;       --primary: #111111;       --secondary: #555555;       --accent: #007acc;     }     * { box-sizing: border-box; margin: 0; padding: 0; }     body {       font-family: system-ui, -apple-system, Segoe UI, Roboto, \"Helvetica Neue\", Arial, sans-serif;       background: var(--bg);       color: var(--primary);       line-height: 1.5;       padding: 2rem;       max-width: 800px;       margin: auto;     }     h1 {       font-size: 1.75rem;       margin-bottom: 1rem;     }     section {       margin-bottom: 2rem;     }     section h2 {       font-size: 1.25rem;       margin-bottom: 0.5rem;       color: var(--accent);     }     ul {       list-style: none;       margin-left: 0;     }     li {       margin-bottom: 0.4rem;     }     .code {       font-family: monospace;       background: #f5f5f5;       padding: 0.15rem 0.35rem;       border-radius: 4px;     }     a {       color: var(--accent);       text-decoration: none;     }     a:hover {       text-decoration: underline;     }   </style> </head> <body>    <h1>Reporte de Error</h1>    <section>     <h2>Información más importante</h2>     <ul>       <li><strong>name_workflow:</strong> <span class=\"code\">{{$('Error Trigger').item.json.workflow.name}}</span></li>       <li><strong>error_url_workflow:</strong> <span class=\"code\">{{$('url_servidor').item.json.url_servidor}}/workflow/{{$('Error Trigger').item.json.workflow.id}}/executions/{{$('Error Trigger').item.json.execution.id}}</span></li>       <li><strong>Hora de error:</strong> <span class=\"code\">{{ DateTime.fromISO($now).set({ hour: 1, minute: 20, second: 35 }).toFormat(\"yyyy-MM-dd HH:mm:ss\") }} </span></li>     </ul>   </section>    <section>     <h2>Información secundaria</h2>     <ul>       <li><strong>Descripcion_error:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.error.message }}</span></li>       <li><strong>mensaje_error:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.error.stack }}</span></li>       <li><strong>ultimo_nodo_ejecutado:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.lastNodeExecuted }}</span></li>       <li><strong>url_solicitud_http_de_nodo_fallado:</strong> <a href=\"{{ $('Error Trigger').item.json.execution.error.node.parameters.url }}\" target=\"_blank\" class=\"code\">Ver solicitud</a></li>     </ul>   </section>    <section>     <h2>Información terciaria</h2>     <ul>       <li><strong>id_ejecucion:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.execution.id }}</span></li>       <li><strong>id_workflow:</strong> <span class=\"code\">{{ $('Error Trigger').item.json.workflow.id }}</span></li>     </ul>   </section>  </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        144
+      ],
+      "id": "c0d3af78-05e3-4467-921c-41cee91a3e06",
+      "name": "Send a message",
+      "webhookId": "7af60c2f-90c3-46c3-89ff-907f5260432f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DURiqiXz2cGAkmHw",
+          "name": "Gmail_1"
+        }
+      }
     },
     {
       "parameters": {
@@ -175,24 +290,13 @@
         },
         "options": {}
       },
-      "id": "7867c637-5296-41a0-8647-19ecb400fc4f",
-      "name": "Filter",
+      "id": "473d4e1b-f33e-47f1-88b9-f14ec72b3da0",
+      "name": "Filter1",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.3,
       "position": [
-        224,
-        0
-      ]
-    },
-    {
-      "parameters": {},
-      "id": "74b4910c-a127-4b2e-b82b-de231ae54d5c",
-      "name": "Error Trigger",
-      "type": "n8n-nodes-base.errorTrigger",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
+        128,
+        144
       ]
     }
   ],
@@ -201,70 +305,280 @@
       {
         "json": {
           "execution": {
-            "id": "268823",
-            "url": "https://workflow/neEoUcYYPOuBSjo7/executions/268823",
+            "id": "806",
+            "url": "https://principal-n8n-worker.0hejif.easypanel.host/workflow/KkLUflvUBsrHxPkG/executions/806",
             "error": {
-              "level": "info",
-              "shouldReport": false,
-              "description": "Please recreate the credential or ask its owner to share it with you.",
+              "name": "NodeApiError",
+              "level": "warning",
+              "shouldReport": true,
+              "description": "Unknown field name: \"Cantidad de bolsas\"",
               "tags": {},
+              "timestamp": 1796958271109,
+              "context": {
+                "itemIndex": 0
+              },
+              "functionality": "regular",
               "node": {
                 "parameters": {
-                  "curlImport": "",
-                  "method": "GET",
-                  "url": "=https://lmreinvenciondigital.kommo.com/api/v4/leads/pipelines",
-                  "authentication": "genericCredentialType",
-                  "genericAuthType": "oAuth2Api",
-                  "provideSslCertificates": false,
-                  "sendQuery": false,
-                  "sendHeaders": false,
-                  "sendBody": false,
-                  "options": {
-                    "response": {
-                      "response": {
-                        "fullResponse": false,
-                        "neverError": false,
-                        "responseFormat": "json"
-                      }
-                    }
+                  "authentication": "airtableOAuth2Api",
+                  "resource": "record",
+                  "operation": "create",
+                  "base": {
+                    "__rl": true,
+                    "value": "appOfjZfaZNzPLsVL",
+                    "mode": "list",
+                    "cachedResultName": "Inventario Yacu Rumi",
+                    "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL"
                   },
-                  "infoMessage": ""
+                  "table": {
+                    "__rl": true,
+                    "value": "tblFjrGaU8S5O0nva",
+                    "mode": "list",
+                    "cachedResultName": "Pedidos",
+                    "cachedResultUrl": "https://airtable.com/appOfjZfaZNzPLsVL/tblFjrGaU8S5O0nva"
+                  },
+                  "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                      "Cantidad de bolsas": "={{ $('cantidad_de_bolsas_final').item.json.cantidad_de_bolsas }}",
+                      "Clien. Personas": "=[\"{{ $('id_cliente_final').item.json.id_cliente }}\"]",
+                      "Estado de pedido": "Nuevo",
+                      "Notas": "={{ $('cantidad_de_bolsas_final').item.json.nota_opcional }}"
+                    },
+                    "matchingColumns": [],
+                    "schema": [
+                      {
+                        "id": "id_pedidos",
+                        "displayName": "id_pedidos",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "string",
+                        "readOnly": true,
+                        "removed": true
+                      },
+                      {
+                        "id": "Clien. Personas",
+                        "displayName": "Clien. Personas",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "array",
+                        "readOnly": false,
+                        "removed": false
+                      },
+                      {
+                        "id": "Cantidad de bolsas",
+                        "displayName": "Cantidad de bolsas",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "number",
+                        "readOnly": false,
+                        "removed": false
+                      },
+                      {
+                        "id": "Estado de pedido",
+                        "displayName": "Estado de pedido",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "options",
+                        "options": [
+                          {
+                            "name": "Nuevo",
+                            "value": "Nuevo"
+                          },
+                          {
+                            "name": "Aceptado",
+                            "value": "Aceptado"
+                          },
+                          {
+                            "name": "En ruta",
+                            "value": "En ruta"
+                          },
+                          {
+                            "name": "Entregado",
+                            "value": "Entregado"
+                          },
+                          {
+                            "name": "Cancelado",
+                            "value": "Cancelado"
+                          }
+                        ],
+                        "readOnly": false,
+                        "removed": false
+                      },
+                      {
+                        "id": "Tipo pago",
+                        "displayName": "Tipo pago",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "options",
+                        "options": [
+                          {
+                            "name": "Efectivo",
+                            "value": "Efectivo"
+                          },
+                          {
+                            "name": "Yape",
+                            "value": "Yape"
+                          }
+                        ],
+                        "readOnly": false,
+                        "removed": true
+                      },
+                      {
+                        "id": "Comprobante",
+                        "displayName": "Comprobante",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "options",
+                        "options": [
+                          {
+                            "name": "Boleta",
+                            "value": "Boleta"
+                          },
+                          {
+                            "name": "Factura",
+                            "value": "Factura"
+                          }
+                        ],
+                        "readOnly": false,
+                        "removed": true
+                      },
+                      {
+                        "id": "Estado del pago",
+                        "displayName": "Estado del pago",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "options",
+                        "options": [
+                          {
+                            "name": "Credito",
+                            "value": "Credito"
+                          },
+                          {
+                            "name": "Pagado",
+                            "value": "Pagado"
+                          }
+                        ],
+                        "readOnly": false,
+                        "removed": true
+                      },
+                      {
+                        "id": "Ultimo recordatorio realizado",
+                        "displayName": "Ultimo recordatorio realizado",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "dateTime",
+                        "readOnly": false,
+                        "removed": true
+                      },
+                      {
+                        "id": "Fecha y hora para recordatorios",
+                        "displayName": "Fecha y hora para recordatorios",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "string",
+                        "readOnly": true,
+                        "removed": true
+                      },
+                      {
+                        "id": "Notas",
+                        "displayName": "Notas",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "string",
+                        "readOnly": false,
+                        "removed": false
+                      },
+                      {
+                        "id": "id_autonumber",
+                        "displayName": "id_autonumber",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "string",
+                        "readOnly": true,
+                        "removed": true
+                      },
+                      {
+                        "id": "Creada",
+                        "displayName": "Creada",
+                        "required": false,
+                        "defaultMatch": false,
+                        "canBeUsedToMatch": true,
+                        "display": true,
+                        "type": "string",
+                        "readOnly": true,
+                        "removed": true
+                      }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                  },
+                  "options": {}
                 },
-                "id": "2fbd8488-bd62-486b-8f11-b77c029aaee1",
-                "name": "Obtener funnels",
-                "type": "n8n-nodes-base.httpRequest",
-                "typeVersion": 4.2,
+                "type": "n8n-nodes-base.airtable",
+                "typeVersion": 2.2,
                 "position": [
-                  -160,
-                  -496
+                  13392,
+                  2000
                 ],
+                "id": "26f73c82-f8a7-4b2d-ba5b-293b9e66223a",
+                "name": "Pedidos - Create a record",
                 "credentials": {
-                  "oAuth2Api": {
-                    "id": "dS3g1PzpMzI5kzgH",
-                    "name": "kommo"
+                  "airtableOAuth2Api": {
+                    "id": "U3oq6D2Bm4IFm5pA",
+                    "name": "airtable_1"
                   }
                 }
               },
-              "project": {
-                "updatedAt": "2026-09-17T19:56:24.896Z",
-                "createdAt": "2026-09-17T19:54:25.840Z",
-                "id": "geEYBV64vpCi377r",
-                "name": "Reinvencion Digital <lm.reinvenciondigital@gmail.com>",
-                "type": "personal",
-                "icon": null,
-                "description": null,
-                "customTelemetryTags": [],
-                "creatorId": "99c2b502-656e-4ac6-b838-e38695f4bd2a"
-              },
-              "message": "Node \"Obtener funnels\" does not have access to the credential",
-              "stack": "Error: Node \"Obtener funnels\" does not have access to the credential\n    at CredentialsPermissionChecker.check (/usr/local/lib/node_modules/n8n/src/executions/pre-execution-checks/credentials-permission-checker.ts:287:6)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at startExecution (/usr/local/lib/node_modules/n8n/src/workflow-execute-additional-data.ts:682:4)\n    at Object.executeWorkflow (/usr/local/lib/node_modules/n8n/src/workflow-execute-additional-data.ts:409:9)\n    at ExecuteContext.executeWorkflow (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/base-execute-context.ts:187:13)\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts:488:50)\n    at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1154:8)\n    at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1456:11)\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2389:27\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2870:11"
+              "messages": [
+                "422 - {\"error\":{\"type\":\"UNKNOWN_FIELD_NAME\",\"message\":\"Unknown field name: \\\"Cantidad de bolsas\\\"\"}}"
+              ],
+              "httpCode": "422",
+              "message": "Your request is invalid or could not be processed by the service",
+              "stack": "NodeApiError: Your request is invalid or could not be processed by the service\n    at refreshAndResend (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/authentication.ts:261:10)\n    at ExecuteContext.requestWithAuthentication (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/authentication.ts:348:16)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at ExecuteContext.requestWithAuthentication (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/factory.ts:178:11)\n    at ExecuteContext.apiRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Airtable/v2/transport/index.ts:47:9)\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Airtable/v2/actions/record/create.operation.ts:85:25)\n    at ExecuteContext.router (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Airtable/v2/actions/router.ts:30:18)\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Airtable/v2/AirtableV2.node.ts:30:10)\n    at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1171:8)\n    at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1473:11)"
             },
-            "lastNodeExecuted": "Obtener funnels",
-            "mode": "integrated"
+            "lastNodeExecuted": "Pedidos - Create a record",
+            "mode": "webhook",
+            "executionContext": {
+              "version": 1,
+              "establishedAt": 1796958186283,
+              "source": "webhook",
+              "triggerNode": {
+                "name": "On form submission",
+                "type": "n8n-nodes-base.formTrigger"
+              },
+              "redaction": {
+                "version": 2,
+                "production": false,
+                "manual": false
+              }
+            }
           },
           "workflow": {
-            "id": "neEoUcYYPOuBSjo7",
-            "name": "Sincronizacion funnels"
+            "id": "KkLUflvUBsrHxPkG",
+            "name": "Form. de pedidos v2"
           }
         },
         "pairedItem": {
@@ -293,6 +607,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-12-03T20:18:04.440Z",
-  "versionId": "1f8ab1f3-bfe3-443e-a9a6-f8a1207112c5"
+  "updatedAt": "2026-12-11T03:48:11.520Z",
+  "versionId": "65818768-3172-4925-b748-0b14b5ccf7be"
 }
