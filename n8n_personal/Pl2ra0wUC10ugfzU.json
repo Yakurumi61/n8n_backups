@@ -8938,7 +8938,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong></li></ul><p><strong>🧊 Pedido elegido (${pi.id_pedido}):</strong> ${pi.cantidad_bolsas} bolsas (${peso} kg) — Total: <strong>S/ ${cobro}</strong> (${pi.dia_hora_pedido})</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
+              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong></li></ul><p><strong>🧊 Pedido elegido (${pi.id_pedido}):</strong> ${pi.cantidad_bolsas} bolsas (${peso} kg) — Total: <strong>S/ ${cobro}</strong> (${pi.dia_hora_pedido})</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}\n\nAQUI TIENE VARIABLES, NOMAS ORDENAR PARA QUE EL TEXTO ESTE MEJOR",
               "type": "string"
             }
           ]
@@ -14249,6 +14249,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-06T02:29:20.987Z",
-  "versionId": "68601742-e494-4c41-99ca-6404a1f0c9cc"
+  "updatedAt": "2026-12-11T04:01:06.086Z",
+  "versionId": "90977c7f-f5d8-4f2c-9b51-83e573052d4e"
 }
