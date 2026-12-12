@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "68601742-e494-4c41-99ca-6404a1f0c9cc",
+    "versionId": "a5f7bf11-bd35-442a-93b3-afd18642dcff",
     "workflowId": "Pl2ra0wUC10ugfzU",
     "nodes": [
       {
@@ -800,7 +800,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "indicaciones_html",
-                "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong></li></ul><p><strong>🧊 Pedido elegido (${pi.id_pedido}):</strong> ${pi.cantidad_bolsas} bolsas (${peso} kg) — Total: <strong>S/ ${cobro}</strong> (${pi.dia_hora_pedido})</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
+                "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong>\n</li></ul>\n\n<p><strong>🧊 Pedido con id \"${pi.id_pedido}\" elegido:</strong>\n<ul>\n<li>Hielo pedido: <strong>${pi.cantidad_bolsas} bolsas</strong></li>\n<li>Dia y hora de pedido: <strong>${pi.dia_hora_pedido}</strong></li>\n</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
                 "type": "string"
               }
             ]
@@ -2730,14 +2730,13 @@
             "values": [
               {
                 "fieldType": "html",
-                "elementName": "html_n45",
-                "html": "{{ $('Form Seguro Corregir Bolsas').item.json.indicaciones_html }}"
+                "html": "{{ $('var_bolsas_envio_final').item.json.indicaciones_html}}"
               },
               {
                 "fieldLabel": "¿Cuántas bolsas enviarán hoy?",
                 "fieldType": "number",
                 "fieldName": "cantidadBolsas",
-                "defaultValue": "={{ $('Form Seguro Corregir Bolsas').item.json.bolsas_maximas_a_delegar }}",
+                "defaultValue": "={{ $('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar }}",
                 "requiredField": true
               }
             ]
@@ -2808,7 +2807,7 @@
               {
                 "fieldType": "html",
                 "elementName": "alerta_seguro",
-                "html": "{{ $('indicaciones_html').item.json.indicaciones_html }}"
+                "html": "{{ $('indicaciones_html').item.json.indicaciones_html}}"
               },
               {
                 "fieldLabel": "¿Cuántas bolsas enviarán hoy? (Corregido)",
@@ -3650,7 +3649,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "indicaciones_html",
-                "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, para procesar los demas pedidos que pidio el cliente, ya que en su pedido inicial pidio {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar, primero termina de delegar este pedido y luego delega las {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas restantes.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+                "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n\n<p>\n <strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, para procesar los demas pedidos que pidio el cliente, ya que en su pedido inicial pidio {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar, primero termina de delegar este pedido y luego delega las {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas restantes.\n</p>\n\n<p>=======================================</p>\n\n{{ $('var_0').item.json.link_reiniciar_form }}\n  \n<p>=======================================</p>\n</div>",
                 "type": "string"
               },
               {
@@ -3697,7 +3696,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "indicaciones_html",
-                "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, actualmente el cliente esta pidiendo solo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar mas adelante.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+                "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, actualmente el cliente esta pidiendo solo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar mas adelante.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
                 "type": "string"
               },
               {
@@ -3744,7 +3743,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "indicaciones_html",
-                "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas a repartidores, en caso se deseen processar el envio de mas bolsas realizar un pedido aparte.\n\n</p>\n\n</div>",
+                "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n <p>=======================================</p>\n<p><strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas a repartidores, en caso se deseen procesar el envio de mas bolsas realizar un pedido aparte.</p>\n\n<p>=======================================</p>\n\n{{ $('var_0').item.json.link_reiniciar_form }}\n  \n<p>=======================================</p>\n\n</div>",
                 "type": "string"
               },
               {
@@ -3756,7 +3755,7 @@
               {
                 "id": "172f8b77-a3da-40c5-a63b-f4110eb79c60",
                 "name": "solo_info_de_pedidio_html",
-                "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+                "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n  <p>=======================================</p>\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
                 "type": "string"
               },
               {
@@ -3838,7 +3837,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "indicaciones_html",
-                "value": "={{ `<div><p><strong>⛔ SEGURO DE CANTIDAD:</strong> Ingresaste <strong>${$json.cantidadBolsasy}</strong> bolsas, pero solo puedes elegir entre <strong>1</strong> y <strong>${$('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar} bolsas</strong>.</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}",
+                "value": "={{ `<div><p><strong>⛔ SEGURO DE CANTIDAD:</strong> Ingresaste <strong>${$json.cantidadBolsas}</strong> bolsas, pero solo puedes elegir entre <strong>1</strong> y <strong>${$('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar} bolsas</strong>.</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}",
                 "type": "string"
               }
             ]
@@ -5427,7 +5426,7 @@
               {
                 "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
                 "name": "html_descripcion",
-                "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p>💬 Si tienes que hablar con el cliente para pedirle que haga más pedido de bolsas o definir el pago: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr style=\"border:none;border-top:1px solid #27272a;margin:10px 0;\"/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Peso por bolsa: <strong>${peso} kg</strong></li><li>Cantidad de bolsas: <strong>${pi.cantidad_bolsas} bolsas</strong></li><li>Cobro total del pedido: <strong>S/ ${cobro}</strong></li></ul>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
+                "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p>💬 Si tienes que hablar con el cliente para pedirle que haga más pedido de bolsas o definir el pago: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Hielo pedido: <strong>${pi.cantidad_bolsas} bolsas</strong></li>\n<li>Dia y hora de pedido: <strong>${pi.dia_hora_pedido}</strong></li>\n</ul>\n\n${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
                 "type": "string"
               }
             ]
@@ -7009,13 +7008,13 @@
     },
     "nodeGroups": [],
     "authors": "Jose Caceres",
-    "name": "Version 68601742",
+    "name": "Version a5f7bf11",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-06T02:29:21.001Z",
-    "updatedAt": "2026-12-06T02:29:24.470Z"
+    "createdAt": "2026-12-11T21:58:13.270Z",
+    "updatedAt": "2026-12-11T21:58:34.936Z"
   },
-  "activeVersionId": "68601742-e494-4c41-99ca-6404a1f0c9cc",
+  "activeVersionId": "a5f7bf11-bd35-442a-93b3-afd18642dcff",
   "connections": {
     "On form submission": {
       "main": [
@@ -8938,7 +8937,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong></li></ul><p><strong>🧊 Pedido elegido (${pi.id_pedido}):</strong> ${pi.cantidad_bolsas} bolsas (${peso} kg) — Total: <strong>S/ ${cobro}</strong> (${pi.dia_hora_pedido})</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}\n\nAQUI TIENE VARIABLES, NOMAS ORDENAR PARA QUE EL TEXTO ESTE MEJOR",
+              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p><strong>👤 Resumen del Cliente:</strong></p><ul><li>Nombre: <strong>${pi.nombre_cliente || 'Sin nombre'}</strong></li><li>Empresa: <strong>${pi.nombre_empresa || 'No especificada'}</strong></li><li>Celular: <strong>${pi.cel_cliente || 'Sin celular'}</strong> (<a href=\"${wa}\" target=\"_blank\">Hablar por WhatsApp</a>)</li><li>Dirección: <strong>${pi.dir_cliente || 'Sin dirección'}</strong></li><li>Referencia: <strong>${pi.dir_referencia_cliente || 'Sin referencia'}</strong>\n</li></ul>\n\n<p><strong>🧊 Pedido con id \"${pi.id_pedido}\" elegido:</strong>\n<ul>\n<li>Hielo pedido: <strong>${pi.cantidad_bolsas} bolsas</strong></li>\n<li>Dia y hora de pedido: <strong>${pi.dia_hora_pedido}</strong></li>\n</p>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
               "type": "string"
             }
           ]
@@ -10868,14 +10867,13 @@
           "values": [
             {
               "fieldType": "html",
-              "elementName": "html_n45",
-              "html": "{{ $('Form Seguro Corregir Bolsas').item.json.indicaciones_html }}"
+              "html": "{{ $('var_bolsas_envio_final').item.json.indicaciones_html}}"
             },
             {
               "fieldLabel": "¿Cuántas bolsas enviarán hoy?",
               "fieldType": "number",
               "fieldName": "cantidadBolsas",
-              "defaultValue": "={{ $('Form Seguro Corregir Bolsas').item.json.bolsas_maximas_a_delegar }}",
+              "defaultValue": "={{ $('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar }}",
               "requiredField": true
             }
           ]
@@ -10946,7 +10944,7 @@
             {
               "fieldType": "html",
               "elementName": "alerta_seguro",
-              "html": "{{ $('indicaciones_html').item.json.indicaciones_html }}"
+              "html": "{{ $('indicaciones_html').item.json.indicaciones_html}}"
             },
             {
               "fieldLabel": "¿Cuántas bolsas enviarán hoy? (Corregido)",
@@ -11788,7 +11786,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, para procesar los demas pedidos que pidio el cliente, ya que en su pedido inicial pidio {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar, primero termina de delegar este pedido y luego delega las {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas restantes.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n\n<p>\n <strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, para procesar los demas pedidos que pidio el cliente, ya que en su pedido inicial pidio {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar, primero termina de delegar este pedido y luego delega las {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas restantes.\n</p>\n\n<p>=======================================</p>\n\n{{ $('var_0').item.json.link_reiniciar_form }}\n  \n<p>=======================================</p>\n</div>",
               "type": "string"
             },
             {
@@ -11835,7 +11833,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, actualmente el cliente esta pidiendo solo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar mas adelante.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_adelantado').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_adelantado').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido adelantado\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_adelantado').item.json.bolsas_por_enviar_actual }} bolsas a repartidores porque son bolsas que el cliente ya tiene pendiente por recibir, actualmente el cliente esta pidiendo solo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas lo que llevaria a que falte {{ $('pedido_adelantado').item.json.bolsas_restantes_a_enviar }} bolsas a enviar mas adelante.\n\n</p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
               "type": "string"
             },
             {
@@ -11882,7 +11880,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n <p>=======================================</p>\n<p>\n\n <strong>>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas a repartidores, en caso se deseen processar el envio de mas bolsas realizar un pedido aparte.\n\n</p>\n\n</div>",
+              "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n <p>=======================================</p>\n<p><strong>⚠️ Importante:</strong> En este pedido solo se puede delegar como maximo {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }} bolsas a repartidores, en caso se deseen procesar el envio de mas bolsas realizar un pedido aparte.</p>\n\n<p>=======================================</p>\n\n{{ $('var_0').item.json.link_reiniciar_form }}\n  \n<p>=======================================</p>\n\n</div>",
               "type": "string"
             },
             {
@@ -11894,7 +11892,7 @@
             {
               "id": "172f8b77-a3da-40c5-a63b-f4110eb79c60",
               "name": "solo_info_de_pedidio_html",
-              "value": "=<div>\n  <p>\n    <h4>Informacion de cliente:</h4><br>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h4>Informacion de pedido:</h4><br>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n  <p>=======================================</p>\n\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
+              "value": "=<div>\n  <p>\n    <h3>Informacion de cliente:</h3>\n    <strong>👤 Nombre:</strong> {{ $('pedido_inicial_y_cliente').item.json.nombre_cliente }}<br>\n    <strong>📱 Celular cliente: </strong><a href=\"https://wa.me/{{ $('pedido_inicial_y_cliente').item.json.cel_cliente.replaceAll(\"+\",\"\") }}\" target=\"_blank\">{{ $('pedido_inicial_y_cliente').item.json.cel_cliente }}</a><br>\n    <strong>📍 Dirección:</strong> {{ $('pedido_inicial_y_cliente').item.json.dir_cliente }} | {{ $('pedido_inicial_y_cliente').item.json.dir_referencia_cliente }}<br>\n<strong>📄 Notas del cliente:</strong> {{ $('pedido_inicial_y_cliente').item.json.notas_cliente }}\n  </p>\n  \n  <p>=======================================</p>\n\n <p>\n    <h3>Informacion de pedido:</h3>\n    <strong>🧾 ID de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.id_pedido }} <br>\n    <strong>🧊 Bolsas a enviar: </strong> {{ $('pedido_inicial_y_cliente').item.json.cantidad_bolsas }}<br>\n    <strong>🕒 Dia y hora de pedido:</strong> {{ $('pedido_inicial_y_cliente').item.json.dia_hora_pedido }}<br>\n<strong>⚡ Tipo de pedido:</strong> Pedido nuevo\n  </p>\n\n  <p>=======================================</p>\n\n  {{ $('var_0').item.json.link_reiniciar_form }}\n  \n  <p>=======================================</p>\n</div>",
               "type": "string"
             },
             {
@@ -11976,7 +11974,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "indicaciones_html",
-              "value": "={{ `<div><p><strong>⛔ SEGURO DE CANTIDAD:</strong> Ingresaste <strong>${$json.cantidadBolsasy}</strong> bolsas, pero solo puedes elegir entre <strong>1</strong> y <strong>${$('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar} bolsas</strong>.</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}",
+              "value": "={{ `<div><p><strong>⛔ SEGURO DE CANTIDAD:</strong> Ingresaste <strong>${$json.cantidadBolsas}</strong> bolsas, pero solo puedes elegir entre <strong>1</strong> y <strong>${$('var_bolsas_envio_final').item.json.bolsas_maximas_a_delegar} bolsas</strong>.</p>${$('var_0').first().json.link_reiniciar_form}</div>` }}",
               "type": "string"
             }
           ]
@@ -13565,7 +13563,7 @@
             {
               "id": "1ff6e9a6-5661-4fbb-b635-c675d93f40d5",
               "name": "html_descripcion",
-              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div style=\"background:#141414;padding:14px;border-radius:8px;border:1px solid #3f3f46;line-height:1.55;\"><p>💬 Si tienes que hablar con el cliente para pedirle que haga más pedido de bolsas o definir el pago: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr style=\"border:none;border-top:1px solid #27272a;margin:10px 0;\"/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Peso por bolsa: <strong>${peso} kg</strong></li><li>Cantidad de bolsas: <strong>${pi.cantidad_bolsas} bolsas</strong></li><li>Cobro total del pedido: <strong>S/ ${cobro}</strong></li></ul>${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
+              "value": "={{ (() => {\n  const pi = $('pedido_inicial_y_cliente').first().json;\n  const pe = $('Pedido elegido').first().json.fields || {};\n  const celDigits = String(pi.cel_cliente || '').replace(/\\D/g, '');\n  const wa = celDigits ? `https://wa.me/${celDigits.startsWith('51') ? celDigits : '51' + celDigits}` : 'https://web.whatsapp.com';\n  const peso = pe['Peso x bolsa'] ?? 0;\n  const cobro = pe['Monto total a pagar'] ?? pe['Monto a cobrar'] ?? 0;\n  return `<div><p>💬 Si tienes que hablar con el cliente para pedirle que haga más pedido de bolsas o definir el pago: <a href=\"${wa}\" target=\"_blank\">Haz click aquí para hablar con ${pi.nombre_cliente} por WhatsApp</a>.</p><hr/><p><strong>👤 Info de cliente:</strong> ${pi.nombre_cliente} (${pi.nombre_empresa || 'Sin empresa'})<br/><strong>📍 Dirección:</strong> ${pi.dir_cliente} — <em>Ref: ${pi.dir_referencia_cliente || 'S/R'}</em></p><p><strong>🧊 Resumen de pedido a confirmar (${pi.id_pedido}):</strong></p><ul><li>Hielo pedido: <strong>${pi.cantidad_bolsas} bolsas</strong></li>\n<li>Dia y hora de pedido: <strong>${pi.dia_hora_pedido}</strong></li>\n</ul>\n\n${$('var_0').first().json.link_reiniciar_form}</div>`;\n})() }}",
               "type": "string"
             }
           ]
@@ -14028,207 +14026,7 @@
       "name": "descripcion_final_html"
     }
   ],
-  "pinData": {
-    "info_envios_repartidor_final": [
-      {
-        "json": {
-          "id_repartidor_airtable": "recLnP3L85So9LC8V",
-          "Name_repartidor": "Alexander ",
-          "id_repartidores_colum": "RPTDS-3",
-          "envios": [
-            {}
-          ],
-          "cantidad_envios": 0
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      },
-      {
-        "json": {
-          "id_repartidor_airtable": "recNtVO01l1p4OZRo",
-          "Name_repartidor": "Chrsitofer",
-          "id_repartidores_colum": "RPTDS-8",
-          "envios": [
-            {}
-          ],
-          "cantidad_envios": 0
-        },
-        "pairedItem": {
-          "item": 1
-        }
-      },
-      {
-        "json": {
-          "id_repartidor_airtable": "recP0JXUlXGg4CoEY",
-          "Name_repartidor": "Jhon",
-          "id_repartidores_colum": "RPTDS-9",
-          "envios": [
-            {}
-          ],
-          "cantidad_envios": 0
-        },
-        "pairedItem": {
-          "item": 2
-        }
-      },
-      {
-        "json": {
-          "id_repartidor_airtable": "recgpayc2iBG2Jcq0",
-          "Name_repartidor": "Julio",
-          "id_repartidores_colum": "RPTDS-1",
-          "envios": [
-            {
-              "id": "recQ24eJ18tFN2F0M",
-              "createdTime": "2026-12-03T23:26:33.000Z",
-              "fields": {
-                "direccion_1 (de Clien. Personas) (de Pedidos)": [
-                  "direcion 21321"
-                ],
-                "AN": 1,
-                "Estado": "En progreso",
-                "Fecha y hora de envio": "2026-12-04T05:00:00.000Z",
-                "id_pedidos (de Pedidos)": [
-                  "PD-10"
-                ],
-                "Name (de Repartidor)": [
-                  "Julio"
-                ],
-                "referencia_1 (de Clien. Personas) (de Pedidos)": [
-                  "refencia adfas"
-                ],
-                "id_envios": "ENV-1",
-                "Cantidad de hielo": 4,
-                "Pedidos": [
-                  "recR87uub908M9fjS"
-                ],
-                "Repartidor": [
-                  "recgpayc2iBG2Jcq0"
-                ]
-              }
-            },
-            {
-              "id": "recMbx2LWRY09Uyf9",
-              "createdTime": "2026-12-04T18:21:22.000Z",
-              "fields": {
-                "direccion_1 (de Clien. Personas) (de Pedidos)": [
-                  "direccion 1"
-                ],
-                "AN": 2,
-                "Estado": "En progreso",
-                "Fecha y hora de envio": "2026-12-04T07:00:00.000Z",
-                "id_pedidos (de Pedidos)": [
-                  "PD-12"
-                ],
-                "Name (de Repartidor)": [
-                  "Julio"
-                ],
-                "referencia_1 (de Clien. Personas) (de Pedidos)": [
-                  "refencia 2"
-                ],
-                "id_envios": "ENV-2",
-                "Cantidad de hielo": 4,
-                "Pedidos": [
-                  "recL6kaH9YPHBeIsD"
-                ],
-                "Repartidor": [
-                  "recgpayc2iBG2Jcq0"
-                ]
-              }
-            }
-          ],
-          "cantidad_envios": 2
-        },
-        "pairedItem": {
-          "item": 3
-        }
-      },
-      {
-        "json": {
-          "id_repartidor_airtable": "recksv2iLok0MsFBp",
-          "Name_repartidor": "Gerardo",
-          "id_repartidores_colum": "RPTDS-4",
-          "envios": [
-            {}
-          ],
-          "cantidad_envios": 0
-        },
-        "pairedItem": {
-          "item": 4
-        }
-      }
-    ],
-    "Filter2": [
-      {
-        "json": {
-          "id_form_repartidor": "Julio | 2 envios pendientes",
-          "id_repartidor_airtable": "recgpayc2iBG2Jcq0",
-          "envios": [
-            {
-              "id": "recQ24eJ18tFN2F0M",
-              "createdTime": "2026-12-03T23:26:33.000Z",
-              "fields": {
-                "direccion_1 (de Clien. Personas) (de Pedidos)": [
-                  "direcion 21321"
-                ],
-                "AN": 1,
-                "Estado": "En progreso",
-                "Fecha y hora de envio": "2026-12-04T05:00:00.000Z",
-                "id_pedidos (de Pedidos)": [
-                  "PD-10"
-                ],
-                "Name (de Repartidor)": [
-                  "Julio"
-                ],
-                "referencia_1 (de Clien. Personas) (de Pedidos)": [
-                  "refencia adfas"
-                ],
-                "id_envios": "ENV-1",
-                "Cantidad de hielo": 4,
-                "Pedidos": [
-                  "recR87uub908M9fjS"
-                ],
-                "Repartidor": [
-                  "recgpayc2iBG2Jcq0"
-                ]
-              }
-            },
-            {
-              "id": "recMbx2LWRY09Uyf9",
-              "createdTime": "2026-12-04T18:21:22.000Z",
-              "fields": {
-                "direccion_1 (de Clien. Personas) (de Pedidos)": [
-                  "direccion 1"
-                ],
-                "AN": 2,
-                "Estado": "En progreso",
-                "Fecha y hora de envio": "2026-12-04T07:00:00.000Z",
-                "id_pedidos (de Pedidos)": [
-                  "PD-12"
-                ],
-                "Name (de Repartidor)": [
-                  "Julio"
-                ],
-                "referencia_1 (de Clien. Personas) (de Pedidos)": [
-                  "refencia 2"
-                ],
-                "id_envios": "ENV-2",
-                "Cantidad de hielo": 4,
-                "Pedidos": [
-                  "recL6kaH9YPHBeIsD"
-                ],
-                "Repartidor": [
-                  "recgpayc2iBG2Jcq0"
-                ]
-              }
-            }
-          ],
-          "cantidad_envios": 2,
-          "Name_repartidor": "Julio"
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "repo_name": "n8n_backups",
   "repo_owner": "Yakurumi61",
   "repo_path": "n8n_personal",
@@ -14249,6 +14047,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-11T04:01:06.086Z",
-  "versionId": "90977c7f-f5d8-4f2c-9b51-83e573052d4e"
+  "updatedAt": "2026-12-11T21:58:13.255Z",
+  "versionId": "a5f7bf11-bd35-442a-93b3-afd18642dcff"
 }
